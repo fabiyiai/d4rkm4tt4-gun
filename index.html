@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>D4RKM4TT4.GUN — ARSENAL</title>
 <style>
   :root {
@@ -12,6 +12,9 @@
     --line: #1c1c1c;
     --text: #f2f2f2;
     --accent: #ffffff;
+    --ok: #35d07f;
+    --warn: #f5c542;
+    --err: #ff5a5a;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -23,15 +26,92 @@
     color: var(--text);
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     min-height: 100%;
+    overflow-x: hidden;
   }
 
-  body { padding-bottom: 132px; }
+  body {
+    padding-bottom: 132px;
+    transition: padding-bottom 0.3s ease;
+  }
 
+  /* Ambient spotlight */
+  #spotlight {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,0.06), transparent 60%);
+    transition: opacity 0.3s ease;
+  }
+
+  /* Cinematic Preloader */
+  #preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
+  }
+  #preloader.done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .pre-brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    color: #fff;
+    transform: translateY(8px);
+    opacity: 0;
+    animation: preReveal 0.9s cubic-bezier(.2,.9,.2,1) 0.1s forwards;
+  }
+  .pre-sub {
+    font-size: 9px;
+    letter-spacing: 0.34em;
+    color: #777;
+    opacity: 0;
+    animation: preReveal 0.9s cubic-bezier(.2,.9,.2,1) 0.35s forwards;
+  }
+  .pre-line {
+    width: 140px;
+    height: 1px;
+    background: #222;
+    position: relative;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .pre-line::after {
+    content: "";
+    position: absolute;
+    left: -40%;
+    top: 0;
+    width: 40%;
+    height: 100%;
+    background: #fff;
+    animation: preScan 1.2s ease-in-out infinite;
+  }
+  @keyframes preReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes preScan {
+    0% { left: -40%; }
+    100% { left: 100%; }
+  }
+
+  /* Header */
   .header-shell {
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 40;
-    background: #000;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
 
@@ -40,7 +120,6 @@
     align-items: center;
     justify-content: space-between;
     padding: 12px 16px 8px;
-    background: #000;
   }
 
   .brand-small {
@@ -49,7 +128,11 @@
     font-weight: 700;
     color: #fff;
     opacity: 0.95;
+    cursor: pointer;
+    user-select: none;
+    transition: letter-spacing 0.25s ease;
   }
+  .brand-small:hover { letter-spacing: 0.3em; }
 
   .top-actions {
     display: flex;
@@ -68,8 +151,10 @@
     justify-content: center;
     opacity: 0.9;
     position: relative;
+    transition: transform 0.18s ease, opacity 0.18s ease;
   }
-  .icon-btn:hover { opacity: 1; }
+  .icon-btn:hover { opacity: 1; transform: translateY(-1px) scale(1.06); }
+  .icon-btn:active { transform: scale(0.94); }
 
   .sync-dot {
     width: 6px;
@@ -79,12 +164,22 @@
     position: absolute;
     top: 4px;
     right: 4px;
+    transition: background 0.25s ease;
   }
-  .sync-dot.synced { background: #35d07f; }
-  .sync-dot.syncing { background: #f5c542; }
-  .sync-dot.error { background: #ff5a5a; }
+  .sync-dot.synced { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  .sync-dot.syncing {
+    background: var(--warn);
+    animation: pulseDot 1s infinite;
+  }
+  .sync-dot.error { background: var(--err); box-shadow: 0 0 8px var(--err); }
   .sync-dot.local { background: #888; }
 
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.6); opacity: 0.5; }
+  }
+
+  /* Category bar */
   .category-bar {
     display: flex;
     align-items: center;
@@ -92,7 +187,6 @@
     overflow-x: auto;
     white-space: nowrap;
     padding: 8px 16px 10px;
-    background: #000;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -109,7 +203,7 @@
     cursor: pointer;
     position: relative;
     flex-shrink: 0;
-    transition: color 0.15s ease;
+    transition: color 0.2s ease, transform 0.15s ease;
   }
   .cat-chip:hover { color: #d8d8d8; }
   .cat-chip.active { color: #ffffff; }
@@ -119,20 +213,32 @@
     left: 0; right: 0; bottom: -2px;
     height: 1px;
     background: #ffffff;
+    animation: underlineGrow 0.25s ease;
+  }
+  @keyframes underlineGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
 
+  /* Search bar */
   .search-panel {
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 50;
-    background: #000;
+    background: rgba(0,0,0,0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
     padding: 14px 16px;
     display: none;
     gap: 10px;
     align-items: center;
   }
-  .search-panel.open { display: flex; }
+  .search-panel.open { display: flex; animation: fadeDown 0.2s ease; }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
   .search-panel input {
     flex: 1;
@@ -146,7 +252,10 @@
   }
   .search-panel input:focus { border-color: #666; }
 
+  /* Catalog Grid */
   .catalog {
+    position: relative;
+    z-index: 2;
     padding: 112px 12px 12px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -165,7 +274,18 @@
     }
   }
 
-  .card { display: flex; flex-direction: column; align-items: stretch; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    transition: opacity 0.45s cubic-bezier(.2,.8,.2,1), transform 0.45s cubic-bezier(.2,.8,.2,1);
+  }
+  .card.in-view {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 
   .image-frame {
     background: #ffffff;
@@ -177,6 +297,11 @@
     justify-content: center;
     position: relative;
     cursor: pointer;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .image-frame:hover {
+    box-shadow: 0 12px 34px rgba(255,255,255,0.09);
+    transform: translateY(-2px);
   }
 
   .image-frame img {
@@ -185,6 +310,10 @@
     object-fit: contain;
     display: block;
     user-select: none;
+    transition: transform 0.45s cubic-bezier(.2,.8,.2,1), filter 0.3s ease;
+  }
+  .image-frame:hover img {
+    transform: scale(1.045);
   }
 
   .meta { padding-top: 8px; text-align: center; min-height: 44px; }
@@ -216,11 +345,21 @@
     line-height: 1;
     cursor: pointer;
     padding: 4px 12px;
-    transition: color 0.15s ease, transform 0.15s ease;
+    transition: color 0.18s ease, transform 0.18s ease;
   }
-  .plus-btn:hover { color: #fff; transform: scale(1.15); }
+  .plus-btn:hover {
+    color: #fff;
+    transform: scale(1.2) rotate(90deg);
+  }
 
-  .empty-state { grid-column: 1 / -1; text-align: center; padding: 90px 20px; color: #888; }
+  /* Empty state */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 90px 20px;
+    color: #888;
+    animation: fadeDown 0.4s ease;
+  }
   .empty-state h2 {
     color: #fff;
     font-size: 15px;
@@ -245,8 +384,10 @@
     font-weight: 700;
     letter-spacing: 0.18em;
     cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
   }
-  .primary-btn:hover { background: #e6e6e6; }
+  .primary-btn:hover { background: #e4e4e4; transform: translateY(-1px); }
+  .primary-btn:active { transform: scale(0.97); }
 
   .ghost-btn {
     background: transparent;
@@ -256,13 +397,16 @@
     font-size: 11px;
     letter-spacing: 0.15em;
     cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
   }
-  .ghost-btn:hover { border-color: #fff; }
+  .ghost-btn:hover { border-color: #fff; background: rgba(255,255,255,0.05); }
+  .ghost-btn:active { transform: scale(0.97); }
 
+  /* Drop overlay */
   .drop-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.85);
+    background: rgba(0,0,0,0.88);
     border: 2px dashed #fff;
     z-index: 90;
     display: none;
@@ -272,26 +416,36 @@
     font-size: 14px;
     letter-spacing: 0.2em;
   }
-  .drop-overlay.active { display: flex; }
+  .drop-overlay.active { display: flex; animation: fadeDown 0.2s ease; }
 
+  /* Processing bar + laser scan */
   .processing-bar {
     position: fixed;
     top: 96px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 80;
-    background: #111;
+    background: rgba(12,12,12,0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid #333;
     color: #fff;
-    padding: 10px 16px;
+    padding: 12px 16px;
     font-size: 11px;
     letter-spacing: 0.12em;
     display: none;
+    flex-direction: column;
+    gap: 8px;
+    width: min(360px, 90vw);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  }
+  .processing-bar.active { display: flex; animation: fadeDown 0.2s ease; }
+
+  .processing-row {
+    display: flex;
     align-items: center;
     gap: 10px;
-    max-width: 90vw;
   }
-  .processing-bar.active { display: flex; }
 
   .spinner {
     width: 14px;
@@ -304,10 +458,32 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  .scan-track {
+    width: 100%;
+    height: 2px;
+    background: #222;
+    overflow: hidden;
+    position: relative;
+  }
+  .scan-beam {
+    position: absolute;
+    width: 38%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    animation: beamSweep 1.3s ease-in-out infinite;
+  }
+  @keyframes beamSweep {
+    0% { left: -38%; }
+    100% { left: 100%; }
+  }
+
+  /* Modal Backdrop + Glass */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.82);
+    background: rgba(0,0,0,0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     z-index: 100;
     display: none;
     align-items: center;
@@ -324,6 +500,13 @@
     max-height: 90vh;
     overflow-y: auto;
     padding: 20px;
+    transform: translateY(14px) scale(0.98);
+    opacity: 0;
+    animation: modalIn 0.26s cubic-bezier(.2,.9,.2,1) forwards;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.85);
+  }
+  @keyframes modalIn {
+    to { transform: translateY(0) scale(1); opacity: 1; }
   }
 
   .modal-header {
@@ -340,17 +523,89 @@
     color: #fff;
   }
 
+  /* Tactical HUD Preview */
   .modal-preview {
-    background: #fff;
+    background: #ffffff;
     aspect-ratio: 1/1;
     width: 100%;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    position: relative;
   }
-  .modal-preview img { width: 100%; height: 100%; object-fit: contain; }
+  .modal-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+  }
+
+  .hud-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .hud-active .hud-overlay { opacity: 1; }
+
+  .hud-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #000;
+  }
+  .hud-corner.tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+  .hud-corner.tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+  .hud-corner.bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+  .hud-corner.br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+  .hud-sweep {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.35);
+    box-shadow: 0 0 12px rgba(0,0,0,0.25);
+    opacity: 0;
+  }
+  .hud-active .hud-sweep {
+    opacity: 1;
+    animation: hudScan 2.6s linear infinite;
+  }
+  @keyframes hudScan {
+    0% { top: 6%; }
+    50% { top: 94%; }
+    100% { top: 6%; }
+  }
+
+  .hud-badge {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.82);
+    color: #fff;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    padding: 4px 10px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .hud-active .hud-badge { opacity: 1; }
+
+  .modal-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
 
   .field { margin-bottom: 12px; }
   .field label {
@@ -382,14 +637,15 @@
 
   .danger-btn {
     background: transparent;
-    color: #ff5a5a;
+    color: var(--err);
     border: 1px solid #5a2222;
     padding: 10px 14px;
     font-size: 11px;
     letter-spacing: 0.12em;
     cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
   }
-  .danger-btn:hover { border-color: #ff5a5a; }
+  .danger-btn:hover { border-color: var(--err); background: rgba(255,90,90,0.08); }
 
   .cat-grid {
     display: grid;
@@ -409,8 +665,9 @@
     cursor: pointer;
     text-align: center;
     text-transform: uppercase;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
   }
-  .cat-option:hover { border-color: #fff; background: #181818; }
+  .cat-option:hover { border-color: #fff; background: #181818; transform: translateY(-1px); }
 
   .engine-grid {
     display: grid;
@@ -429,6 +686,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+    transition: border-color 0.18s ease, background 0.18s ease;
   }
   .engine-option.active { border-color: #fff; background: #181818; }
   .engine-option strong { font-size: 11px; letter-spacing: 0.14em; }
@@ -465,12 +723,50 @@
     margin-top: 10px;
   }
 
+  /* Toast notifications */
+  #toastContainer {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    align-items: center;
+  }
+  .toast {
+    background: rgba(18,18,18,0.95);
+    border: 1px solid #333;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    padding: 10px 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    animation: toastIn 0.25s ease, toastOut 0.3s ease 2.2s forwards;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes toastOut {
+    to { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  }
+
+  /* Bottom shell with auto-hide */
   .bottom-shell {
     position: fixed;
     left: 0; right: 0; bottom: 0;
     z-index: 60;
-    background: #000;
+    background: rgba(0,0,0,0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid #1e1e1e;
+    transition: transform 0.32s cubic-bezier(.2,.8,.2,1);
+  }
+  .bottom-shell.hidden {
+    transform: translateY(100%);
   }
 
   .country-strip {
@@ -516,10 +812,19 @@
     cursor: pointer;
     opacity: 0.85;
     height: 100%;
+    transition: opacity 0.18s ease, transform 0.15s ease;
   }
-  .nav-item:hover, .nav-item.active { opacity: 1; color: #fff; }
+  .nav-item:hover, .nav-item.active { opacity: 1; color: #fff; transform: translateY(-1px); }
 
-  .nav-count { font-size: 11px; letter-spacing: 0.08em; color: #fff; }
+  .nav-count {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+  .nav-count.bump {
+    transform: scale(1.25);
+  }
 
   #fileInput { display: none; }
 
@@ -531,9 +836,22 @@
 </head>
 <body>
 
+<!-- Preloader -->
+<div id="preloader">
+  <div class="pre-brand">D4RKM4TT4.GUN</div>
+  <div class="pre-sub">ARSENAL SYSTEM // LOADING</div>
+  <div class="pre-line"></div>
+</div>
+
+<!-- Ambient Spotlight -->
+<div id="spotlight"></div>
+
+<!-- Toast Container -->
+<div id="toastContainer"></div>
+
 <header class="header-shell">
   <div class="top-bar">
-    <div class="brand-small">D4RKM4TT4.GUN</div>
+    <div class="brand-small" id="brandTrigger">D4RKM4TT4.GUN</div>
     <div class="top-actions">
       <button class="icon-btn" id="openSyncBtn" title="Cloud Sync">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -573,8 +891,11 @@
 </div>
 
 <div class="processing-bar" id="processingBar">
-  <div class="spinner"></div>
-  <span id="processingText">PROCESSING...</span>
+  <div class="processing-row">
+    <div class="spinner"></div>
+    <span id="processingText">PROCESSING...</span>
+  </div>
+  <div class="scan-track"><div class="scan-beam"></div></div>
 </div>
 
 <main class="catalog" id="catalog"></main>
@@ -629,8 +950,22 @@
       <button class="icon-btn" id="closeModalBtn">✕</button>
     </div>
 
-    <div class="modal-preview">
+    <div class="modal-nav-row">
+      <button class="ghost-btn" id="prevItemBtn" style="padding:7px 12px;">← PREV</button>
+      <button class="ghost-btn" id="toggleHudBtn" style="padding:7px 12px;">HUD INSPECT</button>
+      <button class="ghost-btn" id="nextItemBtn" style="padding:7px 12px;">NEXT →</button>
+    </div>
+
+    <div class="modal-preview" id="modalPreview">
       <img id="modalImage" alt="Preview" />
+      <div class="hud-overlay">
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
+        <div class="hud-sweep"></div>
+        <div class="hud-badge">TACTICAL SCAN // SUBJECT ISOLATED</div>
+      </div>
     </div>
 
     <div class="field">
@@ -696,7 +1031,7 @@
   </div>
 </div>
 
-<footer class="bottom-shell">
+<footer class="bottom-shell" id="bottomShell">
   <div class="country-strip">
     <div class="country-title">UNITED KINGDOM</div>
     <div class="country-sub">D4RKM4TT4.GUN — ARSENAL MODE</div>
@@ -787,8 +1122,12 @@
   const searchInput = document.getElementById("searchInput");
   const inventoryCount = document.getElementById("inventoryCount");
   const syncDot = document.getElementById("syncDot");
+  const bottomShell = document.getElementById("bottomShell");
+  const preloader = document.getElementById("preloader");
+  const toastContainer = document.getElementById("toastContainer");
 
   const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalPreview = document.getElementById("modalPreview");
   const modalImage = document.getElementById("modalImage");
   const editLabel = document.getElementById("editLabel");
   const editCategory = document.getElementById("editCategory");
@@ -803,6 +1142,49 @@
   const syncModalBackdrop = document.getElementById("syncModalBackdrop");
   const syncTokenInput = document.getElementById("syncTokenInput");
   const syncStatusBox = document.getElementById("syncStatusBox");
+
+  /* ---------------- Toast ---------------- */
+  function showToast(msg) {
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    toastContainer.appendChild(el);
+    setTimeout(() => {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 2600);
+  }
+
+  /* ---------------- Ambient Spotlight ---------------- */
+  window.addEventListener("pointermove", (e) => {
+    document.documentElement.style.setProperty("--mx", e.clientX + "px");
+    document.documentElement.style.setProperty("--my", e.clientY + "px");
+  }, { passive: true });
+
+  /* ---------------- Scroll auto-hide bottom bar ---------------- */
+  let lastScrollY = 0;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    if (y > 90 && y > lastScrollY + 10) {
+      bottomShell.classList.add("hidden");
+    } else if (y < lastScrollY - 10 || y < 80) {
+      bottomShell.classList.remove("hidden");
+    }
+    lastScrollY = y;
+  }, { passive: true });
+
+  /* ---------------- IntersectionObserver for Cards ---------------- */
+  const cardObserver = ("IntersectionObserver" in window)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            const card = entry.target;
+            const delay = Math.min((card.dataset.idx || 0) * 45, 320);
+            setTimeout(() => card.classList.add("in-view"), delay);
+            cardObserver.unobserve(card);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" })
+    : null;
 
   /* ---------------- IndexedDB ---------------- */
   function openDB() {
@@ -972,7 +1354,6 @@
     outCtx.imageSmoothingQuality = "high";
     outCtx.drawImage(tempCanvas, minX, minY, bw, bh, dx, dy, drawW, drawH);
 
-    // JPEG on pure white = much smaller for cloud sync
     return outCanvas.toDataURL("image/jpeg", 0.9);
   }
 
@@ -1198,7 +1579,6 @@
     let gistId = getGistId();
     if (gistId) return gistId;
 
-    // Look for existing gist
     const gists = await ghFetch("/gists?per_page=100");
     const found = (gists || []).find(g => g.description === GIST_DESC);
     if (found) {
@@ -1206,7 +1586,6 @@
       return found.id;
     }
 
-    // Create private gist
     const initialMeta = {
       version: 1,
       updatedAt: Date.now(),
@@ -1268,7 +1647,6 @@
       const gistId = await ensureGist();
       const gist = await ghFetch(`/gists/${gistId}`);
 
-      // Read remote meta
       let remoteMeta = { version: 1, updatedAt: 0, items: [], tombstones: {} };
       const metaStr = await fetchGistFileContent(gist, "meta.json");
       if (metaStr) {
@@ -1298,7 +1676,6 @@
         const localTs = local ? (local.updatedAt || local.createdAt || 0) : 0;
         const remTs = rem ? (rem.updatedAt || rem.createdAt || 0) : 0;
 
-        // Check tombstones
         const delTs = mergedTomb[id] || 0;
         if (delTs && delTs >= Math.max(localTs, remTs)) {
           if (local) idsToDeleteLocal.push(id);
@@ -1311,10 +1688,8 @@
         if (local && (!rem || localTs >= remTs)) {
           chosen = Object.assign({}, local);
           if (!rem || localTs > remTs) needUpload = true;
-          // Also ensure remote image exists
           if (!gist.files || !gist.files[`img_${id}.jpg`]) needUpload = true;
         } else if (rem) {
-          // Need remote image
           const imgFile = `img_${id}.jpg`;
           const hasLocalImage = local && local.processedImage && (localTs === remTs);
           if (hasLocalImage) {
@@ -1328,7 +1703,7 @@
             });
           } else {
             const imgContent = await fetchGistFileContent(gist, imgFile);
-            if (!imgContent) continue; // broken file
+            if (!imgContent) continue;
             let origContent = null;
             if (rem.originalFile) {
               origContent = await fetchGistFileContent(gist, rem.originalFile);
@@ -1349,7 +1724,6 @@
 
         if (!chosen) continue;
 
-        // If tombstone older than item, remove tombstone
         if (mergedTomb[id] && mergedTomb[id] < (chosen.updatedAt || 0)) {
           delete mergedTomb[id];
         }
@@ -1364,12 +1738,10 @@
         }
       }
 
-      // Delete locally removed
       for (const id of idsToDeleteLocal) {
         await dbDelete(id);
       }
 
-      // Save merged active to DB
       for (const item of mergedActive) {
         await dbPut(item);
       }
@@ -1377,7 +1749,6 @@
       items = mergedActive;
       saveTombstones(mergedTomb);
 
-      // Build new meta.json
       const metaItems = mergedActive.map(it => ({
         id: it.id,
         label: it.label,
@@ -1408,10 +1779,12 @@
       const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       updateSyncStatusUI(`Status: SYNCED (${mergedActive.length} items) at ${now}`);
       render();
+      showToast("CLOUD SYNC COMPLETE");
     } catch (err) {
       console.error("Cloud sync error:", err);
       setSyncDot("error");
       updateSyncStatusUI("Status: SYNC ERROR — " + err.message);
+      showToast("SYNC ERROR");
     } finally {
       syncInProgress = false;
       if (syncPending) {
@@ -1446,6 +1819,13 @@
       });
       categoryBar.appendChild(btn);
     }
+  }
+
+  function bumpCounter() {
+    inventoryCount.classList.remove("bump");
+    void inventoryCount.offsetWidth;
+    inventoryCount.classList.add("bump");
+    setTimeout(() => inventoryCount.classList.remove("bump"), 280);
   }
 
   function render() {
@@ -1497,9 +1877,10 @@
         });
       }
     } else {
-      for (const item of filteredItems) {
+      filteredItems.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "card";
+        card.dataset.idx = idx;
 
         const frame = document.createElement("div");
         frame.className = "image-frame";
@@ -1530,10 +1911,17 @@
         card.appendChild(frame);
         card.appendChild(meta);
         catalogEl.appendChild(card);
-      }
+
+        if (cardObserver) {
+          cardObserver.observe(card);
+        } else {
+          card.classList.add("in-view");
+        }
+      });
     }
 
     inventoryCount.textContent = `[ ${String(items.length).padStart(2, "0")} ]`;
+    bumpCounter();
   }
 
   function escapeHtml(s) {
@@ -1626,8 +2014,10 @@
     processingBar.classList.remove("active");
     render();
 
-    // Clear tombstone if re-added? UUIDs differ anyway.
-    if (addedCount > 0) triggerSync(800);
+    if (addedCount > 0) {
+      showToast(`ADDED ${addedCount} ITEM${addedCount > 1 ? "S" : ""} TO ${cat}`);
+      triggerSync(800);
+    }
   }
 
   function cleanFileName(name) {
@@ -1663,12 +2053,21 @@
     populateEditCategories(item.category);
     tolRange.value = item.tolerance || 44;
     tolValue.textContent = tolRange.value;
+    modalPreview.classList.remove("hud-active");
     modalBackdrop.classList.add("open");
   }
 
   function closeModal() {
     modalBackdrop.classList.remove("open");
     currentEditItem = null;
+  }
+
+  function stepModal(dir) {
+    if (!currentEditItem || filteredItems.length < 2) return;
+    const idx = filteredItems.findIndex(x => x.id === currentEditItem.id);
+    if (idx < 0) return;
+    const nextIdx = (idx + dir + filteredItems.length) % filteredItems.length;
+    openModal(filteredItems[nextIdx].id);
   }
 
   async function recutCurrentItem(engine) {
@@ -1687,10 +2086,11 @@
       modalImage.src = newProcessed;
       await dbPut(currentEditItem);
       render();
+      showToast(engine === "ai" ? "AI CUTOUT UPDATED" : "FAST CUTOUT UPDATED");
       triggerSync(800);
     } catch (err) {
       console.error(err);
-      alert("Re-cut failed. Please try again.");
+      showToast("RE-CUT FAILED");
     }
     processingBar.classList.remove("active");
   }
@@ -1709,6 +2109,7 @@
     a.download = `d4rkm4tt4-arsenal-backup-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
+    showToast("BACKUP EXPORTED");
   }
 
   function importBackup(file) {
@@ -1725,6 +2126,7 @@
         }
         items = await dbGetAll();
         render();
+        showToast(`IMPORTED ${incoming.length} ITEMS`);
         triggerSync(800);
       } catch (e) {
         alert("Invalid backup file.");
@@ -1739,6 +2141,14 @@
       handleFiles(e.target.files, pendingUploadCategory, pendingUploadEngine);
     }
     fileInput.value = "";
+  });
+
+  document.getElementById("brandTrigger").addEventListener("click", () => {
+    activeCategory = "ALL";
+    searchQuery = "";
+    searchInput.value = "";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   document.getElementById("uploadNav").addEventListener("click", () => openUploadModal());
@@ -1825,6 +2235,21 @@
     if (e.target === modalBackdrop) closeModal();
   });
 
+  document.getElementById("prevItemBtn").addEventListener("click", () => stepModal(-1));
+  document.getElementById("nextItemBtn").addEventListener("click", () => stepModal(1));
+
+  document.getElementById("toggleHudBtn").addEventListener("click", () => {
+    const active = modalPreview.classList.toggle("hud-active");
+    document.getElementById("toggleHudBtn").textContent = active ? "HUD ON" : "HUD INSPECT";
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (!modalBackdrop.classList.contains("open")) return;
+    if (e.key === "ArrowLeft") stepModal(-1);
+    if (e.key === "ArrowRight") stepModal(1);
+    if (e.key === "Escape") closeModal();
+  });
+
   tolRange.addEventListener("input", () => {
     tolValue.textContent = tolRange.value;
   });
@@ -1840,6 +2265,7 @@
     await dbPut(currentEditItem);
     closeModal();
     render();
+    showToast("ITEM SAVED");
     triggerSync(800);
   });
 
@@ -1853,6 +2279,7 @@
     saveTombstones(tomb);
     closeModal();
     render();
+    showToast("ITEM DELETED");
     triggerSync(800);
   });
 
@@ -1889,7 +2316,6 @@
       const user = await ghFetch("/user");
       syncStatusBox.textContent = `Status: CONNECTED AS ${user.login} — SYNCING...`;
       await runCloudSync();
-      syncStatusBox.textContent = syncStatusBox.textContent; // updated by sync
       closeSyncModal();
     } catch (err) {
       localStorage.removeItem(LS_TOKEN);
@@ -1912,6 +2338,7 @@
     syncTokenInput.value = "";
     setSyncDot("local");
     syncStatusBox.textContent = "Status: LOCAL ONLY (disconnected). Items remain saved on this device.";
+    showToast("DISCONNECTED FROM CLOUD SYNC");
   });
 
   // Drag & drop
@@ -1949,6 +2376,11 @@
       if (!it.updatedAt) it.updatedAt = it.createdAt || Date.now();
     });
     render();
+
+    // Fade out preloader
+    setTimeout(() => {
+      preloader.classList.add("done");
+    }, 650);
 
     if (getToken() && isAutoSync()) {
       setSyncDot("syncing");
