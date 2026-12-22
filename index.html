@@ -29,26 +29,29 @@
     padding-bottom: 132px;
   }
 
-  /* Top subtle header */
-  .top-bar {
+  /* Fixed header with brand + category bar */
+  .header-shell {
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 40;
+    background: #000;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.92), rgba(0,0,0,0.65), transparent);
-    pointer-events: none;
+    padding: 12px 16px 8px;
+    background: #000;
   }
-  .top-bar > * { pointer-events: auto; }
 
   .brand-small {
     font-size: 11px;
     letter-spacing: 0.22em;
     font-weight: 700;
     color: #fff;
-    opacity: 0.9;
+    opacity: 0.95;
   }
 
   .top-actions {
@@ -69,6 +72,48 @@
     opacity: 0.9;
   }
   .icon-btn:hover { opacity: 1; }
+
+  /* Category filter strip */
+  .category-bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 8px 16px 10px;
+    background: #000;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .category-bar::-webkit-scrollbar { display: none; }
+
+  .cat-chip {
+    background: transparent;
+    border: none;
+    color: #8f8f8f;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    padding: 4px 0;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+  }
+
+  .cat-chip:hover { color: #d8d8d8; }
+
+  .cat-chip.active {
+    color: #ffffff;
+  }
+
+  .cat-chip.active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -2px;
+    height: 1px;
+    background: #ffffff;
+  }
 
   /* Search bar */
   .search-panel {
@@ -98,7 +143,7 @@
 
   /* Main grid like Zara screenshot */
   .catalog {
-    padding: 56px 12px 12px;
+    padding: 112px 12px 12px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 12px;
@@ -112,6 +157,7 @@
       row-gap: 22px;
       padding-left: 8px;
       padding-right: 8px;
+      padding-top: 110px;
     }
   }
 
@@ -162,6 +208,7 @@
     color: #777;
     margin-top: 2px;
     letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .plus-btn {
@@ -241,10 +288,10 @@
   }
   .drop-overlay.active { display: flex; }
 
-  /* Processing toast / status */
+  /* Processing status */
   .processing-bar {
     position: fixed;
-    top: 54px;
+    top: 96px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 80;
@@ -270,7 +317,7 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Modal for item detail / edit */
+  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -370,6 +417,48 @@
   }
   .danger-btn:hover { border-color: #ff5a5a; }
 
+  /* Upload category picker */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .cat-option {
+    background: #111;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    padding: 14px 10px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-transform: uppercase;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .cat-option:hover {
+    border-color: #fff;
+    background: #181818;
+  }
+
+  .custom-cat-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .custom-cat-row input {
+    flex: 1;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    padding: 10px 12px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    outline: none;
+  }
+
   /* Fixed bottom Zara-like bar */
   .bottom-shell {
     position: fixed;
@@ -432,44 +521,46 @@
     color: #fff;
   }
 
-  /* Hidden file input */
   #fileInput { display: none; }
 
-  /* Mobile tweaks */
   @media (max-width: 520px) {
-    .top-bar { padding: 10px 12px; }
+    .top-bar { padding: 10px 12px 6px; }
     .country-title { font-size: 15px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Top bar -->
-<div class="top-bar">
-  <div class="brand-small">D4RKM4TT4.GUN</div>
-  <div class="top-actions">
-    <button class="icon-btn" id="openSearchBtn" title="Search">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <circle cx="11" cy="11" r="7"></circle>
-        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
-      </svg>
-    </button>
-    <button class="icon-btn" id="exportBtn" title="Export backup">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M12 3v12"></path>
-        <path d="M7 10l5 5 5-5"></path>
-        <path d="M4 20h16"></path>
-      </svg>
-    </button>
-    <button class="icon-btn" id="importBtn" title="Import backup">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M12 16V4"></path>
-        <path d="M7 9l5-5 5 5"></path>
-        <path d="M4 20h16"></path>
-      </svg>
-    </button>
+<!-- Fixed Header + Category Bar -->
+<header class="header-shell">
+  <div class="top-bar">
+    <div class="brand-small">D4RKM4TT4.GUN</div>
+    <div class="top-actions">
+      <button class="icon-btn" id="openSearchBtn" title="Search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+      </button>
+      <button class="icon-btn" id="exportBtn" title="Export backup">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3v12"></path>
+          <path d="M7 10l5 5 5-5"></path>
+          <path d="M4 20h16"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="importBtn" title="Import backup">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 16V4"></path>
+          <path d="M7 9l5-5 5 5"></path>
+          <path d="M4 20h16"></path>
+        </svg>
+      </button>
+    </div>
   </div>
-</div>
+
+  <nav class="category-bar" id="categoryBar" aria-label="Categories"></nav>
+</header>
 
 <!-- Search panel -->
 <div class="search-panel" id="searchPanel">
@@ -491,11 +582,31 @@
   DROP IMAGES TO ADD TO ARSENAL
 </div>
 
-<!-- Hidden file input -->
+<!-- Hidden file inputs -->
 <input type="file" id="fileInput" accept="image/*" multiple />
 <input type="file" id="importFileInput" accept="application/json" style="display:none" />
 
-<!-- Detail / Edit modal -->
+<!-- Upload Category Modal -->
+<div class="modal-backdrop" id="uploadModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">SELECT CATEGORY FOR UPLOAD</div>
+      <button class="icon-btn" id="closeUploadModalBtn">✕</button>
+    </div>
+
+    <div class="cat-grid" id="uploadCatGrid"></div>
+
+    <div class="field" style="margin-top: 8px;">
+      <label>OR CREATE CUSTOM CATEGORY</label>
+      <div class="custom-cat-row">
+        <input type="text" id="customCatInput" placeholder="e.g. WATCHES" />
+        <button class="ghost-btn" id="useCustomCatBtn" style="padding:10px 14px;">USE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item Detail / Edit Modal -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal">
     <div class="modal-header">
@@ -514,14 +625,7 @@
 
     <div class="field">
       <label>CATEGORY</label>
-      <select id="editCategory">
-        <option value="TOPS">TOPS</option>
-        <option value="OUTERWEAR">OUTERWEAR</option>
-        <option value="BOTTOMS">BOTTOMS</option>
-        <option value="FOOTWEAR">FOOTWEAR</option>
-        <option value="ACCESSORIES">ACCESSORIES</option>
-        <option value="GEAR / OTHER">GEAR / OTHER</option>
-      </select>
+      <select id="editCategory"></select>
     </div>
 
     <div class="field">
@@ -539,7 +643,7 @@
   </div>
 </div>
 
-<!-- Fixed bottom Zara-like bar -->
+<!-- Fixed bottom bar -->
 <footer class="bottom-shell">
   <div class="country-strip">
     <div class="country-title">UNITED KINGDOM</div>
@@ -588,13 +692,26 @@
   const STORE_NAME = "items";
   const DB_VERSION = 1;
 
+  const BASE_CATEGORIES = [
+    "CLOTHES",
+    "GADGETS",
+    "FOOTWEAR",
+    "ACCESSORIES",
+    "GEAR",
+    "OTHER"
+  ];
+
   let db = null;
   let items = [];
   let filteredItems = [];
   let currentEditItem = null;
   let searchQuery = "";
+  let activeCategory = "ALL";
+  let pendingUploadCategory = "OTHER";
+  let pendingDroppedFiles = null;
 
   const catalogEl = document.getElementById("catalog");
+  const categoryBar = document.getElementById("categoryBar");
   const fileInput = document.getElementById("fileInput");
   const importFileInput = document.getElementById("importFileInput");
   const processingBar = document.getElementById("processingBar");
@@ -610,6 +727,10 @@
   const editCategory = document.getElementById("editCategory");
   const tolRange = document.getElementById("tolRange");
   const tolValue = document.getElementById("tolValue");
+
+  const uploadModalBackdrop = document.getElementById("uploadModalBackdrop");
+  const uploadCatGrid = document.getElementById("uploadCatGrid");
+  const customCatInput = document.getElementById("customCatInput");
 
   /* ---------------- IndexedDB ---------------- */
   function openDB() {
@@ -658,12 +779,25 @@
     });
   }
 
+  /* ---------------- Category Helpers ---------------- */
+  function normalizeCategory(cat) {
+    let c = String(cat || "OTHER").trim().toUpperCase();
+    if (!c) c = "OTHER";
+    if (c === "GEAR / OTHER") c = "OTHER";
+    if (c === "CLOTHING") c = "CLOTHES";
+    return c;
+  }
+
+  function getAvailableCategories() {
+    const set = new Set(BASE_CATEGORIES);
+    for (const it of items) {
+      const c = normalizeCategory(it.category);
+      if (c) set.add(c);
+    }
+    return Array.from(set);
+  }
+
   /* ---------------- Background Removal / Zara White Studio Cutout ---------------- */
-  /**
-   * Loads an image file, detects background from border pixels,
-   * flood-fills background to transparent, feathers edges,
-   * crops to subject bounds, and centers on pure white square.
-   */
   async function processImageToZaraWhite(file, tolerance = 44, paddingRatio = 0.09) {
     const img = await loadImageFromFile(file);
     const maxDim = 1200;
@@ -684,7 +818,6 @@
     const imageData = ctx.getImageData(0, 0, w, h);
     const data = imageData.data;
 
-    // Sample border colors to estimate background color(s)
     const borderSamples = [];
     const step = Math.max(1, Math.floor(Math.min(w, h) / 80));
     for (let x = 0; x < w; x += step) {
@@ -697,15 +830,12 @@
     }
 
     const bg = medianColor(borderSamples);
-
-    // Flood fill from all border pixels that match bg within tolerance
     const total = w * h;
     const visited = new Uint8Array(total);
     const isBg = new Uint8Array(total);
     const queue = new Int32Array(total);
     let qHead = 0;
     let qTail = 0;
-
     const tolSq = tolerance * tolerance * 3;
 
     function colorDistSq(r, g, b, tr, tg, tb) {
@@ -759,13 +889,11 @@
       }
     }
 
-    // Apply alpha to background and soften edge
     for (let i = 0; i < total; i++) {
       const p = i * 4;
       if (isBg[i]) {
         data[p + 3] = 0;
       } else {
-        // Check if adjacent to bg for soft feathering
         const x = i % w;
         const y = (i / w) | 0;
         let nearBg = false;
@@ -774,7 +902,6 @@
         if (y > 0 && isBg[i - w]) nearBg = true;
         if (y < h - 1 && isBg[i + w]) nearBg = true;
         if (nearBg) {
-          // Blend alpha based on distance from bg color
           const d = Math.sqrt(colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]));
           const feather = Math.min(1, Math.max(0.25, d / (tolerance * 2.1)));
           data[p + 3] = Math.round(255 * feather);
@@ -784,7 +911,6 @@
 
     ctx.putImageData(imageData, 0, 0);
 
-    // Find bounding box of remaining subject
     let minX = w, minY = h, maxX = 0, maxY = 0;
     let found = false;
     for (let y = 0; y < h; y++) {
@@ -807,18 +933,15 @@
     const bw = Math.max(1, maxX - minX + 1);
     const bh = Math.max(1, maxY - minY + 1);
 
-    // Output square canvas (800x800) with pure white background
     const outSize = 800;
     const outCanvas = document.createElement("canvas");
     outCanvas.width = outSize;
     outCanvas.height = outSize;
     const outCtx = outCanvas.getContext("2d");
 
-    // Pure white fill
     outCtx.fillStyle = "#ffffff";
     outCtx.fillRect(0, 0, outSize, outSize);
 
-    // Fit subject inside padding
     const usable = outSize * (1 - paddingRatio * 2);
     const scale = Math.min(usable / bw, usable / bh);
     const drawW = bw * scale;
@@ -860,12 +983,33 @@
   }
 
   /* ---------------- UI Rendering ---------------- */
+  function renderCategoryBar() {
+    const cats = ["ALL", ...getAvailableCategories()];
+    categoryBar.innerHTML = "";
+
+    for (const cat of cats) {
+      const btn = document.createElement("button");
+      btn.className = "cat-chip" + (cat === activeCategory ? " active" : "");
+      btn.textContent = cat;
+      btn.addEventListener("click", () => {
+        activeCategory = cat;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      categoryBar.appendChild(btn);
+    }
+  }
+
   function render() {
+    renderCategoryBar();
+
     const q = searchQuery.trim().toLowerCase();
     filteredItems = items
       .filter(it => {
+        const itemCat = normalizeCategory(it.category);
+        if (activeCategory !== "ALL" && itemCat !== activeCategory) return false;
         if (!q) return true;
-        const hay = `${it.label || ""} ${it.category || ""}`.toLowerCase();
+        const hay = `${it.label || ""} ${itemCat}`.toLowerCase();
         return hay.includes(q);
       })
       .sort((a, b) => b.createdAt - a.createdAt);
@@ -875,14 +1019,35 @@
     if (filteredItems.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.innerHTML = `
-        <h2>ARSENAL EMPTY</h2>
-        <p>Upload photos of your clothes and items. Each one is automatically stripped from its background, centered on pure white, and cataloged in Zara-style format.</p>
-        <button class="primary-btn" id="emptyUploadBtn">UPLOAD ITEMS</button>
-      `;
+
+      if (items.length === 0) {
+        empty.innerHTML = `
+          <h2>ARSENAL EMPTY</h2>
+          <p>Upload photos of your clothes, gadgets, footwear, and gear. Each item is automatically stripped from its background and placed on a pure white Zara-style card.</p>
+          <button class="primary-btn" id="emptyUploadBtn">UPLOAD ITEMS</button>
+        `;
+      } else {
+        empty.innerHTML = `
+          <h2>NO ITEMS IN ${escapeHtml(activeCategory)}</h2>
+          <p>${q ? "No items match your search in this category." : "There are no items in this category yet."}</p>
+          <button class="primary-btn" id="showAllBtn">SHOW ALL ITEMS</button>
+        `;
+      }
+
       catalogEl.appendChild(empty);
-      const btn = document.getElementById("emptyUploadBtn");
-      if (btn) btn.addEventListener("click", () => fileInput.click());
+
+      const upBtn = document.getElementById("emptyUploadBtn");
+      if (upBtn) upBtn.addEventListener("click", openUploadModal);
+
+      const showAllBtn = document.getElementById("showAllBtn");
+      if (showAllBtn) {
+        showAllBtn.addEventListener("click", () => {
+          activeCategory = "ALL";
+          searchQuery = "";
+          searchInput.value = "";
+          render();
+        });
+      }
     } else {
       for (const item of filteredItems) {
         const card = document.createElement("div");
@@ -902,7 +1067,7 @@
 
         const sub = document.createElement("div");
         sub.className = "item-sub";
-        sub.textContent = item.category || "GEAR";
+        sub.textContent = normalizeCategory(item.category);
 
         const plus = document.createElement("button");
         plus.className = "plus-btn";
@@ -929,23 +1094,61 @@
     }[c]));
   }
 
-  /* ---------------- Upload Handling ---------------- */
-  async function handleFiles(fileList) {
+  /* ---------------- Upload Modal & Handling ---------------- */
+  function openUploadModal(filesFromDrop = null) {
+    pendingDroppedFiles = filesFromDrop;
+    uploadCatGrid.innerHTML = "";
+
+    const cats = getAvailableCategories();
+    for (const cat of cats) {
+      const btn = document.createElement("button");
+      btn.className = "cat-option";
+      btn.textContent = cat;
+      btn.addEventListener("click", () => chooseUploadCategory(cat));
+      uploadCatGrid.appendChild(btn);
+    }
+
+    customCatInput.value = "";
+    uploadModalBackdrop.classList.add("open");
+  }
+
+  function closeUploadModal() {
+    uploadModalBackdrop.classList.remove("open");
+    pendingDroppedFiles = null;
+  }
+
+  function chooseUploadCategory(cat) {
+    const clean = normalizeCategory(cat);
+    pendingUploadCategory = clean;
+    const dropped = pendingDroppedFiles;
+    uploadModalBackdrop.classList.remove("open");
+    pendingDroppedFiles = null;
+
+    if (dropped && dropped.length) {
+      handleFiles(dropped, clean);
+    } else {
+      fileInput.click();
+    }
+  }
+
+  async function handleFiles(fileList, category = "OTHER") {
     const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
     if (!files.length) return;
 
+    const cat = normalizeCategory(category);
+
     processingBar.classList.add("active");
-    processingText.textContent = `PROCESSING ${files.length} IMAGE(S)...`;
+    processingText.textContent = `PROCESSING ${files.length} IMAGE(S) → ${cat}...`;
 
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      processingText.textContent = `CUTTING OUT ${i + 1} / ${files.length}...`;
+      processingText.textContent = `CUTTING OUT ${i + 1} / ${files.length} → ${cat}...`;
       try {
         const processed = await processImageToZaraWhite(file, 44);
         const item = {
           id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
           label: cleanFileName(file.name),
-          category: "GEAR / OTHER",
+          category: cat,
           processedImage: processed,
           tolerance: 44,
           createdAt: Date.now()
@@ -970,14 +1173,30 @@
       .toUpperCase() || "UNTITLED ITEM";
   }
 
-  /* ---------------- Modal ---------------- */
+  /* ---------------- Item Modal ---------------- */
+  function populateEditCategories(selectedCat) {
+    const cats = getAvailableCategories();
+    const normalizedSelected = normalizeCategory(selectedCat);
+    if (!cats.includes(normalizedSelected)) {
+      cats.push(normalizedSelected);
+    }
+    editCategory.innerHTML = "";
+    for (const cat of cats) {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      if (cat === normalizedSelected) opt.selected = true;
+      editCategory.appendChild(opt);
+    }
+  }
+
   function openModal(id) {
     const item = items.find(x => x.id === id);
     if (!item) return;
     currentEditItem = item;
     modalImage.src = item.processedImage;
     editLabel.value = item.label || "";
-    editCategory.value = item.category || "GEAR / OTHER";
+    populateEditCategories(item.category);
     tolRange.value = item.tolerance || 44;
     tolValue.textContent = tolRange.value;
     modalBackdrop.classList.add("open");
@@ -1012,6 +1231,7 @@
         const incoming = Array.isArray(data.items) ? data.items : [];
         for (const it of incoming) {
           if (!it.id || !it.processedImage) continue;
+          it.category = normalizeCategory(it.category);
           await dbPut(it);
         }
         items = await dbGetAll();
@@ -1025,18 +1245,22 @@
 
   /* ---------------- Events ---------------- */
   fileInput.addEventListener("change", (e) => {
-    handleFiles(e.target.files);
+    if (e.target.files && e.target.files.length) {
+      handleFiles(e.target.files, pendingUploadCategory);
+    }
     fileInput.value = "";
   });
 
-  document.getElementById("uploadNav").addEventListener("click", () => fileInput.click());
+  document.getElementById("uploadNav").addEventListener("click", () => openUploadModal());
   document.getElementById("homeNav").addEventListener("click", () => {
+    activeCategory = "ALL";
     searchQuery = "";
     searchInput.value = "";
     searchPanel.classList.remove("open");
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+
   document.getElementById("searchNav").addEventListener("click", () => {
     searchPanel.classList.toggle("open");
     if (searchPanel.classList.contains("open")) searchInput.focus();
@@ -1056,6 +1280,20 @@
     render();
   });
 
+  document.getElementById("filterNav").addEventListener("click", () => {
+    activeCategory = "ALL";
+    searchQuery = "";
+    searchInput.value = "";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("countNav").addEventListener("click", () => {
+    activeCategory = "ALL";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   document.getElementById("exportBtn").addEventListener("click", exportBackup);
   document.getElementById("importBtn").addEventListener("click", () => importFileInput.click());
   importFileInput.addEventListener("change", (e) => {
@@ -1063,6 +1301,24 @@
     importFileInput.value = "";
   });
 
+  /* Upload modal controls */
+  document.getElementById("closeUploadModalBtn").addEventListener("click", closeUploadModal);
+  uploadModalBackdrop.addEventListener("click", (e) => {
+    if (e.target === uploadModalBackdrop) closeUploadModal();
+  });
+  document.getElementById("useCustomCatBtn").addEventListener("click", () => {
+    const val = customCatInput.value.trim();
+    if (!val) return;
+    chooseUploadCategory(val);
+  });
+  customCatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      document.getElementById("useCustomCatBtn").click();
+    }
+  });
+
+  /* Item modal controls */
   document.getElementById("closeModalBtn").addEventListener("click", closeModal);
   modalBackdrop.addEventListener("click", (e) => {
     if (e.target === modalBackdrop) closeModal();
@@ -1077,7 +1333,6 @@
     processingBar.classList.add("active");
     processingText.textContent = "RE-CUTTING IMAGE...";
     try {
-      // Use current displayed image to re-cut with new tolerance
       const resp = await fetch(currentEditItem.processedImage);
       const blob = await resp.blob();
       const file = new File([blob], "reprocess.png", { type: "image/png" });
@@ -1097,7 +1352,7 @@
   document.getElementById("saveItemBtn").addEventListener("click", async () => {
     if (!currentEditItem) return;
     currentEditItem.label = editLabel.value.trim() || "UNTITLED ITEM";
-    currentEditItem.category = editCategory.value;
+    currentEditItem.category = normalizeCategory(editCategory.value);
     await dbPut(currentEditItem);
     closeModal();
     render();
@@ -1112,7 +1367,7 @@
     render();
   });
 
-  // Drag & drop
+  // Drag & drop → opens category picker first
   window.addEventListener("dragover", (e) => {
     e.preventDefault();
     dropOverlay.classList.add("active");
@@ -1124,7 +1379,7 @@
     e.preventDefault();
     dropOverlay.classList.remove("active");
     if (e.dataTransfer.files && e.dataTransfer.files.length) {
-      handleFiles(e.dataTransfer.files);
+      openUploadModal(Array.from(e.dataTransfer.files));
     }
   });
 
@@ -1132,6 +1387,9 @@
   (async function init() {
     await openDB();
     items = await dbGetAll();
+    items.forEach(it => {
+      it.category = normalizeCategory(it.category);
+    });
     render();
   })();
 })();
