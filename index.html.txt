@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>D4RKM4TT4.GUN — ARSENAL</title>
+<style>
+  :root {
+    --bg: #000000;
+    --card: #ffffff;
+    --muted: #9a9a9a;
+    --line: #1c1c1c;
+    --text: #f2f2f2;
+    --accent: #ffffff;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    min-height: 100%;
+  }
+
+  body {
+    padding-bottom: 132px;
+  }
+
+  /* Top subtle header */
+  .top-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.92), rgba(0,0,0,0.65), transparent);
+    pointer-events: none;
+  }
+  .top-bar > * { pointer-events: auto; }
+
+  .brand-small {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    font-weight: 700;
+    color: #fff;
+    opacity: 0.9;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .icon-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+  }
+  .icon-btn:hover { opacity: 1; }
+
+  /* Search bar */
+  .search-panel {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    background: #000;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 16px;
+    display: none;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-panel.open { display: flex; }
+
+  .search-panel input {
+    flex: 1;
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    padding: 12px 14px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    outline: none;
+  }
+  .search-panel input:focus { border-color: #666; }
+
+  /* Main grid like Zara screenshot */
+  .catalog {
+    padding: 56px 12px 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 28px;
+  }
+
+  @media (max-width: 780px) {
+    .catalog {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 8px;
+      row-gap: 22px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .image-frame {
+    background: #ffffff;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+  }
+
+  .meta {
+    padding-top: 8px;
+    text-align: center;
+    min-height: 44px;
+  }
+
+  .item-label {
+    font-size: 11px;
+    color: #bdbdbd;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .item-sub {
+    font-size: 10px;
+    color: #777;
+    margin-top: 2px;
+    letter-spacing: 0.08em;
+  }
+
+  .plus-btn {
+    margin-top: 6px;
+    background: transparent;
+    border: none;
+    color: #bdbdbd;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 12px;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+  .plus-btn:hover {
+    color: #fff;
+    transform: scale(1.15);
+  }
+
+  /* Empty state */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 90px 20px;
+    color: #888;
+  }
+  .empty-state h2 {
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .empty-state p {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    max-width: 420px;
+    margin: 0 auto 22px;
+    line-height: 1.6;
+  }
+
+  .primary-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 12px 22px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    cursor: pointer;
+  }
+  .primary-btn:hover { background: #e6e6e6; }
+
+  .ghost-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 10px 18px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+  }
+  .ghost-btn:hover { border-color: #fff; }
+
+  /* Upload overlay */
+  .drop-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    border: 2px dashed #fff;
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+  }
+  .drop-overlay.active { display: flex; }
+
+  /* Processing toast / status */
+  .processing-bar {
+    position: fixed;
+    top: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    background: #111;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+  .processing-bar.active { display: flex; }
+
+  .spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #444;
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Modal for item detail / edit */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: #0a0a0a;
+    border: 1px solid #262626;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .modal-title {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .modal-preview {
+    background: #fff;
+    aspect-ratio: 1/1;
+    width: 100%;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .modal-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+  .field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: #9a9a9a;
+    margin-bottom: 6px;
+  }
+  .field input, .field select {
+    width: 100%;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    padding: 10px 12px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .range-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .range-row input[type="range"] {
+    flex: 1;
+    accent-color: #fff;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .danger-btn {
+    background: transparent;
+    color: #ff5a5a;
+    border: 1px solid #5a2222;
+    padding: 10px 14px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+  }
+  .danger-btn:hover { border-color: #ff5a5a; }
+
+  /* Fixed bottom Zara-like bar */
+  .bottom-shell {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    background: #000;
+    border-top: 1px solid #1e1e1e;
+  }
+
+  .country-strip {
+    text-align: center;
+    padding: 10px 12px 8px;
+    border-bottom: 1px solid #141414;
+  }
+  .country-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1.05;
+  }
+  .country-sub {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: #cfcfcf;
+    margin-top: 2px;
+  }
+
+  .nav-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    height: 54px;
+    padding: 0 8px;
+  }
+
+  .nav-item {
+    background: transparent;
+    border: none;
+    color: #d5d5d5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    opacity: 0.85;
+    height: 100%;
+  }
+  .nav-item:hover, .nav-item.active {
+    opacity: 1;
+    color: #fff;
+  }
+
+  .nav-count {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+
+  /* Hidden file input */
+  #fileInput { display: none; }
+
+  /* Mobile tweaks */
+  @media (max-width: 520px) {
+    .top-bar { padding: 10px 12px; }
+    .country-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="top-bar">
+  <div class="brand-small">D4RKM4TT4.GUN</div>
+  <div class="top-actions">
+    <button class="icon-btn" id="openSearchBtn" title="Search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+    </button>
+    <button class="icon-btn" id="exportBtn" title="Export backup">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 3v12"></path>
+        <path d="M7 10l5 5 5-5"></path>
+        <path d="M4 20h16"></path>
+      </svg>
+    </button>
+    <button class="icon-btn" id="importBtn" title="Import backup">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 16V4"></path>
+        <path d="M7 9l5-5 5 5"></path>
+        <path d="M4 20h16"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Search panel -->
+<div class="search-panel" id="searchPanel">
+  <input type="text" id="searchInput" placeholder="SEARCH ARSENAL..." />
+  <button class="ghost-btn" id="closeSearchBtn">CLOSE</button>
+</div>
+
+<!-- Processing status -->
+<div class="processing-bar" id="processingBar">
+  <div class="spinner"></div>
+  <span id="processingText">PROCESSING...</span>
+</div>
+
+<!-- Catalog grid -->
+<main class="catalog" id="catalog"></main>
+
+<!-- Drop overlay -->
+<div class="drop-overlay" id="dropOverlay">
+  DROP IMAGES TO ADD TO ARSENAL
+</div>
+
+<!-- Hidden file input -->
+<input type="file" id="fileInput" accept="image/*" multiple />
+<input type="file" id="importFileInput" accept="application/json" style="display:none" />
+
+<!-- Detail / Edit modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">ITEM DETAIL</div>
+      <button class="icon-btn" id="closeModalBtn">✕</button>
+    </div>
+
+    <div class="modal-preview">
+      <img id="modalImage" alt="Preview" />
+    </div>
+
+    <div class="field">
+      <label>LABEL / NAME / PRICE</label>
+      <input type="text" id="editLabel" placeholder="e.g. GREY LONG SLEEVE / 35.99 GBP" />
+    </div>
+
+    <div class="field">
+      <label>CATEGORY</label>
+      <select id="editCategory">
+        <option value="TOPS">TOPS</option>
+        <option value="OUTERWEAR">OUTERWEAR</option>
+        <option value="BOTTOMS">BOTTOMS</option>
+        <option value="FOOTWEAR">FOOTWEAR</option>
+        <option value="ACCESSORIES">ACCESSORIES</option>
+        <option value="GEAR / OTHER">GEAR / OTHER</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>CUTOUT TOLERANCE: <span id="tolValue">44</span></label>
+      <div class="range-row">
+        <input type="range" id="tolRange" min="15" max="90" value="44" />
+        <button class="ghost-btn" id="reprocessBtn" style="padding:8px 12px;">RE-CUT</button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="primary-btn" id="saveItemBtn">SAVE CHANGES</button>
+      <button class="danger-btn" id="deleteItemBtn">DELETE ITEM</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fixed bottom Zara-like bar -->
+<footer class="bottom-shell">
+  <div class="country-strip">
+    <div class="country-title">UNITED KINGDOM</div>
+    <div class="country-sub">D4RKM4TT4.GUN — ARSENAL MODE</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-item" id="homeNav">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 11l9-8 9 8"></path>
+        <path d="M5 10v10h14V10"></path>
+      </svg>
+      <span>HOME</span>
+    </button>
+    <button class="nav-item" id="uploadNav">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 16V4"></path>
+        <path d="M7 9l5-5 5 5"></path>
+        <path d="M4 20h16"></path>
+      </svg>
+      <span>UPLOAD</span>
+    </button>
+    <button class="nav-item" id="searchNav">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <span>SEARCH</span>
+    </button>
+    <button class="nav-item" id="filterNav">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+      </svg>
+      <span>ALL ITEMS</span>
+    </button>
+    <button class="nav-item" id="countNav" title="Total items">
+      <span class="nav-count" id="inventoryCount">[ 00 ]</span>
+      <span>ARSENAL</span>
+    </button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const DB_NAME = "d4rkm4tt4_arsenal_db";
+  const STORE_NAME = "items";
+  const DB_VERSION = 1;
+
+  let db = null;
+  let items = [];
+  let filteredItems = [];
+  let currentEditItem = null;
+  let searchQuery = "";
+
+  const catalogEl = document.getElementById("catalog");
+  const fileInput = document.getElementById("fileInput");
+  const importFileInput = document.getElementById("importFileInput");
+  const processingBar = document.getElementById("processingBar");
+  const processingText = document.getElementById("processingText");
+  const dropOverlay = document.getElementById("dropOverlay");
+  const searchPanel = document.getElementById("searchPanel");
+  const searchInput = document.getElementById("searchInput");
+  const inventoryCount = document.getElementById("inventoryCount");
+
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalImage = document.getElementById("modalImage");
+  const editLabel = document.getElementById("editLabel");
+  const editCategory = document.getElementById("editCategory");
+  const tolRange = document.getElementById("tolRange");
+  const tolValue = document.getElementById("tolValue");
+
+  /* ---------------- IndexedDB ---------------- */
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const database = e.target.result;
+        if (!database.objectStoreNames.contains(STORE_NAME)) {
+          const store = database.createObjectStore(STORE_NAME, { keyPath: "id" });
+          store.createIndex("createdAt", "createdAt", { unique: false });
+        }
+      };
+      req.onsuccess = (e) => {
+        db = e.target.result;
+        resolve(db);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbGetAll() {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readonly");
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbPut(item) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).put(item);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  function dbDelete(id) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  /* ---------------- Background Removal / Zara White Studio Cutout ---------------- */
+  /**
+   * Loads an image file, detects background from border pixels,
+   * flood-fills background to transparent, feathers edges,
+   * crops to subject bounds, and centers on pure white square.
+   */
+  async function processImageToZaraWhite(file, tolerance = 44, paddingRatio = 0.09) {
+    const img = await loadImageFromFile(file);
+    const maxDim = 1200;
+    let w = img.naturalWidth || img.width;
+    let h = img.naturalHeight || img.height;
+    if (Math.max(w, h) > maxDim) {
+      const scale = maxDim / Math.max(w, h);
+      w = Math.round(w * scale);
+      h = Math.round(h * scale);
+    }
+
+    const srcCanvas = document.createElement("canvas");
+    srcCanvas.width = w;
+    srcCanvas.height = h;
+    const ctx = srcCanvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const imageData = ctx.getImageData(0, 0, w, h);
+    const data = imageData.data;
+
+    // Sample border colors to estimate background color(s)
+    const borderSamples = [];
+    const step = Math.max(1, Math.floor(Math.min(w, h) / 80));
+    for (let x = 0; x < w; x += step) {
+      pushPixel(data, w, x, 0, borderSamples);
+      pushPixel(data, w, x, h - 1, borderSamples);
+    }
+    for (let y = 0; y < h; y += step) {
+      pushPixel(data, w, 0, y, borderSamples);
+      pushPixel(data, w, w - 1, y, borderSamples);
+    }
+
+    const bg = medianColor(borderSamples);
+
+    // Flood fill from all border pixels that match bg within tolerance
+    const total = w * h;
+    const visited = new Uint8Array(total);
+    const isBg = new Uint8Array(total);
+    const queue = new Int32Array(total);
+    let qHead = 0;
+    let qTail = 0;
+
+    const tolSq = tolerance * tolerance * 3;
+
+    function colorDistSq(r, g, b, tr, tg, tb) {
+      const dr = r - tr, dg = g - tg, db = b - tb;
+      return dr * dr + dg * dg + db * db;
+    }
+
+    function trySeed(x, y) {
+      const idx = y * w + x;
+      if (visited[idx]) return;
+      const p = idx * 4;
+      const d = colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]);
+      if (d <= tolSq) {
+        visited[idx] = 1;
+        isBg[idx] = 1;
+        queue[qTail++] = idx;
+      }
+    }
+
+    for (let x = 0; x < w; x++) {
+      trySeed(x, 0);
+      trySeed(x, h - 1);
+    }
+    for (let y = 0; y < h; y++) {
+      trySeed(0, y);
+      trySeed(w - 1, y);
+    }
+
+    while (qHead < qTail) {
+      const idx = queue[qHead++];
+      const x = idx % w;
+      const y = (idx / w) | 0;
+
+      const neighbors = [
+        x > 0 ? idx - 1 : -1,
+        x < w - 1 ? idx + 1 : -1,
+        y > 0 ? idx - w : -1,
+        y < h - 1 ? idx + w : -1
+      ];
+
+      for (let i = 0; i < 4; i++) {
+        const nIdx = neighbors[i];
+        if (nIdx < 0 || visited[nIdx]) continue;
+        const p = nIdx * 4;
+        const d = colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]);
+        if (d <= tolSq) {
+          visited[nIdx] = 1;
+          isBg[nIdx] = 1;
+          queue[qTail++] = nIdx;
+        }
+      }
+    }
+
+    // Apply alpha to background and soften edge
+    for (let i = 0; i < total; i++) {
+      const p = i * 4;
+      if (isBg[i]) {
+        data[p + 3] = 0;
+      } else {
+        // Check if adjacent to bg for soft feathering
+        const x = i % w;
+        const y = (i / w) | 0;
+        let nearBg = false;
+        if (x > 0 && isBg[i - 1]) nearBg = true;
+        if (x < w - 1 && isBg[i + 1]) nearBg = true;
+        if (y > 0 && isBg[i - w]) nearBg = true;
+        if (y < h - 1 && isBg[i + w]) nearBg = true;
+        if (nearBg) {
+          // Blend alpha based on distance from bg color
+          const d = Math.sqrt(colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]));
+          const feather = Math.min(1, Math.max(0.25, d / (tolerance * 2.1)));
+          data[p + 3] = Math.round(255 * feather);
+        }
+      }
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+
+    // Find bounding box of remaining subject
+    let minX = w, minY = h, maxX = 0, maxY = 0;
+    let found = false;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const a = data[(y * w + x) * 4 + 3];
+        if (a > 18) {
+          found = true;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+
+    if (!found) {
+      minX = 0; minY = 0; maxX = w - 1; maxY = h - 1;
+    }
+
+    const bw = Math.max(1, maxX - minX + 1);
+    const bh = Math.max(1, maxY - minY + 1);
+
+    // Output square canvas (800x800) with pure white background
+    const outSize = 800;
+    const outCanvas = document.createElement("canvas");
+    outCanvas.width = outSize;
+    outCanvas.height = outSize;
+    const outCtx = outCanvas.getContext("2d");
+
+    // Pure white fill
+    outCtx.fillStyle = "#ffffff";
+    outCtx.fillRect(0, 0, outSize, outSize);
+
+    // Fit subject inside padding
+    const usable = outSize * (1 - paddingRatio * 2);
+    const scale = Math.min(usable / bw, usable / bh);
+    const drawW = bw * scale;
+    const drawH = bh * scale;
+    const dx = (outSize - drawW) / 2;
+    const dy = (outSize - drawH) / 2;
+
+    outCtx.drawImage(srcCanvas, minX, minY, bw, bh, dx, dy, drawW, drawH);
+
+    return outCanvas.toDataURL("image/png", 0.92);
+  }
+
+  function pushPixel(data, w, x, y, arr) {
+    const p = (y * w + x) * 4;
+    arr.push([data[p], data[p + 1], data[p + 2]]);
+  }
+
+  function medianColor(pixels) {
+    if (!pixels.length) return [255, 255, 255];
+    const rs = pixels.map(p => p[0]).sort((a, b) => a - b);
+    const gs = pixels.map(p => p[1]).sort((a, b) => a - b);
+    const bs = pixels.map(p => p[2]).sort((a, b) => a - b);
+    const mid = Math.floor(pixels.length / 2);
+    return [rs[mid], gs[mid], bs[mid]];
+  }
+
+  function loadImageFromFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------------- UI Rendering ---------------- */
+  function render() {
+    const q = searchQuery.trim().toLowerCase();
+    filteredItems = items
+      .filter(it => {
+        if (!q) return true;
+        const hay = `${it.label || ""} ${it.category || ""}`.toLowerCase();
+        return hay.includes(q);
+      })
+      .sort((a, b) => b.createdAt - a.createdAt);
+
+    catalogEl.innerHTML = "";
+
+    if (filteredItems.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.innerHTML = `
+        <h2>ARSENAL EMPTY</h2>
+        <p>Upload photos of your clothes and items. Each one is automatically stripped from its background, centered on pure white, and cataloged in Zara-style format.</p>
+        <button class="primary-btn" id="emptyUploadBtn">UPLOAD ITEMS</button>
+      `;
+      catalogEl.appendChild(empty);
+      const btn = document.getElementById("emptyUploadBtn");
+      if (btn) btn.addEventListener("click", () => fileInput.click());
+    } else {
+      for (const item of filteredItems) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const frame = document.createElement("div");
+        frame.className = "image-frame";
+        frame.innerHTML = `<img src="${item.processedImage}" alt="${escapeHtml(item.label)}" loading="lazy" />`;
+        frame.addEventListener("click", () => openModal(item.id));
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+
+        const label = document.createElement("div");
+        label.className = "item-label";
+        label.textContent = item.label || "UNTITLED ITEM";
+
+        const sub = document.createElement("div");
+        sub.className = "item-sub";
+        sub.textContent = item.category || "GEAR";
+
+        const plus = document.createElement("button");
+        plus.className = "plus-btn";
+        plus.textContent = "+";
+        plus.title = "Edit / details";
+        plus.addEventListener("click", () => openModal(item.id));
+
+        meta.appendChild(label);
+        meta.appendChild(sub);
+        meta.appendChild(plus);
+
+        card.appendChild(frame);
+        card.appendChild(meta);
+        catalogEl.appendChild(card);
+      }
+    }
+
+    inventoryCount.textContent = `[ ${String(items.length).padStart(2, "0")} ]`;
+  }
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  /* ---------------- Upload Handling ---------------- */
+  async function handleFiles(fileList) {
+    const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
+    if (!files.length) return;
+
+    processingBar.classList.add("active");
+    processingText.textContent = `PROCESSING ${files.length} IMAGE(S)...`;
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      processingText.textContent = `CUTTING OUT ${i + 1} / ${files.length}...`;
+      try {
+        const processed = await processImageToZaraWhite(file, 44);
+        const item = {
+          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+          label: cleanFileName(file.name),
+          category: "GEAR / OTHER",
+          processedImage: processed,
+          tolerance: 44,
+          createdAt: Date.now()
+        };
+        await dbPut(item);
+        items.push(item);
+      } catch (err) {
+        console.error("Failed to process", file.name, err);
+      }
+    }
+
+    processingBar.classList.remove("active");
+    render();
+  }
+
+  function cleanFileName(name) {
+    return name
+      .replace(/\.[^.]+$/, "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toUpperCase() || "UNTITLED ITEM";
+  }
+
+  /* ---------------- Modal ---------------- */
+  function openModal(id) {
+    const item = items.find(x => x.id === id);
+    if (!item) return;
+    currentEditItem = item;
+    modalImage.src = item.processedImage;
+    editLabel.value = item.label || "";
+    editCategory.value = item.category || "GEAR / OTHER";
+    tolRange.value = item.tolerance || 44;
+    tolValue.textContent = tolRange.value;
+    modalBackdrop.classList.add("open");
+  }
+
+  function closeModal() {
+    modalBackdrop.classList.remove("open");
+    currentEditItem = null;
+  }
+
+  /* ---------------- Export / Import ---------------- */
+  async function exportBackup() {
+    const payload = {
+      app: "D4RKM4TT4.GUN",
+      exportedAt: new Date().toISOString(),
+      items
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `d4rkm4tt4-arsenal-backup-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importBackup(file) {
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const data = JSON.parse(reader.result);
+        const incoming = Array.isArray(data.items) ? data.items : [];
+        for (const it of incoming) {
+          if (!it.id || !it.processedImage) continue;
+          await dbPut(it);
+        }
+        items = await dbGetAll();
+        render();
+      } catch (e) {
+        alert("Invalid backup file.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------------- Events ---------------- */
+  fileInput.addEventListener("change", (e) => {
+    handleFiles(e.target.files);
+    fileInput.value = "";
+  });
+
+  document.getElementById("uploadNav").addEventListener("click", () => fileInput.click());
+  document.getElementById("homeNav").addEventListener("click", () => {
+    searchQuery = "";
+    searchInput.value = "";
+    searchPanel.classList.remove("open");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.getElementById("searchNav").addEventListener("click", () => {
+    searchPanel.classList.toggle("open");
+    if (searchPanel.classList.contains("open")) searchInput.focus();
+  });
+  document.getElementById("openSearchBtn").addEventListener("click", () => {
+    searchPanel.classList.toggle("open");
+    if (searchPanel.classList.contains("open")) searchInput.focus();
+  });
+  document.getElementById("closeSearchBtn").addEventListener("click", () => {
+    searchPanel.classList.remove("open");
+    searchQuery = "";
+    searchInput.value = "";
+    render();
+  });
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    render();
+  });
+
+  document.getElementById("exportBtn").addEventListener("click", exportBackup);
+  document.getElementById("importBtn").addEventListener("click", () => importFileInput.click());
+  importFileInput.addEventListener("change", (e) => {
+    if (e.target.files[0]) importBackup(e.target.files[0]);
+    importFileInput.value = "";
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+  modalBackdrop.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+
+  tolRange.addEventListener("input", () => {
+    tolValue.textContent = tolRange.value;
+  });
+
+  document.getElementById("reprocessBtn").addEventListener("click", async () => {
+    if (!currentEditItem) return;
+    processingBar.classList.add("active");
+    processingText.textContent = "RE-CUTTING IMAGE...";
+    try {
+      // Use current displayed image to re-cut with new tolerance
+      const resp = await fetch(currentEditItem.processedImage);
+      const blob = await resp.blob();
+      const file = new File([blob], "reprocess.png", { type: "image/png" });
+      const tol = Number(tolRange.value);
+      const newProcessed = await processImageToZaraWhite(file, tol);
+      currentEditItem.processedImage = newProcessed;
+      currentEditItem.tolerance = tol;
+      modalImage.src = newProcessed;
+      await dbPut(currentEditItem);
+      render();
+    } catch (err) {
+      console.error(err);
+    }
+    processingBar.classList.remove("active");
+  });
+
+  document.getElementById("saveItemBtn").addEventListener("click", async () => {
+    if (!currentEditItem) return;
+    currentEditItem.label = editLabel.value.trim() || "UNTITLED ITEM";
+    currentEditItem.category = editCategory.value;
+    await dbPut(currentEditItem);
+    closeModal();
+    render();
+  });
+
+  document.getElementById("deleteItemBtn").addEventListener("click", async () => {
+    if (!currentEditItem) return;
+    const id = currentEditItem.id;
+    await dbDelete(id);
+    items = items.filter(x => x.id !== id);
+    closeModal();
+    render();
+  });
+
+  // Drag & drop
+  window.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropOverlay.classList.add("active");
+  });
+  window.addEventListener("dragleave", (e) => {
+    if (e.relatedTarget === null) dropOverlay.classList.remove("active");
+  });
+  window.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropOverlay.classList.remove("active");
+    if (e.dataTransfer.files && e.dataTransfer.files.length) {
+      handleFiles(e.dataTransfer.files);
+    }
+  });
+
+  /* ---------------- Init ---------------- */
+  (async function init() {
+    await openDB();
+    items = await dbGetAll();
+    render();
+  })();
+})();
+</script>
+</body>
+</html>
