@@ -25,11 +25,8 @@
     min-height: 100%;
   }
 
-  body {
-    padding-bottom: 132px;
-  }
+  body { padding-bottom: 132px; }
 
-  /* Fixed header with brand + category bar */
   .header-shell {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -56,7 +53,7 @@
 
   .top-actions {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     align-items: center;
   }
 
@@ -70,10 +67,24 @@
     align-items: center;
     justify-content: center;
     opacity: 0.9;
+    position: relative;
   }
   .icon-btn:hover { opacity: 1; }
 
-  /* Category filter strip */
+  .sync-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #666;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+  }
+  .sync-dot.synced { background: #35d07f; }
+  .sync-dot.syncing { background: #f5c542; }
+  .sync-dot.error { background: #ff5a5a; }
+  .sync-dot.local { background: #888; }
+
   .category-bar {
     display: flex;
     align-items: center;
@@ -100,13 +111,8 @@
     flex-shrink: 0;
     transition: color 0.15s ease;
   }
-
   .cat-chip:hover { color: #d8d8d8; }
-
-  .cat-chip.active {
-    color: #ffffff;
-  }
-
+  .cat-chip.active { color: #ffffff; }
   .cat-chip.active::after {
     content: "";
     position: absolute;
@@ -115,7 +121,6 @@
     background: #ffffff;
   }
 
-  /* Search bar */
   .search-panel {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -141,7 +146,6 @@
   }
   .search-panel input:focus { border-color: #666; }
 
-  /* Main grid */
   .catalog {
     padding: 112px 12px 12px;
     display: grid;
@@ -161,11 +165,7 @@
     }
   }
 
-  .card {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
+  .card { display: flex; flex-direction: column; align-items: stretch; }
 
   .image-frame {
     background: #ffffff;
@@ -187,11 +187,7 @@
     user-select: none;
   }
 
-  .meta {
-    padding-top: 8px;
-    text-align: center;
-    min-height: 44px;
-  }
+  .meta { padding-top: 8px; text-align: center; min-height: 44px; }
 
   .item-label {
     font-size: 11px;
@@ -222,18 +218,9 @@
     padding: 4px 12px;
     transition: color 0.15s ease, transform 0.15s ease;
   }
-  .plus-btn:hover {
-    color: #fff;
-    transform: scale(1.15);
-  }
+  .plus-btn:hover { color: #fff; transform: scale(1.15); }
 
-  /* Empty state */
-  .empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 90px 20px;
-    color: #888;
-  }
+  .empty-state { grid-column: 1 / -1; text-align: center; padding: 90px 20px; color: #888; }
   .empty-state h2 {
     color: #fff;
     font-size: 15px;
@@ -272,7 +259,6 @@
   }
   .ghost-btn:hover { border-color: #fff; }
 
-  /* Upload overlay */
   .drop-overlay {
     position: fixed;
     inset: 0;
@@ -288,7 +274,6 @@
   }
   .drop-overlay.active { display: flex; }
 
-  /* Processing status */
   .processing-bar {
     position: fixed;
     top: 96px;
@@ -319,7 +304,6 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -348,6 +332,7 @@
     align-items: center;
     margin-bottom: 16px;
   }
+
   .modal-title {
     font-size: 12px;
     letter-spacing: 0.2em;
@@ -365,15 +350,9 @@
     justify-content: center;
     overflow: hidden;
   }
-  .modal-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
+  .modal-preview img { width: 100%; height: 100%; object-fit: contain; }
 
-  .field {
-    margin-bottom: 12px;
-  }
+  .field { margin-bottom: 12px; }
   .field label {
     display: block;
     font-size: 10px;
@@ -391,15 +370,8 @@
     outline: none;
   }
 
-  .range-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .range-row input[type="range"] {
-    flex: 1;
-    accent-color: #fff;
-  }
+  .range-row { display: flex; align-items: center; gap: 10px; }
+  .range-row input[type="range"] { flex: 1; accent-color: #fff; }
 
   .modal-actions {
     display: flex;
@@ -419,7 +391,6 @@
   }
   .danger-btn:hover { border-color: #ff5a5a; }
 
-  /* Upload category / engine picker */
   .cat-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -438,12 +409,8 @@
     cursor: pointer;
     text-align: center;
     text-transform: uppercase;
-    transition: border-color 0.15s ease, background 0.15s ease;
   }
-  .cat-option:hover {
-    border-color: #fff;
-    background: #181818;
-  }
+  .cat-option:hover { border-color: #fff; background: #181818; }
 
   .engine-grid {
     display: grid;
@@ -463,25 +430,11 @@
     flex-direction: column;
     gap: 4px;
   }
-  .engine-option.active {
-    border-color: #fff;
-    background: #181818;
-  }
-  .engine-option strong {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-  }
-  .engine-option span {
-    font-size: 10px;
-    color: #9a9a9a;
-    letter-spacing: 0.04em;
-  }
+  .engine-option.active { border-color: #fff; background: #181818; }
+  .engine-option strong { font-size: 11px; letter-spacing: 0.14em; }
+  .engine-option span { font-size: 10px; color: #9a9a9a; letter-spacing: 0.04em; }
 
-  .custom-cat-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
+  .custom-cat-row { display: flex; gap: 8px; margin-bottom: 6px; }
   .custom-cat-row input {
     flex: 1;
     background: #111;
@@ -493,7 +446,25 @@
     outline: none;
   }
 
-  /* Fixed bottom Zara-like bar */
+  .sync-status-box {
+    background: #111;
+    border: 1px solid #262626;
+    padding: 12px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #ccc;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .sync-help {
+    font-size: 10px;
+    color: #888;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    margin-top: 10px;
+  }
+
   .bottom-shell {
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -507,6 +478,7 @@
     padding: 10px 12px 8px;
     border-bottom: 1px solid #141414;
   }
+
   .country-title {
     font-size: 16px;
     font-weight: 800;
@@ -514,6 +486,7 @@
     color: #fff;
     line-height: 1.05;
   }
+
   .country-sub {
     font-size: 9px;
     letter-spacing: 0.16em;
@@ -544,16 +517,9 @@
     opacity: 0.85;
     height: 100%;
   }
-  .nav-item:hover, .nav-item.active {
-    opacity: 1;
-    color: #fff;
-  }
+  .nav-item:hover, .nav-item.active { opacity: 1; color: #fff; }
 
-  .nav-count {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: #fff;
-  }
+  .nav-count { font-size: 11px; letter-spacing: 0.08em; color: #fff; }
 
   #fileInput { display: none; }
 
@@ -565,11 +531,16 @@
 </head>
 <body>
 
-<!-- Fixed Header + Category Bar -->
 <header class="header-shell">
   <div class="top-bar">
     <div class="brand-small">D4RKM4TT4.GUN</div>
     <div class="top-actions">
+      <button class="icon-btn" id="openSyncBtn" title="Cloud Sync">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M7 18a4.5 4.5 0 0 1-.9-8.9A5.5 5.5 0 0 1 17 8.5a4 4 0 0 1 0 8H7z"></path>
+        </svg>
+        <span class="sync-dot local" id="syncDot"></span>
+      </button>
       <button class="icon-btn" id="openSearchBtn" title="Search">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <circle cx="11" cy="11" r="7"></circle>
@@ -596,31 +567,24 @@
   <nav class="category-bar" id="categoryBar" aria-label="Categories"></nav>
 </header>
 
-<!-- Search panel -->
 <div class="search-panel" id="searchPanel">
   <input type="text" id="searchInput" placeholder="SEARCH ARSENAL..." />
   <button class="ghost-btn" id="closeSearchBtn">CLOSE</button>
 </div>
 
-<!-- Processing status -->
 <div class="processing-bar" id="processingBar">
   <div class="spinner"></div>
   <span id="processingText">PROCESSING...</span>
 </div>
 
-<!-- Catalog grid -->
 <main class="catalog" id="catalog"></main>
 
-<!-- Drop overlay -->
-<div class="drop-overlay" id="dropOverlay">
-  DROP IMAGES TO ADD TO ARSENAL
-</div>
+<div class="drop-overlay" id="dropOverlay">DROP IMAGES TO ADD TO ARSENAL</div>
 
-<!-- Hidden file inputs -->
 <input type="file" id="fileInput" accept="image/*" multiple />
 <input type="file" id="importFileInput" accept="application/json" style="display:none" />
 
-<!-- Upload Category & Cutout Engine Modal -->
+<!-- Upload Modal -->
 <div class="modal-backdrop" id="uploadModalBackdrop">
   <div class="modal">
     <div class="modal-header">
@@ -639,11 +603,11 @@
     <div class="engine-grid" id="uploadEngineGrid">
       <button class="engine-option active" data-engine="ai" type="button">
         <strong>AI SUBJECT CUTOUT (RECOMMENDED)</strong>
-        <span>Isolates model / item from any complex background (street, room, wall). First run loads AI model (~15–30s).</span>
+        <span>Isolates model / item from complex backgrounds. First run loads model (~15–30s).</span>
       </button>
       <button class="engine-option" data-engine="fast" type="button">
         <strong>FAST STUDIO CUTOUT</strong>
-        <span>Instant offline border flood-fill. Best for flat-lay items on a plain white / solid background.</span>
+        <span>Instant offline border flood-fill. Best for plain white / solid backgrounds.</span>
       </button>
     </div>
 
@@ -657,11 +621,11 @@
   </div>
 </div>
 
-<!-- Item Detail / Edit Modal -->
+<!-- Item Modal -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title" id="modalTitle">ITEM DETAIL</div>
+      <div class="modal-title">ITEM DETAIL</div>
       <button class="icon-btn" id="closeModalBtn">✕</button>
     </div>
 
@@ -700,7 +664,38 @@
   </div>
 </div>
 
-<!-- Fixed bottom bar -->
+<!-- Cloud Sync Modal -->
+<div class="modal-backdrop" id="syncModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">CLOUD SYNC — CROSS DEVICE</div>
+      <button class="icon-btn" id="closeSyncModalBtn">✕</button>
+    </div>
+
+    <div class="sync-status-box" id="syncStatusBox">
+      Status: LOCAL ONLY
+    </div>
+
+    <div class="field">
+      <label>GITHUB PERSONAL ACCESS TOKEN (CLASSIC — `gist` SCOPE)</label>
+      <input type="password" id="syncTokenInput" placeholder="ghp_..." autocomplete="off" />
+    </div>
+
+    <div class="modal-actions" style="margin-top: 10px;">
+      <button class="primary-btn" id="connectSyncBtn">CONNECT & SYNC</button>
+      <button class="ghost-btn" id="syncNowBtn">SYNC NOW</button>
+      <button class="danger-btn" id="disconnectSyncBtn">DISCONNECT</button>
+    </div>
+
+    <div class="sync-help">
+      1. GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic).<br/>
+      2. Generate new token → tick <strong>gist</strong> → copy token.<br/>
+      3. Paste above on each device. Your items auto-save to a private Gist and sync automatically.<br/>
+      Keep the token private — it only has gist access.
+    </div>
+  </div>
+</div>
+
 <footer class="bottom-shell">
   <div class="country-strip">
     <div class="country-title">UNITED KINGDOM</div>
@@ -749,6 +744,13 @@
   const STORE_NAME = "items";
   const DB_VERSION = 1;
 
+  const LS_TOKEN = "d4rk_gh_token";
+  const LS_GIST_ID = "d4rk_gist_id";
+  const LS_AUTO_SYNC = "d4rk_auto_sync";
+  const LS_TOMBSTONES = "d4rk_tombstones";
+
+  const GIST_DESC = "D4RKM4TT4.GUN ARSENAL SYNC";
+
   const BASE_CATEGORIES = [
     "CLOTHES",
     "GADGETS",
@@ -768,8 +770,11 @@
   let pendingUploadEngine = "ai";
   let pendingDroppedFiles = null;
 
-  // Cached AI remover module
   let imglyRemoveBackground = null;
+
+  let syncInProgress = false;
+  let syncPending = false;
+  let syncDebounceTimer = null;
 
   const catalogEl = document.getElementById("catalog");
   const categoryBar = document.getElementById("categoryBar");
@@ -781,6 +786,7 @@
   const searchPanel = document.getElementById("searchPanel");
   const searchInput = document.getElementById("searchInput");
   const inventoryCount = document.getElementById("inventoryCount");
+  const syncDot = document.getElementById("syncDot");
 
   const modalBackdrop = document.getElementById("modalBackdrop");
   const modalImage = document.getElementById("modalImage");
@@ -793,6 +799,10 @@
   const uploadCatGrid = document.getElementById("uploadCatGrid");
   const uploadEngineGrid = document.getElementById("uploadEngineGrid");
   const customCatInput = document.getElementById("customCatInput");
+
+  const syncModalBackdrop = document.getElementById("syncModalBackdrop");
+  const syncTokenInput = document.getElementById("syncTokenInput");
+  const syncStatusBox = document.getElementById("syncStatusBox");
 
   /* ---------------- IndexedDB ---------------- */
   function openDB() {
@@ -841,7 +851,7 @@
     });
   }
 
-  /* ---------------- Category Helpers ---------------- */
+  /* ---------------- Helpers ---------------- */
   function normalizeCategory(cat) {
     let c = String(cat || "OTHER").trim().toUpperCase();
     if (!c) c = "OTHER";
@@ -859,7 +869,6 @@
     return Array.from(set);
   }
 
-  /* ---------------- Image Loading & Helpers ---------------- */
   function loadImageFromBlob(blob) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(blob);
@@ -878,7 +887,7 @@
 
   function dataUrlToBlob(dataUrl) {
     const parts = dataUrl.split(",");
-    const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
     const bstr = atob(parts[1]);
     const u8arr = new Uint8Array(bstr.length);
     for (let i = 0; i < bstr.length; i++) {
@@ -887,7 +896,7 @@
     return new Blob([u8arr], { type: mime });
   }
 
-  async function fileToDownscaledDataUrl(file, maxDim = 1200, mime = "image/jpeg", quality = 0.88) {
+  async function fileToDownscaledDataUrl(file, maxDim = 1000, mime = "image/jpeg", quality = 0.86) {
     const img = await loadImageFromBlob(file);
     let w = img.naturalWidth || img.width;
     let h = img.naturalHeight || img.height;
@@ -908,9 +917,8 @@
     return canvas.toDataURL(mime, quality);
   }
 
-  /* ---------------- Final Zara White Square Compositing ---------------- */
+  /* ---------------- Zara White Compositing ---------------- */
   function compositeTransparentToZaraWhite(img, paddingRatio = 0.09, outSize = 800) {
-    // Draw source to temp canvas to inspect alpha bounding box
     const w = img.naturalWidth || img.width;
     const h = img.naturalHeight || img.height;
 
@@ -950,7 +958,6 @@
     outCanvas.height = outSize;
     const outCtx = outCanvas.getContext("2d");
 
-    // Pure white background
     outCtx.fillStyle = "#ffffff";
     outCtx.fillRect(0, 0, outSize, outSize);
 
@@ -965,16 +972,14 @@
     outCtx.imageSmoothingQuality = "high";
     outCtx.drawImage(tempCanvas, minX, minY, bw, bh, dx, dy, drawW, drawH);
 
-    return outCanvas.toDataURL("image/png", 0.94);
+    // JPEG on pure white = much smaller for cloud sync
+    return outCanvas.toDataURL("image/jpeg", 0.9);
   }
 
   /* ---------------- AI Background Removal ---------------- */
   async function loadImglyModule() {
     if (imglyRemoveBackground) return imglyRemoveBackground;
-
     processingText.textContent = "LOADING AI MODEL (FIRST TIME ONLY)...";
-
-    // Load @imgly/background-removal via ESM CDN
     const mod = await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
     if (!mod || typeof mod.removeBackground !== "function") {
       throw new Error("AI module loaded but removeBackground missing");
@@ -984,8 +989,7 @@
   }
 
   async function processWithAI(sourceBlob) {
-    // Downscale source to max 1024px to keep memory reasonable on iPad
-    const downscaledDataUrl = await fileToDownscaledDataUrl(sourceBlob, 1024, "image/jpeg", 0.9);
+    const downscaledDataUrl = await fileToDownscaledDataUrl(sourceBlob, 768, "image/jpeg", 0.88);
     const inputBlob = dataUrlToBlob(downscaledDataUrl);
 
     const removeBackground = await loadImglyModule();
@@ -1006,7 +1010,7 @@
     return compositeTransparentToZaraWhite(cutoutImg, 0.09, 800);
   }
 
-  /* ---------------- Fast Flood-Fill Background Removal ---------------- */
+  /* ---------------- Fast Flood Fill ---------------- */
   async function processWithFastStudio(sourceBlob, tolerance = 44, paddingRatio = 0.09) {
     const img = await loadImageFromBlob(sourceBlob);
     const maxDim = 1200;
@@ -1119,7 +1123,6 @@
     }
 
     ctx.putImageData(imageData, 0, 0);
-
     return compositeTransparentToZaraWhite(srcCanvas, paddingRatio, 800);
   }
 
@@ -1148,6 +1151,283 @@
       processingText.textContent = "AI FAILED — USING FAST CUTOUT FALLBACK...";
       return await processWithFastStudio(sourceBlob, tolerance);
     }
+  }
+
+  /* ---------------- Cloud Sync (Private GitHub Gist) ---------------- */
+  function getToken() { return localStorage.getItem(LS_TOKEN) || ""; }
+  function getGistId() { return localStorage.getItem(LS_GIST_ID) || ""; }
+  function isAutoSync() {
+    const v = localStorage.getItem(LS_AUTO_SYNC);
+    return v === null ? true : v === "true";
+  }
+  function getTombstones() {
+    try { return JSON.parse(localStorage.getItem(LS_TOMBSTONES) || "{}"); }
+    catch { return {}; }
+  }
+  function saveTombstones(obj) {
+    localStorage.setItem(LS_TOMBSTONES, JSON.stringify(obj));
+  }
+
+  function setSyncDot(state) {
+    syncDot.className = "sync-dot " + state;
+  }
+
+  function updateSyncStatusUI(text) {
+    if (syncStatusBox) syncStatusBox.textContent = text;
+  }
+
+  async function ghFetch(path, options = {}) {
+    const token = getToken();
+    if (!token) throw new Error("No GitHub token");
+    const headers = Object.assign({
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json"
+    }, options.headers || {});
+    const resp = await fetch("https://api.github.com" + path, Object.assign({}, options, { headers }));
+    if (!resp.ok) {
+      let msg = `${resp.status} ${resp.statusText}`;
+      try { const j = await resp.json(); if (j && j.message) msg += " — " + j.message; } catch {}
+      throw new Error(msg);
+    }
+    return resp.json();
+  }
+
+  async function ensureGist() {
+    let gistId = getGistId();
+    if (gistId) return gistId;
+
+    // Look for existing gist
+    const gists = await ghFetch("/gists?per_page=100");
+    const found = (gists || []).find(g => g.description === GIST_DESC);
+    if (found) {
+      localStorage.setItem(LS_GIST_ID, found.id);
+      return found.id;
+    }
+
+    // Create private gist
+    const initialMeta = {
+      version: 1,
+      updatedAt: Date.now(),
+      items: [],
+      tombstones: {}
+    };
+    const created = await ghFetch("/gists", {
+      method: "POST",
+      body: JSON.stringify({
+        description: GIST_DESC,
+        public: false,
+        files: {
+          "meta.json": { content: JSON.stringify(initialMeta, null, 2) }
+        }
+      })
+    });
+    localStorage.setItem(LS_GIST_ID, created.id);
+    return created.id;
+  }
+
+  async function fetchGistFileContent(gist, filename) {
+    const f = gist.files && gist.files[filename];
+    if (!f) return null;
+    if (!f.truncated && typeof f.content === "string") return f.content;
+    if (f.raw_url) {
+      const token = getToken();
+      const resp = await fetch(f.raw_url, {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (!resp.ok) throw new Error("Failed raw fetch " + filename);
+      return await resp.text();
+    }
+    return null;
+  }
+
+  async function runCloudSync() {
+    const token = getToken();
+    if (!token) {
+      setSyncDot("local");
+      updateSyncStatusUI("Status: LOCAL ONLY — paste a GitHub token to sync across devices.");
+      return;
+    }
+    if (!isAutoSync()) {
+      setSyncDot("local");
+      updateSyncStatusUI("Status: LOCAL (auto-sync off)");
+      return;
+    }
+    if (syncInProgress) {
+      syncPending = true;
+      return;
+    }
+
+    syncInProgress = true;
+    syncPending = false;
+    setSyncDot("syncing");
+    updateSyncStatusUI("Status: SYNCING...");
+
+    try {
+      const gistId = await ensureGist();
+      const gist = await ghFetch(`/gists/${gistId}`);
+
+      // Read remote meta
+      let remoteMeta = { version: 1, updatedAt: 0, items: [], tombstones: {} };
+      const metaStr = await fetchGistFileContent(gist, "meta.json");
+      if (metaStr) {
+        try { remoteMeta = JSON.parse(metaStr); } catch {}
+      }
+
+      const localTomb = getTombstones();
+      const remoteTomb = remoteMeta.tombstones || {};
+      const mergedTomb = {};
+
+      for (const id of Object.keys(remoteTomb)) mergedTomb[id] = remoteTomb[id];
+      for (const id of Object.keys(localTomb)) {
+        if (!mergedTomb[id] || localTomb[id] > mergedTomb[id]) mergedTomb[id] = localTomb[id];
+      }
+
+      const localMap = new Map(items.map(it => [it.id, it]));
+      const remoteMetaMap = new Map((remoteMeta.items || []).map(it => [it.id, it]));
+      const allIds = new Set([...localMap.keys(), ...remoteMetaMap.keys()]);
+
+      const mergedActive = [];
+      const filesPatch = {};
+      const idsToDeleteLocal = [];
+
+      for (const id of allIds) {
+        const local = localMap.get(id);
+        const rem = remoteMetaMap.get(id);
+        const localTs = local ? (local.updatedAt || local.createdAt || 0) : 0;
+        const remTs = rem ? (rem.updatedAt || rem.createdAt || 0) : 0;
+
+        // Check tombstones
+        const delTs = mergedTomb[id] || 0;
+        if (delTs && delTs >= Math.max(localTs, remTs)) {
+          if (local) idsToDeleteLocal.push(id);
+          continue;
+        }
+
+        let chosen = null;
+        let needUpload = false;
+
+        if (local && (!rem || localTs >= remTs)) {
+          chosen = Object.assign({}, local);
+          if (!rem || localTs > remTs) needUpload = true;
+          // Also ensure remote image exists
+          if (!gist.files || !gist.files[`img_${id}.jpg`]) needUpload = true;
+        } else if (rem) {
+          // Need remote image
+          const imgFile = `img_${id}.jpg`;
+          const hasLocalImage = local && local.processedImage && (localTs === remTs);
+          if (hasLocalImage) {
+            chosen = Object.assign({}, local, {
+              label: rem.label,
+              category: rem.category,
+              engineUsed: rem.engineUsed || local.engineUsed,
+              tolerance: rem.tolerance || local.tolerance,
+              createdAt: rem.createdAt || local.createdAt,
+              updatedAt: remTs
+            });
+          } else {
+            const imgContent = await fetchGistFileContent(gist, imgFile);
+            if (!imgContent) continue; // broken file
+            let origContent = null;
+            if (rem.originalFile) {
+              origContent = await fetchGistFileContent(gist, rem.originalFile);
+            }
+            chosen = {
+              id,
+              label: rem.label || "UNTITLED ITEM",
+              category: normalizeCategory(rem.category),
+              processedImage: imgContent,
+              originalImage: origContent || (local ? local.originalImage : null),
+              engineUsed: rem.engineUsed || "ai",
+              tolerance: rem.tolerance || 44,
+              createdAt: rem.createdAt || Date.now(),
+              updatedAt: remTs || Date.now()
+            };
+          }
+        }
+
+        if (!chosen) continue;
+
+        // If tombstone older than item, remove tombstone
+        if (mergedTomb[id] && mergedTomb[id] < (chosen.updatedAt || 0)) {
+          delete mergedTomb[id];
+        }
+
+        mergedActive.push(chosen);
+
+        if (needUpload) {
+          filesPatch[`img_${chosen.id}.jpg`] = { content: chosen.processedImage };
+          if (chosen.originalImage) {
+            filesPatch[`orig_${chosen.id}.jpg`] = { content: chosen.originalImage };
+          }
+        }
+      }
+
+      // Delete locally removed
+      for (const id of idsToDeleteLocal) {
+        await dbDelete(id);
+      }
+
+      // Save merged active to DB
+      for (const item of mergedActive) {
+        await dbPut(item);
+      }
+
+      items = mergedActive;
+      saveTombstones(mergedTomb);
+
+      // Build new meta.json
+      const metaItems = mergedActive.map(it => ({
+        id: it.id,
+        label: it.label,
+        category: normalizeCategory(it.category),
+        imageFile: `img_${it.id}.jpg`,
+        originalFile: it.originalImage ? `orig_${it.id}.jpg` : null,
+        engineUsed: it.engineUsed || "ai",
+        tolerance: it.tolerance || 44,
+        createdAt: it.createdAt,
+        updatedAt: it.updatedAt || it.createdAt
+      }));
+
+      const newMeta = {
+        version: 1,
+        updatedAt: Date.now(),
+        items: metaItems,
+        tombstones: mergedTomb
+      };
+
+      filesPatch["meta.json"] = { content: JSON.stringify(newMeta, null, 2) };
+
+      await ghFetch(`/gists/${gistId}`, {
+        method: "PATCH",
+        body: JSON.stringify({ files: filesPatch })
+      });
+
+      setSyncDot("synced");
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      updateSyncStatusUI(`Status: SYNCED (${mergedActive.length} items) at ${now}`);
+      render();
+    } catch (err) {
+      console.error("Cloud sync error:", err);
+      setSyncDot("error");
+      updateSyncStatusUI("Status: SYNC ERROR — " + err.message);
+    } finally {
+      syncInProgress = false;
+      if (syncPending) {
+        syncPending = false;
+        triggerSync(300);
+      }
+    }
+  }
+
+  function triggerSync(delay = 1200) {
+    if (!getToken() || !isAutoSync()) {
+      setSyncDot("local");
+      return;
+    }
+    clearTimeout(syncDebounceTimer);
+    syncDebounceTimer = setTimeout(() => runCloudSync(), delay);
   }
 
   /* ---------------- UI Rendering ---------------- */
@@ -1180,7 +1460,7 @@
         const hay = `${it.label || ""} ${itemCat}`.toLowerCase();
         return hay.includes(q);
       })
-      .sort((a, b) => b.createdAt - a.createdAt);
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
     catalogEl.innerHTML = "";
 
@@ -1191,7 +1471,7 @@
       if (items.length === 0) {
         empty.innerHTML = `
           <h2>ARSENAL EMPTY</h2>
-          <p>Upload photos of your clothes, gadgets, footwear, and gear. The AI engine strips complex backgrounds and places your subject on a pure white Zara-style card.</p>
+          <p>Upload photos of your clothes, gadgets, footwear, and gear. Auto-save is on — connect Cloud Sync (top cloud icon) to view your arsenal on every device.</p>
           <button class="primary-btn" id="emptyUploadBtn">UPLOAD ITEMS</button>
         `;
       } else {
@@ -1276,7 +1556,6 @@
       uploadCatGrid.appendChild(btn);
     }
 
-    // Refresh engine active state
     uploadEngineGrid.querySelectorAll(".engine-option").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.engine === pendingUploadEngine);
     });
@@ -1315,13 +1594,15 @@
       ? `AI CUTOUT ${files.length} IMAGE(S) → ${cat}...`
       : `FAST CUTOUT ${files.length} IMAGE(S) → ${cat}...`;
 
+    let addedCount = 0;
+
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
       processingText.textContent = `${engine === "ai" ? "AI" : "FAST"} CUTTING ${i + 1} / ${files.length} → ${cat}...`;
       try {
-        // Save downscaled original so user can always re-cut with AI or Fast later
-        const originalDataUrl = await fileToDownscaledDataUrl(file, 1000, "image/jpeg", 0.86);
+        const originalDataUrl = await fileToDownscaledDataUrl(file, 900, "image/jpeg", 0.84);
         const processed = await runCutoutEngine(file, engine, 44);
+        const now = Date.now();
 
         const item = {
           id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
@@ -1331,10 +1612,12 @@
           originalImage: originalDataUrl,
           engineUsed: engine,
           tolerance: 44,
-          createdAt: Date.now()
+          createdAt: now,
+          updatedAt: now
         };
         await dbPut(item);
         items.push(item);
+        addedCount++;
       } catch (err) {
         console.error("Failed to process", file.name, err);
       }
@@ -1342,6 +1625,9 @@
 
     processingBar.classList.remove("active");
     render();
+
+    // Clear tombstone if re-added? UUIDs differ anyway.
+    if (addedCount > 0) triggerSync(800);
   }
 
   function cleanFileName(name) {
@@ -1357,9 +1643,7 @@
   function populateEditCategories(selectedCat) {
     const cats = getAvailableCategories();
     const normalizedSelected = normalizeCategory(selectedCat);
-    if (!cats.includes(normalizedSelected)) {
-      cats.push(normalizedSelected);
-    }
+    if (!cats.includes(normalizedSelected)) cats.push(normalizedSelected);
     editCategory.innerHTML = "";
     for (const cat of cats) {
       const opt = document.createElement("option");
@@ -1399,9 +1683,11 @@
       currentEditItem.processedImage = newProcessed;
       currentEditItem.engineUsed = engine;
       currentEditItem.tolerance = tol;
+      currentEditItem.updatedAt = Date.now();
       modalImage.src = newProcessed;
       await dbPut(currentEditItem);
       render();
+      triggerSync(800);
     } catch (err) {
       console.error(err);
       alert("Re-cut failed. Please try again.");
@@ -1434,10 +1720,12 @@
         for (const it of incoming) {
           if (!it.id || !it.processedImage) continue;
           it.category = normalizeCategory(it.category);
+          it.updatedAt = it.updatedAt || Date.now();
           await dbPut(it);
         }
         items = await dbGetAll();
         render();
+        triggerSync(800);
       } catch (e) {
         alert("Invalid backup file.");
       }
@@ -1461,6 +1749,7 @@
     searchPanel.classList.remove("open");
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    triggerSync(500);
   });
 
   document.getElementById("searchNav").addEventListener("click", () => {
@@ -1547,9 +1836,11 @@
     if (!currentEditItem) return;
     currentEditItem.label = editLabel.value.trim() || "UNTITLED ITEM";
     currentEditItem.category = normalizeCategory(editCategory.value);
+    currentEditItem.updatedAt = Date.now();
     await dbPut(currentEditItem);
     closeModal();
     render();
+    triggerSync(800);
   });
 
   document.getElementById("deleteItemBtn").addEventListener("click", async () => {
@@ -1557,11 +1848,73 @@
     const id = currentEditItem.id;
     await dbDelete(id);
     items = items.filter(x => x.id !== id);
+    const tomb = getTombstones();
+    tomb[id] = Date.now();
+    saveTombstones(tomb);
     closeModal();
     render();
+    triggerSync(800);
   });
 
-  // Drag & drop → opens category/engine picker first
+  /* Cloud sync modal controls */
+  function openSyncModal() {
+    syncTokenInput.value = getToken();
+    if (getToken()) {
+      syncStatusBox.textContent = `Status: CONNECTED — Gist ${getGistId() ? getGistId().slice(0, 8) + "..." : "pending"}`;
+    } else {
+      syncStatusBox.textContent = "Status: LOCAL ONLY — paste a GitHub token to sync across devices.";
+    }
+    syncModalBackdrop.classList.add("open");
+  }
+  function closeSyncModal() {
+    syncModalBackdrop.classList.remove("open");
+  }
+
+  document.getElementById("openSyncBtn").addEventListener("click", openSyncModal);
+  document.getElementById("closeSyncModalBtn").addEventListener("click", closeSyncModal);
+  syncModalBackdrop.addEventListener("click", (e) => {
+    if (e.target === syncModalBackdrop) closeSyncModal();
+  });
+
+  document.getElementById("connectSyncBtn").addEventListener("click", async () => {
+    const token = syncTokenInput.value.trim();
+    if (!token) {
+      alert("Paste a GitHub token first.");
+      return;
+    }
+    localStorage.setItem(LS_TOKEN, token);
+    localStorage.setItem(LS_AUTO_SYNC, "true");
+    syncStatusBox.textContent = "Status: VALIDATING TOKEN...";
+    try {
+      const user = await ghFetch("/user");
+      syncStatusBox.textContent = `Status: CONNECTED AS ${user.login} — SYNCING...`;
+      await runCloudSync();
+      syncStatusBox.textContent = syncStatusBox.textContent; // updated by sync
+      closeSyncModal();
+    } catch (err) {
+      localStorage.removeItem(LS_TOKEN);
+      syncStatusBox.textContent = "Status: TOKEN ERROR — " + err.message;
+      setSyncDot("error");
+    }
+  });
+
+  document.getElementById("syncNowBtn").addEventListener("click", async () => {
+    if (!getToken()) {
+      alert("Connect a token first.");
+      return;
+    }
+    await runCloudSync();
+  });
+
+  document.getElementById("disconnectSyncBtn").addEventListener("click", () => {
+    localStorage.removeItem(LS_TOKEN);
+    localStorage.removeItem(LS_GIST_ID);
+    syncTokenInput.value = "";
+    setSyncDot("local");
+    syncStatusBox.textContent = "Status: LOCAL ONLY (disconnected). Items remain saved on this device.";
+  });
+
+  // Drag & drop
   window.addEventListener("dragover", (e) => {
     e.preventDefault();
     dropOverlay.classList.add("active");
@@ -1577,14 +1930,32 @@
     }
   });
 
+  // Auto sync on focus / tab visible
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && getToken() && isAutoSync()) {
+      triggerSync(400);
+    }
+  });
+  window.addEventListener("focus", () => {
+    if (getToken() && isAutoSync()) triggerSync(400);
+  });
+
   /* ---------------- Init ---------------- */
   (async function init() {
     await openDB();
     items = await dbGetAll();
     items.forEach(it => {
       it.category = normalizeCategory(it.category);
+      if (!it.updatedAt) it.updatedAt = it.createdAt || Date.now();
     });
     render();
+
+    if (getToken() && isAutoSync()) {
+      setSyncDot("syncing");
+      triggerSync(500);
+    } else {
+      setSyncDot("local");
+    }
   })();
 })();
 </script>
