@@ -388,6 +388,11 @@
   }
   .primary-btn:hover { background: #e4e4e4; transform: translateY(-1px); }
   .primary-btn:active { transform: scale(0.97); }
+  .primary-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
 
   .ghost-btn {
     background: transparent;
@@ -596,6 +601,7 @@
     padding: 4px 10px;
     opacity: 0;
     transition: opacity 0.25s ease;
+    white-space: nowrap;
   }
   .hud-active .hud-badge { opacity: 1; }
 
@@ -668,6 +674,11 @@
     transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
   }
   .cat-option:hover { border-color: #fff; background: #181818; transform: translateY(-1px); }
+  .cat-option.active {
+    border-color: #fff;
+    background: #fff;
+    color: #000;
+  }
 
   .engine-grid {
     display: grid;
@@ -703,6 +714,70 @@
     letter-spacing: 0.08em;
     outline: none;
   }
+
+  /* Batch upload queue UI */
+  .queue-box {
+    background: #0d0d0d;
+    border: 1px solid #242424;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .queue-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .queue-count-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: #bdbdbd;
+  }
+  .queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+    margin-top: 8px;
+  }
+  .queue-list:empty {
+    display: none;
+  }
+  .queue-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #141414;
+    border: 1px solid #262626;
+    padding: 6px 8px;
+  }
+  .queue-thumb {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .queue-name {
+    flex: 1;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: #ddd;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .queue-remove {
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+  .queue-remove:hover { color: #fff; }
 
   .sync-status-box {
     background: #111;
@@ -900,21 +975,22 @@
 
 <main class="catalog" id="catalog"></main>
 
-<div class="drop-overlay" id="dropOverlay">DROP IMAGES TO ADD TO ARSENAL</div>
+<div class="drop-overlay" id="dropOverlay">DROP MULTIPLE IMAGES TO ADD TO ARSENAL</div>
 
-<input type="file" id="fileInput" accept="image/*" multiple />
+<!-- MULTIPLE IMAGE SELECTION ENABLED -->
+<input type="file" id="fileInput" accept="image/*" multiple style="display:none" />
 <input type="file" id="importFileInput" accept="application/json" style="display:none" />
 
-<!-- Upload Modal -->
+<!-- Upload Modal (Multi-Image Queue) -->
 <div class="modal-backdrop" id="uploadModalBackdrop">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">UPLOAD SETTINGS</div>
+      <div class="modal-title">BATCH UPLOAD — MULTIPLE IMAGES</div>
       <button class="icon-btn" id="closeUploadModalBtn">✕</button>
     </div>
 
     <div class="field" style="margin-bottom: 8px;">
-      <label>1. SELECT CATEGORY</label>
+      <label>1. SELECT CATEGORY FOR THIS BATCH</label>
     </div>
     <div class="cat-grid" id="uploadCatGrid"></div>
 
@@ -933,10 +1009,26 @@
     </div>
 
     <div class="field" style="margin-top: 8px;">
+      <label>3. SELECT MULTIPLE IMAGES</label>
+      <div class="queue-box">
+        <div class="queue-top-row">
+          <span class="queue-count-label" id="queueCountLabel">0 IMAGES IN QUEUE</span>
+          <button class="ghost-btn" id="pickImagesBtn" type="button" style="padding:9px 14px;">
+            + SELECT PHOTOS
+          </button>
+        </div>
+        <div class="queue-list" id="uploadQueueList"></div>
+      </div>
+      <button class="primary-btn" id="processQueueBtn" type="button" style="width:100%; padding:14px;">
+        PROCESS & UPLOAD ALL (0)
+      </button>
+    </div>
+
+    <div class="field" style="margin-top: 12px;">
       <label>OR CREATE CUSTOM CATEGORY</label>
       <div class="custom-cat-row">
         <input type="text" id="customCatInput" placeholder="e.g. WATCHES" />
-        <button class="ghost-btn" id="useCustomCatBtn" style="padding:10px 14px;">USE</button>
+        <button class="ghost-btn" id="useCustomCatBtn" style="padding:10px 14px;">SET</button>
       </div>
     </div>
   </div>
@@ -1012,7 +1104,7 @@
     </div>
 
     <div class="field">
-      <label>GITHUB PERSONAL ACCESS TOKEN (CLASSIC — `gist` SCOPE)</label>
+      <label>GITHUB PERSONAL ACCESS TOKEN (CLASSIC — gist SCOPE)</label>
       <input type="password" id="syncTokenInput" placeholder="ghp_..." autocomplete="off" />
     </div>
 
@@ -1025,8 +1117,7 @@
     <div class="sync-help">
       1. GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic).<br/>
       2. Generate new token → tick <strong>gist</strong> → copy token.<br/>
-      3. Paste above on each device. Your items auto-save to a private Gist and sync automatically.<br/>
-      Keep the token private — it only has gist access.
+      3. Paste above on each device. Your items auto-save to a private Gist and sync automatically.
     </div>
   </div>
 </div>
@@ -1101,9 +1192,10 @@
   let currentEditItem = null;
   let searchQuery = "";
   let activeCategory = "ALL";
-  let pendingUploadCategory = "OTHER";
+
+  let pendingUploadCategory = "CLOTHES";
   let pendingUploadEngine = "ai";
-  let pendingDroppedFiles = null;
+  let uploadQueue = []; // Array<File>
 
   let imglyRemoveBackground = null;
 
@@ -1138,6 +1230,9 @@
   const uploadCatGrid = document.getElementById("uploadCatGrid");
   const uploadEngineGrid = document.getElementById("uploadEngineGrid");
   const customCatInput = document.getElementById("customCatInput");
+  const uploadQueueList = document.getElementById("uploadQueueList");
+  const queueCountLabel = document.getElementById("queueCountLabel");
+  const processQueueBtn = document.getElementById("processQueueBtn");
 
   const syncModalBackdrop = document.getElementById("syncModalBackdrop");
   const syncTokenInput = document.getElementById("syncTokenInput");
@@ -1175,10 +1270,10 @@
   /* ---------------- IntersectionObserver for Cards ---------------- */
   const cardObserver = ("IntersectionObserver" in window)
     ? new IntersectionObserver((entries) => {
-        entries.forEach((entry, idx) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const card = entry.target;
-            const delay = Math.min((card.dataset.idx || 0) * 45, 320);
+            const delay = Math.min((Number(card.dataset.idx) || 0) * 45, 320);
             setTimeout(() => card.classList.add("in-view"), delay);
             cardObserver.unobserve(card);
           }
@@ -1851,8 +1946,8 @@
       if (items.length === 0) {
         empty.innerHTML = `
           <h2>ARSENAL EMPTY</h2>
-          <p>Upload photos of your clothes, gadgets, footwear, and gear. Auto-save is on — connect Cloud Sync (top cloud icon) to view your arsenal on every device.</p>
-          <button class="primary-btn" id="emptyUploadBtn">UPLOAD ITEMS</button>
+          <p>Upload multiple photos at once. Auto-save is on — connect Cloud Sync (top cloud icon) to view your arsenal on every device.</p>
+          <button class="primary-btn" id="emptyUploadBtn">UPLOAD MULTIPLE ITEMS</button>
         `;
       } else {
         empty.innerHTML = `
@@ -1865,7 +1960,7 @@
       catalogEl.appendChild(empty);
 
       const upBtn = document.getElementById("emptyUploadBtn");
-      if (upBtn) upBtn.addEventListener("click", openUploadModal);
+      if (upBtn) upBtn.addEventListener("click", () => openUploadModal());
 
       const showAllBtn = document.getElementById("showAllBtn");
       if (showAllBtn) {
@@ -1930,17 +2025,73 @@
     }[c]));
   }
 
-  /* ---------------- Upload Modal & Handling ---------------- */
+  /* ---------------- Multi-Image Batch Queue ---------------- */
+  function appendFilesToQueue(fileList) {
+    const incoming = Array.from(fileList || []).filter(f => f.type.startsWith("image/"));
+    if (!incoming.length) return;
+    uploadQueue = uploadQueue.concat(incoming);
+    renderUploadQueueUI();
+  }
+
+  function removeQueueIndex(index) {
+    uploadQueue.splice(index, 1);
+    renderUploadQueueUI();
+  }
+
+  function renderUploadQueueUI() {
+    const count = uploadQueue.length;
+    queueCountLabel.textContent = `${count} IMAGE${count === 1 ? "" : "S"} IN QUEUE`;
+    processQueueBtn.textContent = `PROCESS & UPLOAD ALL (${count})`;
+    processQueueBtn.disabled = count === 0;
+    uploadQueueList.innerHTML = "";
+
+    uploadQueue.forEach((file, idx) => {
+      const row = document.createElement("div");
+      row.className = "queue-item";
+
+      const thumb = document.createElement("img");
+      thumb.className = "queue-thumb";
+      const objUrl = URL.createObjectURL(file);
+      thumb.src = objUrl;
+      thumb.onload = () => URL.revokeObjectURL(objUrl);
+
+      const name = document.createElement("div");
+      name.className = "queue-name";
+      name.textContent = cleanFileName(file.name);
+
+      const rm = document.createElement("button");
+      rm.className = "queue-remove";
+      rm.type = "button";
+      rm.textContent = "✕";
+      rm.title = "Remove from queue";
+      rm.addEventListener("click", () => removeQueueIndex(idx));
+
+      row.appendChild(thumb);
+      row.appendChild(name);
+      row.appendChild(rm);
+      uploadQueueList.appendChild(row);
+    });
+  }
+
   function openUploadModal(filesFromDrop = null) {
-    pendingDroppedFiles = filesFromDrop;
     uploadCatGrid.innerHTML = "";
 
     const cats = getAvailableCategories();
+    if (!cats.includes(pendingUploadCategory)) {
+      pendingUploadCategory = cats[0] || "CLOTHES";
+    }
+
     for (const cat of cats) {
       const btn = document.createElement("button");
-      btn.className = "cat-option";
+      btn.type = "button";
+      btn.className = "cat-option" + (cat === pendingUploadCategory ? " active" : "");
       btn.textContent = cat;
-      btn.addEventListener("click", () => chooseUploadCategory(cat));
+      btn.addEventListener("click", () => {
+        pendingUploadCategory = normalizeCategory(cat);
+        uploadCatGrid.querySelectorAll(".cat-option").forEach(b => {
+          b.classList.toggle("active", b === btn);
+        });
+      });
       uploadCatGrid.appendChild(btn);
     }
 
@@ -1948,45 +2099,48 @@
       btn.classList.toggle("active", btn.dataset.engine === pendingUploadEngine);
     });
 
+    if (filesFromDrop && filesFromDrop.length) {
+      appendFilesToQueue(filesFromDrop);
+    } else {
+      renderUploadQueueUI();
+    }
+
     customCatInput.value = "";
     uploadModalBackdrop.classList.add("open");
   }
 
   function closeUploadModal() {
     uploadModalBackdrop.classList.remove("open");
-    pendingDroppedFiles = null;
   }
 
-  function chooseUploadCategory(cat) {
-    const clean = normalizeCategory(cat);
-    pendingUploadCategory = clean;
-    const dropped = pendingDroppedFiles;
-    uploadModalBackdrop.classList.remove("open");
-    pendingDroppedFiles = null;
-
-    if (dropped && dropped.length) {
-      handleFiles(dropped, clean, pendingUploadEngine);
-    } else {
-      fileInput.click();
+  async function processUploadQueue() {
+    if (!uploadQueue.length) {
+      showToast("SELECT AT LEAST 1 PHOTO");
+      return;
     }
+
+    const batch = uploadQueue.slice();
+    const cat = normalizeCategory(pendingUploadCategory);
+    const engine = pendingUploadEngine;
+
+    uploadQueue = [];
+    uploadModalBackdrop.classList.remove("open");
+
+    await handleFilesBatch(batch, cat, engine);
   }
 
-  async function handleFiles(fileList, category = "OTHER", engine = "ai") {
-    const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
+  async function handleFilesBatch(files, category = "OTHER", engine = "ai") {
     if (!files.length) return;
-
     const cat = normalizeCategory(category);
 
     processingBar.classList.add("active");
-    processingText.textContent = engine === "ai"
-      ? `AI CUTOUT ${files.length} IMAGE(S) → ${cat}...`
-      : `FAST CUTOUT ${files.length} IMAGE(S) → ${cat}...`;
+    processingText.textContent = `${engine === "ai" ? "AI" : "FAST"} BATCH ${files.length} → ${cat}...`;
 
     let addedCount = 0;
 
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      processingText.textContent = `${engine === "ai" ? "AI" : "FAST"} CUTTING ${i + 1} / ${files.length} → ${cat}...`;
+      processingText.textContent = `CUTTING ${i + 1} / ${files.length} → ${cat}...`;
       try {
         const originalDataUrl = await fileToDownscaledDataUrl(file, 900, "image/jpeg", 0.84);
         const processed = await runCutoutEngine(file, engine, 44);
@@ -2006,6 +2160,11 @@
         await dbPut(item);
         items.push(item);
         addedCount++;
+
+        // Update grid progressively so user sees results arriving
+        if (addedCount === 1 || i === files.length - 1) {
+          render();
+        }
       } catch (err) {
         console.error("Failed to process", file.name, err);
       }
@@ -2017,6 +2176,8 @@
     if (addedCount > 0) {
       showToast(`ADDED ${addedCount} ITEM${addedCount > 1 ? "S" : ""} TO ${cat}`);
       triggerSync(800);
+    } else {
+      showToast("UPLOAD FAILED");
     }
   }
 
@@ -2136,9 +2297,10 @@
   }
 
   /* ---------------- Events ---------------- */
+  // Multi-file input change -> append to queue while modal stays open
   fileInput.addEventListener("change", (e) => {
     if (e.target.files && e.target.files.length) {
-      handleFiles(e.target.files, pendingUploadCategory, pendingUploadEngine);
+      appendFilesToQueue(e.target.files);
     }
     fileInput.value = "";
   });
@@ -2208,6 +2370,13 @@
     if (e.target === uploadModalBackdrop) closeUploadModal();
   });
 
+  document.getElementById("pickImagesBtn").addEventListener("click", () => {
+    // Synchronous click on user gesture preserves iPadOS/iOS multi-select behavior
+    fileInput.click();
+  });
+
+  processQueueBtn.addEventListener("click", processUploadQueue);
+
   uploadEngineGrid.querySelectorAll(".engine-option").forEach(btn => {
     btn.addEventListener("click", () => {
       pendingUploadEngine = btn.dataset.engine;
@@ -2220,7 +2389,29 @@
   document.getElementById("useCustomCatBtn").addEventListener("click", () => {
     const val = customCatInput.value.trim();
     if (!val) return;
-    chooseUploadCategory(val);
+    pendingUploadCategory = normalizeCategory(val);
+    customCatInput.value = "";
+    // Add chip button for custom cat and highlight it
+    let existingBtn = null;
+    uploadCatGrid.querySelectorAll(".cat-option").forEach(b => {
+      if (b.textContent === pendingUploadCategory) existingBtn = b;
+    });
+    if (!existingBtn) {
+      existingBtn = document.createElement("button");
+      existingBtn.type = "button";
+      existingBtn.className = "cat-option";
+      existingBtn.textContent = pendingUploadCategory;
+      existingBtn.addEventListener("click", () => {
+        pendingUploadCategory = normalizeCategory(existingBtn.textContent);
+        uploadCatGrid.querySelectorAll(".cat-option").forEach(b => {
+          b.classList.toggle("active", b === existingBtn);
+        });
+      });
+      uploadCatGrid.appendChild(existingBtn);
+    }
+    uploadCatGrid.querySelectorAll(".cat-option").forEach(b => {
+      b.classList.toggle("active", b === existingBtn);
+    });
   });
   customCatInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
@@ -2341,7 +2532,7 @@
     showToast("DISCONNECTED FROM CLOUD SYNC");
   });
 
-  // Drag & drop
+  // Drag & drop multiple files -> queue in upload modal
   window.addEventListener("dragover", (e) => {
     e.preventDefault();
     dropOverlay.classList.add("active");
@@ -2376,8 +2567,8 @@
       if (!it.updatedAt) it.updatedAt = it.createdAt || Date.now();
     });
     render();
+    renderUploadQueueUI();
 
-    // Fade out preloader
     setTimeout(() => {
       preloader.classList.add("done");
     }, 650);
