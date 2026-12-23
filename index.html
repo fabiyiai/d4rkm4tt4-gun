@@ -12,11 +12,10 @@
 <meta name="theme-color" content="#000000" />
 <title>D4RKM4TT4.GUN — ARSENAL</title>
 <script>
-/* AUTO-UPDATE WATCHER — keeps Home Screen app fresh after every deploy */
+/* AUTO-UPDATE WATCHER */
 (() => {
-  const CURRENT_BUILD = "1000";
+  const CURRENT_BUILD = "1100";
   const LS_BUILD = "d4rk_build_version";
-
   async function checkForUpdate() {
     try {
       const resp = await fetch(location.pathname + "?nocache=" + Date.now(), { cache: "no-store" });
@@ -24,8 +23,6 @@
       const txt = await resp.text();
       const match = txt.match(/CURRENT_BUILD\s*=\s*["']([^"']+)["']/);
       const remoteBuild = match ? match[1] : CURRENT_BUILD;
-      const prev = localStorage.getItem(LS_BUILD);
-
       if (remoteBuild !== CURRENT_BUILD) {
         const key = remoteBuild + "|" + location.pathname;
         let skip = false;
@@ -40,12 +37,11 @@
         const url = new URL(location.href);
         url.searchParams.set("v", remoteBuild + "_" + Date.now());
         location.replace(url.toString());
-      } else if (prev !== CURRENT_BUILD) {
+      } else {
         localStorage.setItem(LS_BUILD, CURRENT_BUILD);
       }
     } catch (e) {}
   }
-
   document.addEventListener("visibilitychange", () => { if (!document.hidden) checkForUpdate(); });
   window.addEventListener("focus", checkForUpdate);
   setTimeout(checkForUpdate, 1500);
@@ -308,6 +304,7 @@
   .outfit-sub { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 0.06em; }
   .outfit-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 
+  /* SIMULATION V2 STYLES */
   #simulationView { display: none; padding: 12px; }
   #simulationView.active { display: block; }
   .sim-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
@@ -315,7 +312,11 @@
   .sim-panel { background: var(--bg-panel); border: 1px solid var(--line); padding: 12px; }
   .sim-panel-title {
     font-size: 10px; letter-spacing: 0.18em; font-weight: 700; color: var(--text);
-    text-transform: uppercase; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    text-transform: uppercase; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .sim-version-pill {
+    background: var(--accent); color: var(--accent-inv); font-size: 8px; font-weight: 800;
+    padding: 3px 7px; letter-spacing: 0.12em;
   }
   .static-slots-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
   .static-slot {
@@ -324,7 +325,7 @@
   }
   .static-slot.active { outline: 2px solid var(--accent); outline-offset: -2px; }
   .static-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .static-slot-empty { font-size: 9px; letter-spacing: 0.12em; color: var(--dim); text-align: center; padding: 8px; }
+  .static-slot-empty { font-size: 9px; letter-spacing: 0.12em; color: var(--dim); text-align: center; padding: 8px; line-height: 1.4; }
   .static-slot-label {
     position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.78); color: #fff;
     font-size: 8px; padding: 2px 5px; letter-spacing: 0.1em;
@@ -354,7 +355,11 @@
     border: 1px solid var(--line); padding: 5px 7px; cursor: pointer;
   }
   .sim-layer-row.active { border-color: var(--accent); }
-  .sim-layer-thumb { width: 32px; height: 32px; object-fit: contain; background: #fff; flex-shrink: 0; }
+  .sim-layer-thumb {
+    width: 34px; height: 34px; object-fit: contain; flex-shrink: 0;
+    background: repeating-conic-gradient(#2a2a2a 0% 25%, #1a1a1a 0% 50%) 50% / 10px 10px;
+    border: 1px solid var(--line);
+  }
   .sim-layer-name { flex: 1; font-size: 10px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sim-layer-zone { font-size: 8px; color: var(--dim); letter-spacing: 0.08em; }
   .zone-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
@@ -369,10 +374,15 @@
     color: var(--dim); text-transform: uppercase; margin-bottom: 2px;
   }
   .sim-slider-field input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .sim-action-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .sim-status-line {
+    font-size: 9px; letter-spacing: 0.1em; color: var(--muted);
+    background: var(--bg-elev); border: 1px solid var(--line); padding: 7px 9px; margin-bottom: 8px;
+  }
 
   .wishlist-picker-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-    max-height: 280px; overflow-y: auto; margin-top: 8px;
+    max-height: 320px; overflow-y: auto; margin-top: 8px;
   }
   .wishlist-card {
     background: #0d0d0d; border: 1px solid var(--line); padding: 6px;
@@ -384,7 +394,7 @@
   .wishlist-card-btns { display: flex; gap: 4px; margin-top: 2px; }
   .wishlist-try-btn {
     flex: 1; background: var(--accent); color: var(--accent-inv); border: none;
-    font-size: 8px; font-weight: 700; letter-spacing: 0.1em; padding: 6px 4px; cursor: pointer;
+    font-size: 8px; font-weight: 700; letter-spacing: 0.08em; padding: 6px 4px; cursor: pointer;
   }
   .wishlist-wish-toggle {
     background: transparent; border: 1px solid var(--line-strong); color: var(--muted);
@@ -676,7 +686,7 @@
 
 <div id="preloader">
   <div class="pre-brand">D4RKM4TT4.GUN</div>
-  <div class="pre-sub">ARSENAL SYSTEM // LOADING</div>
+  <div class="pre-sub">ARSENAL SYSTEM // LOADING v1100</div>
   <div class="pre-line"></div>
 </div>
 
@@ -750,23 +760,29 @@
     <div class="lookbook-grid" id="lookbookGrid"></div>
   </div>
 
+  <!-- SIMULATION V2 -->
   <div id="simulationView">
     <div class="sim-panel-title">
-      <span>SIMULATION STUDIO — STATIC MODEL + WISHLIST TRY-ON</span>
-      <span style="font-size:8px;color:var(--dim);letter-spacing:0.1em;">3 STATIC MODEL SLOTS</span>
+      <span>SIMULATION STUDIO — TRANSPARENT DRAPE + WISHLIST TRY-ON</span>
+      <span class="sim-version-pill">SIM ENGINE v2.0 // BUILD 1100</span>
     </div>
 
     <div class="sim-layout">
       <div class="sim-panel">
         <div class="sim-panel-title">
-          <span>1. STATIC MODEL PHOTOS (UPLOAD 3 PERSPECTIVES)</span>
+          <span>1. STATIC MODEL PHOTOS (3 SLOTS)</span>
+          <span style="font-size:8px;color:var(--dim);">TAP SLOT TO SWITCH</span>
         </div>
         <div class="static-slots-row" id="staticSlotsRow"></div>
         <input type="file" id="staticModelInput" accept="image/*" style="display:none" />
 
         <div class="sim-panel-title" style="margin-top:8px;">
-          <span>2. LIVE TRY-ON CANVAS</span>
+          <span>2. LIVE TRANSPARENT TRY-ON CANVAS</span>
           <button class="ghost-btn" id="exportSimPngBtn" style="padding:5px 10px;font-size:9px;">EXPORT PNG</button>
+        </div>
+
+        <div class="sim-status-line" id="simStatusLine">
+          TRANSPARENT DRAPE: AUTO-STRIP WHITE BG ENABLED — SELECT A WISHLIST ITEM TO TRY ON.
         </div>
 
         <div class="sim-stage-wrap" id="simStageWrap">
@@ -777,8 +793,14 @@
         </div>
 
         <div class="field" style="margin-top:10px;">
-          <label>ACTIVE OVERLAY LAYERS (DRAG ON CANVAS OR USE SLIDERS)</label>
+          <label>ACTIVE TRANSPARENT LAYERS (DRAG ON CANVAS OR USE CONTROLS)</label>
           <div class="sim-layer-list" id="simLayerList"></div>
+        </div>
+
+        <div class="sim-action-row" style="margin-bottom:8px;">
+          <button class="primary-btn" id="simAutoFitLayerBtn">AI AUTO-FIT SELECTED</button>
+          <button class="ghost-btn" id="simAutoFitAllBtn">AUTO-FIT ALL LAYERS</button>
+          <button class="ghost-btn" id="simAiTransparentRecutBtn">AI TRANSPARENT RE-CUT</button>
         </div>
 
         <div class="zone-btns" id="simZoneBtns">
@@ -793,7 +815,7 @@
         <div class="sim-sliders-grid">
           <div class="sim-slider-field">
             <label><span>SCALE</span><span id="simScaleVal">1.00</span></label>
-            <input type="range" id="simScaleRange" min="0.2" max="2.8" step="0.02" value="1" />
+            <input type="range" id="simScaleRange" min="0.15" max="3.0" step="0.02" value="0.55" />
           </div>
           <div class="sim-slider-field">
             <label><span>ROTATE</span><span id="simRotVal">0°</span></label>
@@ -821,7 +843,6 @@
           <button class="ghost-btn" id="simFlipBtn">FLIP H</button>
           <button class="ghost-btn" id="simForwardBtn">BRING FORWARD</button>
           <button class="ghost-btn" id="simBackBtn">SEND BACK</button>
-          <button class="ghost-btn" id="simAiRecutLayerBtn">AI CUTOUT LAYER</button>
           <button class="danger-btn" id="simRemoveLayerBtn">REMOVE LAYER</button>
         </div>
       </div>
@@ -1364,7 +1385,7 @@
         <button class="ghost-btn" id="downloadShowcaseHtmlBtn">STANDALONE SHOWCASE HTML</button>
       </div>
       <div id="showcaseLinkOutput" style="font-size:9px;color:var(--muted);word-break:break-all;margin-top:8px;"></div>
-      <div style="font-size:8px;color:var(--dim);margin-top:8px;letter-spacing:0.08em;">BUILD 1000 — AUTO-UPDATE ENABLED</div>
+      <div style="font-size:8px;color:var(--dim);margin-top:8px;letter-spacing:0.08em;">BUILD 1100 — SIM TRANSPARENT DRAPE v2</div>
     </div>
   </div>
 </div>
@@ -1503,12 +1524,15 @@
 
   let imglyRemoveBackground = null;
 
+  // SIMULATION V2 state
   let simLayers = [];
   let activeSimLayerId = null;
   let simSourceMode = "wishlist";
   let simCatFilter = "ALL";
   let simDragging = false;
   let simDragOffsetX = 0, simDragOffsetY = 0;
+  const simImgCache = new Map();
+  const simTransparentCache = new Map(); // dataUrl -> { dataUrl, width, height }
 
   let filters = {
     colorKey: "", customColorHex: "", colorTolerance: 80,
@@ -1525,6 +1549,7 @@
   let syncPending = false;
   let syncDebounceTimer = null;
 
+  /* DOM */
   const catalogEl = document.getElementById("catalog");
   const listViewEl = document.getElementById("listView");
   const lookbookViewEl = document.getElementById("lookbookView");
@@ -1629,6 +1654,7 @@
   const simEmptyStage = document.getElementById("simEmptyStage");
   const simLayerList = document.getElementById("simLayerList");
   const simWishlistGrid = document.getElementById("simWishlistGrid");
+  const simStatusLine = document.getElementById("simStatusLine");
 
   function showToast(msg) {
     const el = document.createElement("div");
@@ -1636,6 +1662,10 @@
     el.textContent = msg;
     toastContainer.appendChild(el);
     setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 2500);
+  }
+
+  function setSimStatus(msg) {
+    if (simStatusLine) simStatusLine.textContent = msg;
   }
 
   function escapeHtml(s) {
@@ -1745,6 +1775,7 @@
     lastScrollY = y;
   }, { passive: true });
 
+  /* DB */
   function openDB() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -1766,7 +1797,6 @@
       req.onerror = () => reject(req.error);
     });
   }
-
   function dbGetAll(storeName) {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(storeName, "readonly");
@@ -1775,7 +1805,6 @@
       req.onerror = () => reject(req.error);
     });
   }
-
   function dbPut(storeName, obj) {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(storeName, "readwrite");
@@ -1784,7 +1813,6 @@
       tx.onerror = () => reject(tx.error);
     });
   }
-
   function dbDelete(storeName, id) {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(storeName, "readwrite");
@@ -1794,6 +1822,7 @@
     });
   }
 
+  /* IMAGE HELPERS */
   function loadImageFromBlob(blob) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(blob);
@@ -1803,7 +1832,6 @@
       img.src = url;
     });
   }
-
   function loadImageFromDataUrl(dataUrl) {
     return new Promise((resolve, reject) => {
       const img = new Image();
@@ -1812,7 +1840,6 @@
       img.src = dataUrl;
     });
   }
-
   function dataUrlToBlob(dataUrl) {
     const parts = dataUrl.split(",");
     const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
@@ -1821,7 +1848,6 @@
     for (let i = 0; i < bstr.length; i++) u8arr[i] = bstr.charCodeAt(i);
     return new Blob([u8arr], { type: mime });
   }
-
   async function fileToDownscaledDataUrl(file, maxDim = 900, mime = "image/jpeg", quality = 0.86) {
     const img = await loadImageFromBlob(file);
     let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
@@ -1836,7 +1862,6 @@
     ctx.drawImage(img, 0, 0, w, h);
     return canvas.toDataURL(mime, quality);
   }
-
   function rotateImageFile(file, degrees) {
     return new Promise(async (resolve, reject) => {
       try {
@@ -1859,6 +1884,7 @@
     });
   }
 
+  /* ZARA WHITE COMPOSITE */
   function compositeTransparentToZaraWhite(img, framing = {}, outSize = 640) {
     const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
     const tempCanvas = document.createElement("canvas");
@@ -1903,6 +1929,144 @@
     outCtx.drawImage(tempCanvas, minX, minY, bw, bh, -drawW / 2, -drawH / 2, drawW, drawH);
     outCtx.restore();
     return outCanvas.toDataURL("image/jpeg", 0.88);
+  }
+
+  /* SIMULATION V2: CONVERT WHITE-BG JPEG TO TRANSPARENT SILHOUETTE PNG */
+  async function getSimTransparentAsset(dataUrl) {
+    if (!dataUrl) return null;
+    if (simTransparentCache.has(dataUrl)) return simTransparentCache.get(dataUrl);
+    try {
+      const img = await loadImageFromDataUrl(dataUrl);
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      const maxDim = 900;
+      if (Math.max(w, h) > maxDim) {
+        const s = maxDim / Math.max(w, h);
+        w = Math.round(w * s); h = Math.round(h * s);
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      const imageData = ctx.getImageData(0, 0, w, h);
+      const data = imageData.data;
+
+      const total = w * h;
+      const visited = new Uint8Array(total);
+      const isBg = new Uint8Array(total);
+      const queue = new Int32Array(total);
+      let qHead = 0, qTail = 0;
+
+      // Flood-fill near-white pixels from all 4 borders
+      const whiteTolSq = 48 * 48 * 3;
+      function isNearWhite(idx) {
+        const p = idx * 4;
+        const r = data[p], g = data[p + 1], b = data[p + 2];
+        const dr = 255 - r, dg = 255 - g, db = 255 - b;
+        return (dr * dr + dg * dg + db * db) <= whiteTolSq;
+      }
+      function trySeed(x, y) {
+        const idx = y * w + x;
+        if (visited[idx]) return;
+        if (isNearWhite(idx)) {
+          visited[idx] = 1; isBg[idx] = 1; queue[qTail++] = idx;
+        }
+      }
+      for (let x = 0; x < w; x++) { trySeed(x, 0); trySeed(x, h - 1); }
+      for (let y = 0; y < h; y++) { trySeed(0, y); trySeed(w - 1, y); }
+
+      while (qHead < qTail) {
+        const idx = queue[qHead++];
+        const x = idx % w, y = (idx / w) | 0;
+        const neighbors = [x > 0 ? idx - 1 : -1, x < w - 1 ? idx + 1 : -1, y > 0 ? idx - w : -1, y < h - 1 ? idx + w : -1];
+        for (let i = 0; i < 4; i++) {
+          const nIdx = neighbors[i];
+          if (nIdx < 0 || visited[nIdx]) continue;
+          if (isNearWhite(nIdx)) {
+            visited[nIdx] = 1; isBg[nIdx] = 1; queue[qTail++] = nIdx;
+          }
+        }
+      }
+
+      for (let i = 0; i < total; i++) {
+        const p = i * 4;
+        if (isBg[i]) {
+          data[p + 3] = 0;
+        } else {
+          // Soft white fringe removal for anti-aliased borders
+          const x = i % w, y = (i / w) | 0;
+          let nearBg = false;
+          if (x > 0 && isBg[i - 1]) nearBg = true;
+          if (x < w - 1 && isBg[i + 1]) nearBg = true;
+          if (y > 0 && isBg[i - w]) nearBg = true;
+          if (y < h - 1 && isBg[i + w]) nearBg = true;
+          if (nearBg) {
+            const r = data[p], g = data[p + 1], b = data[p + 2];
+            const whiteness = (r + g + b) / 3;
+            if (whiteness > 215) data[p + 3] = Math.max(0, Math.round(255 * (1 - (whiteness - 215) / 40)));
+          }
+        }
+      }
+      ctx.putImageData(imageData, 0, 0);
+
+      // Find bounding box of transparent subject
+      let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (data[(y * w + x) * 4 + 3] > 20) {
+            found = true;
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            if (y < minY) minY = y; if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (!found) { minX = 0; minY = 0; maxX = w - 1; maxY = h - 1; }
+      const bw = Math.max(1, maxX - minX + 1), bh = Math.max(1, maxY - minY + 1);
+
+      const cropped = document.createElement("canvas");
+      cropped.width = bw; cropped.height = bh;
+      const cctx = cropped.getContext("2d");
+      cctx.drawImage(canvas, minX, minY, bw, bh, 0, 0, bw, bh);
+      const result = { dataUrl: cropped.toDataURL("image/png"), width: bw, height: bh, aspect: bw / bh };
+      simTransparentCache.set(dataUrl, result);
+      return result;
+    } catch (e) {
+      console.error("Transparent extraction failed", e);
+      return null;
+    }
+  }
+
+  /* AI TRANSPARENT CUTOUT (keeps alpha, does NOT composite onto white) */
+  async function makeAITransparentCutout(dataUrl) {
+    const sourceBlob = dataUrlToBlob(dataUrl);
+    const inputData = await fileToDownscaledDataUrl(sourceBlob, 768, "image/jpeg", 0.9);
+    const inputBlob = dataUrlToBlob(inputData);
+    const removeBackground = await loadImglyModule();
+    const resultBlob = await removeBackground(inputBlob, { output: { format: "image/png", quality: 1 } });
+    const cutoutImg = await loadImageFromBlob(resultBlob);
+    const w = cutoutImg.naturalWidth || cutoutImg.width, h = cutoutImg.naturalHeight || cutoutImg.height;
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(cutoutImg, 0, 0, w, h);
+    const imageData = ctx.getImageData(0, 0, w, h);
+    const data = imageData.data;
+    let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (data[(y * w + x) * 4 + 3] > 20) {
+          found = true;
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (!found) { minX = 0; minY = 0; maxX = w - 1; maxY = h - 1; }
+    const bw = Math.max(1, maxX - minX + 1), bh = Math.max(1, maxY - minY + 1);
+    const out = document.createElement("canvas");
+    out.width = bw; out.height = bh;
+    out.getContext("2d").drawImage(canvas, minX, minY, bw, bh, 0, 0, bw, bh);
+    return { dataUrl: out.toDataURL("image/png"), width: bw, height: bh, aspect: bw / bh };
   }
 
   function applyFramingToExistingDataUrl(dataUrl, framing, outSize) {
@@ -1959,7 +2123,6 @@
     const p = (y * w + x) * 4;
     arr.push([data[p], data[p + 1], data[p + 2]]);
   }
-
   function medianColor(pixels) {
     if (!pixels.length) return [255, 255, 255];
     const rs = pixels.map(p => p[0]).sort((a, b) => a - b);
@@ -2002,10 +2165,8 @@
       const p = idx * 4;
       if (colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]) <= tolSq) { visited[idx] = 1; isBg[idx] = 1; queue[qTail++] = idx; }
     }
-
     for (let x = 0; x < w; x++) { trySeed(x, 0); trySeed(x, h - 1); }
     for (let y = 0; y < h; y++) { trySeed(0, y); trySeed(w - 1, y); }
-
     while (qHead < qTail) {
       const idx = queue[qHead++], x = idx % w, y = (idx / w) | 0;
       const neighbors = [x > 0 ? idx - 1 : -1, x < w - 1 ? idx + 1 : -1, y > 0 ? idx - w : -1, y < h - 1 ? idx + w : -1];
@@ -2015,7 +2176,6 @@
         if (colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]) <= tolSq) { visited[nIdx] = 1; isBg[nIdx] = 1; queue[qTail++] = nIdx; }
       }
     }
-
     for (let i = 0; i < total; i++) {
       const p = i * 4;
       if (isBg[i]) data[p + 3] = 0;
@@ -2047,6 +2207,7 @@
     }
   }
 
+  /* SYNC */
   function getToken() { return localStorage.getItem(LS_TOKEN) || ""; }
   function getGistId() { return localStorage.getItem(LS_GIST_ID) || ""; }
   function getSyncMode() { return localStorage.getItem(LS_SYNC_MODE) || "gist"; }
@@ -2076,7 +2237,6 @@
     }
     return resp.json();
   }
-
   async function supaFetch(path, options = {}) {
     const url = getSupaUrl(), key = getSupaKey();
     if (!url || !key) throw new Error("Supabase URL/key missing");
@@ -2086,7 +2246,6 @@
     const text = await resp.text();
     return text ? JSON.parse(text) : null;
   }
-
   async function uploadToSupaStorage(filename, dataUrl) {
     const url = getSupaUrl(), key = getSupaKey();
     if (!url || !key) return;
@@ -2098,7 +2257,6 @@
     });
     if (!resp.ok) throw new Error("Supa upload failed " + resp.status);
   }
-
   async function downloadFromSupaStorage(filename) {
     const url = getSupaUrl(), key = getSupaKey();
     if (!url || !key) return null;
@@ -2111,7 +2269,6 @@
       const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = reject; fr.readAsDataURL(blob);
     });
   }
-
   async function uploadToGithubRepo(path, dataUrl) {
     const repo = getMediaRepo();
     if (!repo) throw new Error("Media repo not configured");
@@ -2123,7 +2280,6 @@
       body: JSON.stringify({ message: `Update arsenal asset ${path}`, content: base64, ...(sha ? { sha } : {}) })
     });
   }
-
   async function downloadFromGithubRepo(path) {
     const repo = getMediaRepo();
     if (!repo) return null;
@@ -2136,7 +2292,6 @@
       const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = reject; fr.readAsDataURL(blob);
     });
   }
-
   async function ensureGist() {
     let gistId = getGistId();
     if (gistId) return gistId;
@@ -2153,7 +2308,6 @@
     localStorage.setItem(LS_GIST_ID, created.id);
     return created.id;
   }
-
   async function fetchGistFileContent(gist, filename) {
     const f = gist.files && gist.files[filename];
     if (!f) return null;
@@ -2344,6 +2498,7 @@
     syncDebounceTimer = setTimeout(() => runCloudSync(), delay);
   }
 
+  /* FILTERS */
   function countActiveFilters(f) {
     let count = 0;
     if (f.colorKey) count++;
@@ -2368,7 +2523,6 @@
     filterBadge.textContent = c;
     filterBadge.classList.toggle("active", c > 0);
   }
-
   function itemMatchesFilters(it, f) {
     if (f.colorKey) {
       const filterColor = {
@@ -2414,7 +2568,6 @@
     if (f.engine !== "all" && (it.engineUsed || "ai") !== f.engine) return false;
     return true;
   }
-
   function getFilteredSortedItems(useTemp = false) {
     const f = useTemp ? tempFilters : filters;
     const sBy = useTemp ? tempSortBy : sortBy;
@@ -2552,12 +2705,10 @@
     minValueFilter.value = tempFilters.minValue; maxValueFilter.value = tempFilters.maxValue;
     colorTolRange.value = tempFilters.colorTolerance; colorTolVal.textContent = tempFilters.colorTolerance;
   }
-
   function updateFilterPreviewCount() {
     const previewList = getFilteredSortedItems(true);
     applyFilterBtn.textContent = `SHOW ${previewList.length} ITEM${previewList.length === 1 ? "" : "S"}`;
   }
-
   function openFilterModal() {
     tempFilters = JSON.parse(JSON.stringify(filters));
     tempSortBy = sortBy;
@@ -2566,6 +2717,7 @@
     filterModalBackdrop.classList.add("open");
   }
 
+  /* RENDER CATALOG / LIST / LOOKBOOK */
   function renderCategoryBar() {
     const cats = ["ALL", ...getAvailableCategories()];
     categoryBar.innerHTML = "";
@@ -2767,7 +2919,9 @@
     });
   }
 
-  const simImgCache = new Map();
+  /* =========================================================
+     SIMULATION V2 ENGINE
+     ========================================================= */
   async function getSimImage(dataUrl) {
     if (!dataUrl) return null;
     if (simImgCache.has(dataUrl)) return simImgCache.get(dataUrl);
@@ -2828,6 +2982,7 @@
         activeStaticSlot = slot;
         renderStaticSlots();
         renderSimCanvas();
+        showToast(`ACTIVE MODEL: SLOT ${slot + 1}`);
       });
 
       staticSlotsRow.appendChild(div);
@@ -2859,7 +3014,7 @@
         <div class="wishlist-card-name">${escapeHtml(it.label || "UNTITLED")}</div>
         <div class="wishlist-card-sub">${escapeHtml(normalizeCategory(it.category))} ${it.isWishlist ? "· ♡ WISH" : ""}</div>
         <div class="wishlist-card-btns">
-          <button class="wishlist-try-btn">+ TRY ON</button>
+          <button class="wishlist-try-btn">+ TRY ON (AUTO)</button>
           <button class="wishlist-wish-toggle">${it.isWishlist ? "WISH ✓" : "WISH"}</button>
         </div>
       `;
@@ -2878,41 +3033,60 @@
 
   function inferZoneForItem(it) {
     const cat = normalizeCategory(it.category);
-    const lbl = String(it.label || "").toLowerCase();
-    if (cat === "FOOTWEAR" || lbl.includes("shoe") || lbl.includes("boot") || lbl.includes("sneaker")) return "FEET";
-    if (lbl.includes("cap") || lbl.includes("hat") || lbl.includes("beanie")) return "HEAD";
-    if (cat === "ACCESSORIES") return "ACCESSORY";
-    if (cat === "GADGETS") return "TORSO";
+    const lbl = (String(it.label || "") + " " + (it.tags || []).join(" ")).toLowerCase();
+    if (cat === "FOOTWEAR" || /shoe|boot|sneaker|trainer|loafer|sandal/.test(lbl)) return "FEET";
+    if (/cap|hat|beanie|bucket|hood/.test(lbl) && cat !== "CLOTHES") return "HEAD";
+    if (/cap|hat|beanie/.test(lbl) && cat === "CLOTHES" && !/shirt|tee|top|jacket|coat/.test(lbl)) return "HEAD";
+    if (cat === "ACCESSORIES" || /watch|belt|bag|backpack|chain|glasses|ring/.test(lbl)) return "ACCESSORY";
+    if (cat === "GADGETS") return "ACCESSORY";
     if (cat === "CLOTHES") {
-      if (lbl.includes("pant") || lbl.includes("trouser") || lbl.includes("jean") || lbl.includes("short") || lbl.includes("bottom")) return "BOTTOM";
+      if (/pant|trouser|jean|short|bottom|skirt/.test(lbl)) return "BOTTOM";
       return "TORSO";
     }
-    return "AUTO";
+    return "TORSO";
   }
 
-  function applyZoneToLayer(layer, zone) {
+  function applyZoneToLayer(layer, zone, autoFitScale = true) {
     layer.zone = zone;
     const W = simCanvas.width, H = simCanvas.height;
-    if (zone === "TORSO") { layer.x = W * 0.5; layer.y = H * 0.38; layer.scale = 0.56; }
-    else if (zone === "BOTTOM") { layer.x = W * 0.5; layer.y = H * 0.64; layer.scale = 0.58; }
-    else if (zone === "FEET") { layer.x = W * 0.5; layer.y = H * 0.88; layer.scale = 0.28; }
-    else if (zone === "HEAD") { layer.x = W * 0.5; layer.y = H * 0.13; layer.scale = 0.20; }
-    else if (zone === "ACCESSORY") { layer.x = W * 0.68; layer.y = H * 0.42; layer.scale = 0.22; }
+    const aspect = layer.aspect || 1;
+    if (zone === "TORSO") {
+      layer.x = W * 0.5; layer.y = H * 0.38;
+      layer.scale = autoFitScale ? (aspect > 0.85 ? 0.52 : 0.60) : layer.scale;
+    } else if (zone === "BOTTOM") {
+      layer.x = W * 0.5; layer.y = H * 0.65;
+      layer.scale = autoFitScale ? (aspect > 0.85 ? 0.50 : 0.62) : layer.scale;
+    } else if (zone === "FEET") {
+      layer.x = W * 0.5; layer.y = H * 0.89;
+      layer.scale = autoFitScale ? 0.30 : layer.scale;
+    } else if (zone === "HEAD") {
+      layer.x = W * 0.5; layer.y = H * 0.12;
+      layer.scale = autoFitScale ? 0.18 : layer.scale;
+    } else if (zone === "ACCESSORY") {
+      layer.x = W * 0.68; layer.y = H * 0.40;
+      layer.scale = autoFitScale ? 0.22 : layer.scale;
+    }
   }
 
-  function addWishlistItemToSimulation(it) {
+  async function addWishlistItemToSimulation(it) {
     if (!it) return;
     const imgs = getItemImages(it);
     if (!imgs.length) { showToast("NO IMAGE ON ITEM"); return; }
+    setSimStatus(`EXTRACTING TRANSPARENT CUTOUT FOR ${it.label || "ITEM"}...`);
+    const rawUrl = imgs[0];
+    const trans = await getSimTransparentAsset(rawUrl);
+    if (!trans) { showToast("TRANSPARENT EXTRACTION FAILED"); setSimStatus("EXTRACTION FAILED"); return; }
+
     const layer = {
       layerId: generateId(),
       itemId: it.id,
       label: it.label || "ITEM",
       category: normalizeCategory(it.category),
-      image: imgs[0],
+      image: trans.dataUrl,
+      aspect: trans.aspect,
       x: simCanvas.width * 0.5,
       y: simCanvas.height * 0.42,
-      scale: 0.55,
+      scale: 0.50,
       rotate: 0,
       opacity: 100,
       brightness: 100,
@@ -2921,11 +3095,12 @@
       zone: "AUTO"
     };
     const zone = inferZoneForItem(it);
-    if (zone !== "AUTO") applyZoneToLayer(layer, zone);
+    applyZoneToLayer(layer, zone === "AUTO" ? "TORSO" : zone, true);
     simLayers.push(layer);
     activeSimLayerId = layer.layerId;
     renderSimulation();
-    showToast(`ADDED ${layer.label} TO MODEL`);
+    setSimStatus(`TRANSPARENT DRAPE ACTIVE — ${layer.label} ADDED TO MODEL ${activeStaticSlot + 1}`);
+    showToast(`+ TRY ON: ${layer.label} (TRANSPARENT)`);
   }
 
   function getActiveSimLayer() {
@@ -2964,7 +3139,7 @@
   function renderSimLayersList() {
     simLayerList.innerHTML = "";
     if (!simLayers.length) {
-      simLayerList.innerHTML = `<div style="font-size:10px;color:var(--dim);padding:6px;">NO WISHLIST ITEMS LAYERED YET.</div>`;
+      simLayerList.innerHTML = `<div style="font-size:10px;color:var(--dim);padding:6px;">NO TRANSPARENT LAYERS YET. TAP "+ TRY ON" ON A WISHLIST ITEM.</div>`;
       return;
     }
     simLayers.forEach(l => {
@@ -2972,7 +3147,7 @@
       row.className = "sim-layer-row" + (l.layerId === activeSimLayerId ? " active" : "");
       row.innerHTML = `
         <img class="sim-layer-thumb" src="${l.image}" alt="" />
-        <div class="sim-layer-name">${escapeHtml(l.label)}<div class="sim-layer-zone">${escapeHtml(l.category)} · ${escapeHtml(l.zone)}</div></div>
+        <div class="sim-layer-name">${escapeHtml(l.label)}<div class="sim-layer-zone">${escapeHtml(l.category)} · ${escapeHtml(l.zone)} · TRANSPARENT PNG</div></div>
         <button class="queue-remove" type="button" title="Remove">✕</button>
       `;
       row.addEventListener("click", () => {
@@ -3022,9 +3197,10 @@
       try { ctx.filter = `brightness(${l.brightness || 100}%) contrast(105%)`; } catch (e) {}
       ctx.translate(l.x, l.y);
       ctx.rotate((l.rotate * Math.PI) / 180);
-      const targetSize = Math.min(simCanvas.width, simCanvas.height) * l.scale;
-      const scaleFit = Math.min(targetSize / img.width, targetSize / img.height);
-      const dw = img.width * scaleFit, dh = img.height * scaleFit;
+      const targetW = Math.min(simCanvas.width, simCanvas.height) * l.scale * 1.4;
+      const scaleFit = targetW / Math.max(1, img.width);
+      const dw = img.width * scaleFit;
+      const dh = img.height * scaleFit;
       if (l.flip) ctx.scale(-1, 1);
       ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
       ctx.restore();
@@ -3034,8 +3210,8 @@
         ctx.strokeStyle = "rgba(255,255,255,0.85)";
         ctx.setLineDash([6, 4]);
         ctx.lineWidth = 2;
-        const boxSize = Math.min(simCanvas.width, simCanvas.height) * l.scale;
-        ctx.strokeRect(l.x - boxSize / 2, l.y - boxSize / 2, boxSize, boxSize);
+        const boxW = Math.max(dw, 80), boxH = Math.max(dh, 80);
+        ctx.strokeRect(l.x - boxW / 2, l.y - boxH / 2, boxW, boxH);
         ctx.restore();
       }
     }
@@ -3052,7 +3228,7 @@
   function hitTestSimLayer(px, py) {
     for (let i = simLayers.length - 1; i >= 0; i--) {
       const l = simLayers[i];
-      const box = Math.min(simCanvas.width, simCanvas.height) * l.scale;
+      const box = Math.min(simCanvas.width, simCanvas.height) * l.scale * 1.2;
       if (Math.abs(px - l.x) <= box / 2 && Math.abs(py - l.y) <= box / 2) return l;
     }
     return null;
@@ -3141,13 +3317,61 @@
       const zone = btn.dataset.zone;
       if (zone === "AUTO") {
         const auto = inferZoneForItem({ category: l.category, label: l.label });
-        applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto);
+        applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto, true);
       } else {
-        applyZoneToLayer(l, zone);
+        applyZoneToLayer(l, zone, true);
       }
       syncSimSlidersFromActive();
       renderSimCanvas();
     });
+  });
+
+  document.getElementById("simAutoFitLayerBtn").addEventListener("click", () => {
+    const l = getActiveSimLayer();
+    if (!l) { showToast("SELECT A LAYER FIRST"); return; }
+    const auto = inferZoneForItem({ category: l.category, label: l.label, tags: l.tags });
+    applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto, true);
+    l.rotate = 0;
+    l.brightness = 100;
+    syncSimSlidersFromActive();
+    renderSimCanvas();
+    setSimStatus(`AI AUTO-FIT APPLIED TO ${l.label} (${l.zone})`);
+    showToast("AI AUTO-FIT COMPLETE");
+  });
+
+  document.getElementById("simAutoFitAllBtn").addEventListener("click", () => {
+    if (!simLayers.length) { showToast("NO LAYERS TO FIT"); return; }
+    simLayers.forEach(l => {
+      const auto = inferZoneForItem({ category: l.category, label: l.label });
+      applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto, true);
+      l.rotate = 0;
+      l.brightness = 100;
+    });
+    syncSimSlidersFromActive();
+    renderSimCanvas();
+    setSimStatus(`AUTO-FIT APPLIED TO ALL ${simLayers.length} LAYER(S)`);
+    showToast("ALL LAYERS AUTO-FITTED");
+  });
+
+  document.getElementById("simAiTransparentRecutBtn").addEventListener("click", async () => {
+    const l = getActiveSimLayer();
+    if (!l) { showToast("SELECT A LAYER FIRST"); return; }
+    const item = items.find(x => x.id === l.itemId);
+    if (!item) { showToast("ITEM NOT FOUND"); return; }
+    processingBar.classList.add("active");
+    processingText.textContent = "AI TRANSPARENT RE-CUT (NO WHITE BG)...";
+    try {
+      const src = item.originalImage || getItemImages(item)[0];
+      const trans = await makeAITransparentCutout(src);
+      l.image = trans.dataUrl;
+      l.aspect = trans.aspect;
+      const auto = inferZoneForItem(item);
+      applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto, true);
+      renderSimulation();
+      setSimStatus(`AI TRANSPARENT CUTOUT UPDATED FOR ${l.label}`);
+      showToast("AI TRANSPARENT CUTOUT APPLIED");
+    } catch (e) { console.error(e); showToast("AI TRANSPARENT RE-CUT FAILED"); }
+    processingBar.classList.remove("active");
   });
 
   document.getElementById("simFlipBtn").addEventListener("click", () => {
@@ -3175,31 +3399,6 @@
     simLayers = simLayers.filter(x => x.layerId !== l.layerId);
     activeSimLayerId = simLayers.length ? simLayers[simLayers.length - 1].layerId : null;
     renderSimLayersList(); syncSimSlidersFromActive(); renderSimCanvas();
-  });
-  document.getElementById("simAiRecutLayerBtn").addEventListener("click", async () => {
-    const l = getActiveSimLayer();
-    if (!l) { showToast("SELECT A LAYER FIRST"); return; }
-    const item = items.find(x => x.id === l.itemId);
-    if (!item) { showToast("ORIGINAL ITEM NOT FOUND"); return; }
-    processingBar.classList.add("active");
-    processingText.textContent = "AI RE-CUTTING LAYER...";
-    try {
-      const src = item.originalImage || getItemImages(item)[0];
-      const blob = dataUrlToBlob(src);
-      const newProcessed = await runCutoutEngine(blob, "ai", 44, { zoom: 1, x: 0, y: 0, rotate: 0 }, 640);
-      item.images = getItemImages(item);
-      if (item.images.length === 1) item.images[0] = newProcessed;
-      else item.images[item.images.length - 1] = newProcessed;
-      syncPrimaryImage(item);
-      item.updatedAt = Date.now();
-      await dbPut(STORE_ITEMS, item);
-      l.image = newProcessed;
-      renderSimulation();
-      renderAll();
-      showToast("AI CUTOUT UPDATED FOR LAYER");
-      triggerSync(700);
-    } catch (e) { showToast("AI CUTOUT FAILED"); }
-    processingBar.classList.remove("active");
   });
 
   document.getElementById("exportSimPngBtn").addEventListener("click", () => {
@@ -3797,7 +3996,7 @@
     const centralSize = centralParts.reduce((s, b) => s + b.length, 0);
     const end = new Uint8Array(22); const edv = new DataView(end.buffer);
     edv.setUint32(0, 0x06054b50, true); edv.setUint16(8, files.length, true); edv.setUint16(10, files.length, true);
-    edv.setUint32(12, centralSize, true); edv.setUint32(16, offset, true);
+    edv.setUint32(12, centralSize, true); edv.setUint16(16, offset, true);
     return new Blob([...localParts, ...centralParts, end], { type: "application/zip" });
   }
   function buildStandaloneShowcaseHtml(list) {
@@ -4184,7 +4383,6 @@
     const link = document.createElement("link"); link.rel = "manifest";
     link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
     document.head.appendChild(link);
-    /* Service worker registration intentionally disabled to prevent stale Home Screen cache */
   }
 
   (async function init() {
