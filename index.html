@@ -3,11 +3,54 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="D4RKM4TT4" />
 <meta name="theme-color" content="#000000" />
 <title>D4RKM4TT4.GUN — ARSENAL</title>
+<script>
+/* AUTO-UPDATE WATCHER — keeps Home Screen app fresh after every deploy */
+(() => {
+  const CURRENT_BUILD = "1000";
+  const LS_BUILD = "d4rk_build_version";
+
+  async function checkForUpdate() {
+    try {
+      const resp = await fetch(location.pathname + "?nocache=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) return;
+      const txt = await resp.text();
+      const match = txt.match(/CURRENT_BUILD\s*=\s*["']([^"']+)["']/);
+      const remoteBuild = match ? match[1] : CURRENT_BUILD;
+      const prev = localStorage.getItem(LS_BUILD);
+
+      if (remoteBuild !== CURRENT_BUILD) {
+        const key = remoteBuild + "|" + location.pathname;
+        let skip = false;
+        try {
+          const raw = sessionStorage.getItem("d4rk_last_reload");
+          const parsed = raw ? JSON.parse(raw) : null;
+          if (parsed && parsed.key === key && (Date.now() - parsed.ts) < 60000) skip = true;
+        } catch (e) {}
+        if (skip) return;
+        try { sessionStorage.setItem("d4rk_last_reload", JSON.stringify({ key, ts: Date.now() })); } catch (e) {}
+        localStorage.setItem(LS_BUILD, remoteBuild);
+        const url = new URL(location.href);
+        url.searchParams.set("v", remoteBuild + "_" + Date.now());
+        location.replace(url.toString());
+      } else if (prev !== CURRENT_BUILD) {
+        localStorage.setItem(LS_BUILD, CURRENT_BUILD);
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkForUpdate(); });
+  window.addEventListener("focus", checkForUpdate);
+  setTimeout(checkForUpdate, 1500);
+})();
+</script>
 <style>
   :root, [data-theme="black"] {
     --bg: #000000; --bg-elev: #0a0a0a; --bg-panel: #111111; --bg-card: #ffffff;
@@ -46,7 +89,6 @@
   }
   [data-theme="light"] #spotlight { display: none; }
 
-  /* Preloader */
   #preloader {
     position: fixed; inset: 0; z-index: 9999; background: #000;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
@@ -62,7 +104,6 @@
   }
   @keyframes preScan { 0% { left: -40%; } 100% { left: 100%; } }
 
-  /* PIN Lock */
   #lockScreen {
     position: fixed; inset: 0; z-index: 10000; background: #000;
     display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px;
@@ -76,7 +117,6 @@
   .lock-key { background: #111; border: 1px solid #2a2a2a; color: #fff; font-size: 18px; padding: 16px 0; cursor: pointer; }
   .lock-msg { font-size: 10px; letter-spacing: 0.16em; color: #ff5a5a; min-height: 14px; }
 
-  /* Header */
   .header-shell {
     position: fixed; top: 0; left: 0; right: 0; z-index: 40;
     background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -98,6 +138,7 @@
     opacity: 0.88; position: relative; font-size: 10px; letter-spacing: 0.1em;
   }
   .icon-btn:hover { opacity: 1; }
+  .icon-btn.active { color: var(--accent-inv); background: var(--accent); }
 
   .sync-dot {
     width: 6px; height: 6px; border-radius: 50%; background: #666;
@@ -160,7 +201,6 @@
   main { position: relative; z-index: 2; padding-top: 96px; }
   body.has-filter-bar main { padding-top: 122px; }
 
-  /* Catalog */
   .catalog {
     padding: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 12px; row-gap: 26px;
@@ -192,7 +232,6 @@
   .badge.color-dot { border-radius: 50%; width: 14px; height: 14px; padding: 0; border: 2px solid #fff; }
   .badge.multi-count { background: rgba(0,0,0,0.82); border: 1px solid rgba(255,255,255,0.25); }
 
-  /* Perspective arrows on card */
   .card-persp-nav {
     position: absolute; bottom: 6px; left: 6px; right: 6px;
     display: none; justify-content: space-between; z-index: 4; pointer-events: none;
@@ -236,7 +275,6 @@
   .editorial .image-frame { aspect-ratio: 3 / 4; }
   .editorial .item-label { font-size: 13px; letter-spacing: 0.08em; }
 
-  /* List View */
   .list-view { display: none; padding: 8px 12px; flex-direction: column; gap: 6px; }
   .list-view.active { display: flex; }
   .catalog.hidden { display: none; }
@@ -255,7 +293,6 @@
     .list-col-hide { display: none; }
   }
 
-  /* Lookbook */
   #lookbookView { display: none; padding: 12px; }
   #lookbookView.active { display: block; }
   .lookbook-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -271,180 +308,80 @@
   .outfit-sub { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 0.06em; }
   .outfit-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 
-  /* SIMULATION VIEW */
   #simulationView { display: none; padding: 12px; }
   #simulationView.active { display: block; }
-
-  .sim-layout {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 16px;
-    align-items: start;
-  }
-  @media (max-width: 900px) {
-    .sim-layout { grid-template-columns: 1fr; }
-  }
-
-  .sim-panel {
-    background: var(--bg-panel);
-    border: 1px solid var(--line);
-    padding: 12px;
-  }
-
+  .sim-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .sim-layout { grid-template-columns: 1fr; } }
+  .sim-panel { background: var(--bg-panel); border: 1px solid var(--line); padding: 12px; }
   .sim-panel-title {
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    font-weight: 700;
-    color: var(--text);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    font-size: 10px; letter-spacing: 0.18em; font-weight: 700; color: var(--text);
+    text-transform: uppercase; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
   }
-
-  /* 3 Static Model Slots */
-  .static-slots-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+  .static-slots-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
   .static-slot {
-    position: relative;
-    aspect-ratio: 3 / 4;
-    background: #0d0d0d;
-    border: 1px solid var(--line-strong);
-    overflow: hidden;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative; aspect-ratio: 3 / 4; background: #0d0d0d; border: 1px solid var(--line-strong);
+    overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
-  .static-slot.active {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
-  }
-  .static-slot img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
-  .static-slot-empty {
-    font-size: 9px; letter-spacing: 0.12em; color: var(--dim); text-align: center; padding: 8px;
-  }
+  .static-slot.active { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .static-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .static-slot-empty { font-size: 9px; letter-spacing: 0.12em; color: var(--dim); text-align: center; padding: 8px; }
   .static-slot-label {
-    position: absolute; top: 4px; left: 4px;
-    background: rgba(0,0,0,0.78); color: #fff; font-size: 8px; padding: 2px 5px;
-    letter-spacing: 0.1em;
+    position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.78); color: #fff;
+    font-size: 8px; padding: 2px 5px; letter-spacing: 0.1em;
   }
-  .static-slot-actions {
-    position: absolute; bottom: 4px; right: 4px; display: flex; gap: 4px;
-  }
+  .static-slot-actions { position: absolute; bottom: 4px; right: 4px; display: flex; gap: 4px; }
   .slot-mini-btn {
     background: rgba(0,0,0,0.8); color: #fff; border: 1px solid rgba(255,255,255,0.25);
     font-size: 8px; padding: 3px 5px; cursor: pointer; letter-spacing: 0.08em;
   }
   .slot-mini-btn:hover { background: #fff; color: #000; }
 
-  /* Simulation Canvas Stage */
   .sim-stage-wrap {
-    position: relative;
-    width: 100%;
-    background: #0a0a0a;
-    border: 1px solid var(--line-strong);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 340px;
-    max-height: 68vh;
-    touch-action: none;
+    position: relative; width: 100%; background: #0a0a0a; border: 1px solid var(--line-strong);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    min-height: 340px; max-height: 68vh; touch-action: none;
   }
-  #simCanvas {
-    display: block;
-    max-width: 100%;
-    max-height: 68vh;
-    cursor: grab;
-    touch-action: none;
-  }
+  #simCanvas { display: block; max-width: 100%; max-height: 68vh; cursor: grab; touch-action: none; }
   #simCanvas:active { cursor: grabbing; }
-
   .sim-empty-stage {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: var(--dim);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-align: center;
-    padding: 20px;
-    pointer-events: none;
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 8px; color: var(--dim); font-size: 11px; letter-spacing: 0.1em;
+    text-align: center; padding: 20px; pointer-events: none;
   }
-
-  .sim-layer-list {
-    display: flex; flex-direction: column; gap: 6px; margin: 10px 0;
-    max-height: 150px; overflow-y: auto;
-  }
+  .sim-layer-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; max-height: 150px; overflow-y: auto; }
   .sim-layer-row {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--bg-elev); border: 1px solid var(--line); padding: 5px 7px;
-    cursor: pointer;
+    display: flex; align-items: center; gap: 8px; background: var(--bg-elev);
+    border: 1px solid var(--line); padding: 5px 7px; cursor: pointer;
   }
   .sim-layer-row.active { border-color: var(--accent); }
   .sim-layer-thumb { width: 32px; height: 32px; object-fit: contain; background: #fff; flex-shrink: 0; }
   .sim-layer-name { flex: 1; font-size: 10px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sim-layer-zone { font-size: 8px; color: var(--dim); letter-spacing: 0.08em; }
-
-  .zone-btns {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px;
-  }
+  .zone-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
   .zone-btn {
     background: var(--bg-elev); border: 1px solid var(--line-strong); color: var(--muted);
     font-size: 8px; letter-spacing: 0.1em; padding: 6px 4px; cursor: pointer; text-transform: uppercase;
   }
   .zone-btn.active, .zone-btn:hover { border-color: var(--text); color: var(--text); }
-
-  .sim-sliders-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;
-  }
+  .sim-sliders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
   .sim-slider-field label {
     display: flex; justify-content: space-between; font-size: 8px; letter-spacing: 0.1em;
     color: var(--dim); text-transform: uppercase; margin-bottom: 2px;
   }
   .sim-slider-field input[type="range"] { width: 100%; accent-color: var(--accent); }
 
-  /* Wishlist Picker */
   .wishlist-picker-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    max-height: 280px;
-    overflow-y: auto;
-    margin-top: 8px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    max-height: 280px; overflow-y: auto; margin-top: 8px;
   }
   .wishlist-card {
-    background: #0d0d0d;
-    border: 1px solid var(--line);
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    background: #0d0d0d; border: 1px solid var(--line); padding: 6px;
+    display: flex; flex-direction: column; gap: 4px;
   }
-  .wishlist-card img {
-    width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; display: block;
-  }
-  .wishlist-card-name {
-    font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .wishlist-card-sub {
-    font-size: 8px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase;
-  }
-  .wishlist-card-btns {
-    display: flex; gap: 4px; margin-top: 2px;
-  }
+  .wishlist-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; display: block; }
+  .wishlist-card-name { font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wishlist-card-sub { font-size: 8px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
+  .wishlist-card-btns { display: flex; gap: 4px; margin-top: 2px; }
   .wishlist-try-btn {
     flex: 1; background: var(--accent); color: var(--accent-inv); border: none;
     font-size: 8px; font-weight: 700; letter-spacing: 0.1em; padding: 6px 4px; cursor: pointer;
@@ -454,7 +391,6 @@
     font-size: 8px; padding: 6px 6px; cursor: pointer;
   }
 
-  /* Dashboard */
   .dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
   .dash-stat { background: var(--bg-panel); border: 1px solid var(--line); padding: 12px; }
   .dash-stat .k { font-size: 9px; letter-spacing: 0.16em; color: var(--dim); text-transform: uppercase; }
@@ -513,7 +449,6 @@
   }
   @keyframes beamSweep { 0% { left: -38%; } 100% { left: 100%; } }
 
-  /* Modals */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(0,0,0,0.78);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -570,10 +505,7 @@
   }
   .modal-preview img { width: 100%; height: 100%; object-fit: contain; }
 
-  /* Perspective strip in modal */
-  .perspective-strip {
-    display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none;
-  }
+  .perspective-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
   .perspective-strip::-webkit-scrollbar { display: none; }
   .persp-thumb-wrap {
     position: relative; width: 64px; height: 64px; flex-shrink: 0;
@@ -589,9 +521,7 @@
     position: absolute; top: 2px; right: 2px; background: rgba(0,0,0,0.8); color: #fff;
     border: none; font-size: 10px; width: 16px; height: 16px; line-height: 14px; cursor: pointer; padding: 0;
   }
-  .persp-actions-row {
-    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
-  }
+  .persp-actions-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 
   .studio-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
   .brush-overlay { display: none; position: absolute; inset: 0; pointer-events: none; }
@@ -620,10 +550,8 @@
 
   .range-row { display: flex; align-items: center; gap: 8px; }
   .range-row input[type="range"] { flex: 1; accent-color: var(--accent); }
-
   .modal-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 
-  /* Upload queue */
   .cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
   .cat-option {
     background: var(--bg-panel); border: 1px solid var(--line-strong); color: var(--text);
@@ -652,7 +580,6 @@
   .queue-name { flex: 1; font-size: 10px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .queue-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 13px; }
 
-  /* Bulk bar */
   #bulkBar {
     position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%); z-index: 70;
     background: var(--modal-bg); border: 1px solid var(--line-strong); padding: 8px 12px;
@@ -662,7 +589,6 @@
   #bulkBar.active { display: flex; }
   .bulk-count { font-size: 10px; letter-spacing: 0.12em; color: var(--text); margin-right: auto; }
 
-  /* Bottom shell (7 tabs now) */
   .bottom-shell {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--footer-bg);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -700,7 +626,6 @@
   @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   @keyframes toastOut { to { opacity: 0; transform: translateY(-6px); } }
 
-  /* Color Swatches */
   .swatch-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 10px; }
   @media (max-width: 520px) { .swatch-grid { grid-template-columns: repeat(5, 1fr); } }
   .swatch-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: none; cursor: pointer; padding: 2px; }
@@ -731,7 +656,7 @@
   body.showcase .header-shell { top: 26px; }
   body.showcase #bulkBar, body.showcase .quick-actions, body.showcase .select-check,
   body.showcase #uploadNav, body.showcase #openSyncBtn, body.showcase #openSettingsBtn,
-  body.showcase #openDashBtn, body.showcase #rouletteTopBtn { display: none !important; }
+  body.showcase #openDashBtn, body.showcase #rouletteTopBtn, body.showcase #bulkTopBtn { display: none !important; }
 
   @media print {
     .header-shell, .bottom-shell, #bulkBar, #toastContainer, #spotlight,
@@ -781,6 +706,7 @@
           <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
         </svg>
       </button>
+      <button class="icon-btn" id="bulkTopBtn" title="Bulk Select">SELECT</button>
       <button class="icon-btn" id="rouletteTopBtn" title="Random Pick">PICK</button>
       <button class="icon-btn" id="openDashBtn" title="Value Dashboard">DASH</button>
       <button class="icon-btn" id="openSettingsBtn" title="Settings">⚙</button>
@@ -813,11 +739,9 @@
 </div>
 
 <main>
-  <!-- Catalog View -->
   <div class="catalog" id="catalog"></div>
   <div class="list-view" id="listView"></div>
 
-  <!-- Lookbook View -->
   <div id="lookbookView">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
       <div class="modal-title">LOOKBOOK / OUTFITS</div>
@@ -826,7 +750,6 @@
     <div class="lookbook-grid" id="lookbookGrid"></div>
   </div>
 
-  <!-- SIMULATION VIEW -->
   <div id="simulationView">
     <div class="sim-panel-title">
       <span>SIMULATION STUDIO — STATIC MODEL + WISHLIST TRY-ON</span>
@@ -834,7 +757,6 @@
     </div>
 
     <div class="sim-layout">
-      <!-- Left: 3 Static Model Photos + Interactive Canvas -->
       <div class="sim-panel">
         <div class="sim-panel-title">
           <span>1. STATIC MODEL PHOTOS (UPLOAD 3 PERSPECTIVES)</span>
@@ -904,7 +826,6 @@
         </div>
       </div>
 
-      <!-- Right: Wishlist Picker -->
       <div class="sim-panel">
         <div class="sim-panel-title">
           <span>3. SELECT FROM WISHLIST</span>
@@ -946,7 +867,6 @@
 <input type="file" id="perspectiveInput" accept="image/*" multiple style="display:none" />
 <input type="file" id="importFileInput" accept="application/json" style="display:none" />
 
-<!-- Upload Modal -->
 <div class="modal-backdrop" id="uploadModalBackdrop">
   <div class="modal">
     <div class="modal-header">
@@ -989,7 +909,6 @@
   </div>
 </div>
 
-<!-- Item Modal with Multi-Perspective Support -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal wide">
     <div class="modal-header">
@@ -1016,7 +935,6 @@
       </div>
     </div>
 
-    <!-- Multi-perspective strip -->
     <div class="perspective-strip" id="perspectiveStrip"></div>
     <div class="persp-actions-row">
       <button class="primary-btn" id="addPerspectiveBtn" type="button" style="padding:8px 12px;">+ ADD PERSPECTIVE PHOTO(S)</button>
@@ -1197,7 +1115,6 @@
   </div>
 </div>
 
-<!-- Outfit Modal -->
 <div class="modal-backdrop" id="outfitModalBackdrop">
   <div class="modal wide">
     <div class="modal-header">
@@ -1236,7 +1153,6 @@
   </div>
 </div>
 
-<!-- Dashboard Modal -->
 <div class="modal-backdrop" id="dashModalBackdrop">
   <div class="modal wide">
     <div class="modal-header">
@@ -1247,7 +1163,6 @@
   </div>
 </div>
 
-<!-- Filter Modal -->
 <div class="modal-backdrop" id="filterModalBackdrop">
   <div class="modal wide">
     <div class="modal-header">
@@ -1362,7 +1277,6 @@
   </div>
 </div>
 
-<!-- Cloud Sync Modal -->
 <div class="modal-backdrop" id="syncModalBackdrop">
   <div class="modal">
     <div class="modal-header">
@@ -1400,7 +1314,6 @@
   </div>
 </div>
 
-<!-- Settings Modal -->
 <div class="modal-backdrop" id="settingsModalBackdrop">
   <div class="modal">
     <div class="modal-header">
@@ -1451,11 +1364,11 @@
         <button class="ghost-btn" id="downloadShowcaseHtmlBtn">STANDALONE SHOWCASE HTML</button>
       </div>
       <div id="showcaseLinkOutput" style="font-size:9px;color:var(--muted);word-break:break-all;margin-top:8px;"></div>
+      <div style="font-size:8px;color:var(--dim);margin-top:8px;letter-spacing:0.08em;">BUILD 1000 — AUTO-UPDATE ENABLED</div>
     </div>
   </div>
 </div>
 
-<!-- Bottom Bar with 7 Tabs incl. SIMULATION -->
 <footer class="bottom-shell" id="bottomShell">
   <div class="country-strip">
     <div class="country-title">UNITED KINGDOM</div>
@@ -1559,18 +1472,17 @@
   let db = null;
   let items = [];
   let outfits = [];
-  let staticModels = []; // 3 static model slots { slot: 0..2, image: dataUrl, name }
+  let staticModels = [];
   let activeStaticSlot = 0;
   let filteredItems = [];
 
-  let currentView = "catalog"; // catalog | lookbook | simulation
+  let currentView = "catalog";
   let viewMode = localStorage.getItem(LS_VIEW) || "studio";
   let activeCategory = "ALL";
   let searchQuery = "";
   let bulkMode = false;
   let selectedIds = new Set();
 
-  // Item modal state
   let currentEditItem = null;
   let editDraft = null;
   let editTags = [];
@@ -1591,15 +1503,13 @@
 
   let imglyRemoveBackground = null;
 
-  // Simulation layers: [{ layerId, itemId, label, image, x, y, scale, rotate, opacity, brightness, flip, blendMode, zone }]
   let simLayers = [];
   let activeSimLayerId = null;
-  let simSourceMode = "wishlist"; // wishlist | all
+  let simSourceMode = "wishlist";
   let simCatFilter = "ALL";
   let simDragging = false;
   let simDragOffsetX = 0, simDragOffsetY = 0;
 
-  // Filter state
   let filters = {
     colorKey: "", customColorHex: "", colorTolerance: 80,
     ownership: "all", wear: "all", condition: "all",
@@ -1615,7 +1525,6 @@
   let syncPending = false;
   let syncDebounceTimer = null;
 
-  /* DOM REFS */
   const catalogEl = document.getElementById("catalog");
   const listViewEl = document.getElementById("listView");
   const lookbookViewEl = document.getElementById("lookbookView");
@@ -1714,16 +1623,13 @@
   const bulkBar = document.getElementById("bulkBar");
   const bulkCount = document.getElementById("bulkCount");
 
-  // Simulation DOM
   const staticSlotsRow = document.getElementById("staticSlotsRow");
   const staticModelInput = document.getElementById("staticModelInput");
   const simCanvas = document.getElementById("simCanvas");
-  const simStageWrap = document.getElementById("simStageWrap");
   const simEmptyStage = document.getElementById("simEmptyStage");
   const simLayerList = document.getElementById("simLayerList");
   const simWishlistGrid = document.getElementById("simWishlistGrid");
 
-  /* UTILITIES */
   function showToast(msg) {
     const el = document.createElement("div");
     el.className = "toast";
@@ -1826,7 +1732,6 @@
     return true;
   }
 
-  /* SPOTLIGHT & FOOTER */
   window.addEventListener("pointermove", e => {
     document.documentElement.style.setProperty("--mx", e.clientX + "px");
     document.documentElement.style.setProperty("--my", e.clientY + "px");
@@ -1840,7 +1745,6 @@
     lastScrollY = y;
   }, { passive: true });
 
-  /* INDEXEDDB */
   function openDB() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -1890,7 +1794,6 @@
     });
   }
 
-  /* IMAGE & CUTOUT ENGINE */
   function loadImageFromBlob(blob) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(blob);
@@ -2144,7 +2047,6 @@
     }
   }
 
-  /* CLOUD SYNC */
   function getToken() { return localStorage.getItem(LS_TOKEN) || ""; }
   function getGistId() { return localStorage.getItem(LS_GIST_ID) || ""; }
   function getSyncMode() { return localStorage.getItem(LS_SYNC_MODE) || "gist"; }
@@ -2322,7 +2224,7 @@
         } else if (rem) {
           const hasLocalImages = local && getItemImages(local).length > 0 && (localTs === remTs);
           if (hasLocalImages) {
-            chosen = Object.assign({}, local, rem, { images: getItemImages(local), processedImage: getItemImages(local)[0] });
+            chosen = Object.assign({}, rem, local, { images: getItemImages(local), processedImage: getItemImages(local)[0] });
           } else {
             const imgCount = rem.imageCount || 1;
             const imgs = [];
@@ -2332,10 +2234,7 @@
               if (mode === "supabase") imgContent = await downloadFromSupaStorage(fname);
               else if (mode === "repo") imgContent = await downloadFromGithubRepo(`arsenal/${fname}`);
               else if (gist) imgContent = await fetchGistFileContent(gist, fname);
-              if (!imgContent && idx === 0) {
-                if (mode === "gist" && gist) imgContent = await fetchGistFileContent(gist, `img_${id}.jpg`);
-                if (!imgContent) break;
-              }
+              if (!imgContent && idx === 0 && gist) imgContent = await fetchGistFileContent(gist, `img_${id}.jpg`);
               if (imgContent) imgs.push(imgContent);
             }
             if (!imgs.length) continue;
@@ -2360,7 +2259,6 @@
         }
       }
 
-      // Sync 3 static models
       const remoteSimMap = new Map((remoteMeta.simModels || []).map(m => [m.slot, m]));
       const mergedSimModels = [];
       for (let slot = 0; slot < 3; slot++) {
@@ -2394,7 +2292,7 @@
 
       const cleanItemMeta = mergedActive.map(it => {
         const { processedImage, originalImage, images, ...rest } = it;
-        return { ...rest, imageCount: getItemImages(it).length };
+        return Object.assign({}, rest, { imageCount: getItemImages(it).length });
       });
       const cleanSimMeta = mergedSimModels.map(m => ({ slot: m.slot, name: m.name, hasImage: !!m.image }));
 
@@ -2446,7 +2344,6 @@
     syncDebounceTimer = setTimeout(() => runCloudSync(), delay);
   }
 
-  /* FILTERING */
   function countActiveFilters(f) {
     let count = 0;
     if (f.colorKey) count++;
@@ -2669,7 +2566,6 @@
     filterModalBackdrop.classList.add("open");
   }
 
-  /* RENDERING CATALOG / LIST / LOOKBOOK */
   function renderCategoryBar() {
     const cats = ["ALL", ...getAvailableCategories()];
     categoryBar.innerHTML = "";
@@ -2781,7 +2677,6 @@
         qa.appendChild(favBtn); qa.appendChild(pinBtn); qa.appendChild(wearBtn);
         frame.appendChild(qa);
 
-        // Perspective nav arrows on card
         if (imgs.length > 1) {
           const pnav = document.createElement("div");
           pnav.className = "card-persp-nav";
@@ -2872,9 +2767,6 @@
     });
   }
 
-  /* =========================================================
-     SIMULATION STUDIO (3 STATIC MODEL PHOTOS + WISHLIST)
-     ========================================================= */
   const simImgCache = new Map();
   async function getSimImage(dataUrl) {
     if (!dataUrl) return null;
@@ -2915,7 +2807,6 @@
         activeStaticSlot = slot;
         staticModelInput.click();
       });
-
       acts.appendChild(upBtn);
 
       if (model && model.image) {
@@ -3002,17 +2893,11 @@
   function applyZoneToLayer(layer, zone) {
     layer.zone = zone;
     const W = simCanvas.width, H = simCanvas.height;
-    if (zone === "TORSO") {
-      layer.x = W * 0.5; layer.y = H * 0.38; layer.scale = 0.56;
-    } else if (zone === "BOTTOM") {
-      layer.x = W * 0.5; layer.y = H * 0.64; layer.scale = 0.58;
-    } else if (zone === "FEET") {
-      layer.x = W * 0.5; layer.y = H * 0.88; layer.scale = 0.28;
-    } else if (zone === "HEAD") {
-      layer.x = W * 0.5; layer.y = H * 0.13; layer.scale = 0.20;
-    } else if (zone === "ACCESSORY") {
-      layer.x = W * 0.68; layer.y = H * 0.42; layer.scale = 0.22;
-    }
+    if (zone === "TORSO") { layer.x = W * 0.5; layer.y = H * 0.38; layer.scale = 0.56; }
+    else if (zone === "BOTTOM") { layer.x = W * 0.5; layer.y = H * 0.64; layer.scale = 0.58; }
+    else if (zone === "FEET") { layer.x = W * 0.5; layer.y = H * 0.88; layer.scale = 0.28; }
+    else if (zone === "HEAD") { layer.x = W * 0.5; layer.y = H * 0.13; layer.scale = 0.20; }
+    else if (zone === "ACCESSORY") { layer.x = W * 0.68; layer.y = H * 0.42; layer.scale = 0.22; }
   }
 
   function addWishlistItemToSimulation(it) {
@@ -3050,20 +2935,13 @@
   function syncSimSlidersFromActive() {
     const l = getActiveSimLayer();
     const disabled = !l;
-    document.getElementById("simScaleRange").disabled = disabled;
-    document.getElementById("simRotRange").disabled = disabled;
-    document.getElementById("simXRange").disabled = disabled;
-    document.getElementById("simYRange").disabled = disabled;
-    document.getElementById("simOpacityRange").disabled = disabled;
-    document.getElementById("simBrightRange").disabled = disabled;
-
+    ["simScaleRange","simRotRange","simXRange","simYRange","simOpacityRange","simBrightRange"].forEach(id => {
+      document.getElementById(id).disabled = disabled;
+    });
     if (!l) {
-      document.getElementById("simScaleVal").textContent = "—";
-      document.getElementById("simRotVal").textContent = "—";
-      document.getElementById("simXVal").textContent = "—";
-      document.getElementById("simYVal").textContent = "—";
-      document.getElementById("simOpacityVal").textContent = "—";
-      document.getElementById("simBrightVal").textContent = "—";
+      ["simScaleVal","simRotVal","simXVal","simYVal","simOpacityVal","simBrightVal"].forEach(id => {
+        document.getElementById(id).textContent = "—";
+      });
       return;
     }
     document.getElementById("simScaleRange").value = l.scale;
@@ -3078,7 +2956,6 @@
     document.getElementById("simOpacityVal").textContent = Math.round(l.opacity) + "%";
     document.getElementById("simBrightRange").value = l.brightness;
     document.getElementById("simBrightVal").textContent = Math.round(l.brightness) + "%";
-
     document.querySelectorAll("#simZoneBtns .zone-btn").forEach(b => {
       b.classList.toggle("active", b.dataset.zone === l.zone);
     });
@@ -3132,19 +3009,17 @@
     const baseImg = await getSimImage(baseModel.image);
     if (!baseImg) return;
 
-    // Cover-fit static model photo into canvas
     const ratio = Math.max(simCanvas.width / baseImg.width, simCanvas.height / baseImg.height);
     const bw = baseImg.width * ratio, bh = baseImg.height * ratio;
     ctx.drawImage(baseImg, (simCanvas.width - bw) / 2, (simCanvas.height - bh) / 2, bw, bh);
 
-    // Draw overlay layers
     for (const l of simLayers) {
       const img = await getSimImage(l.image);
       if (!img) continue;
       ctx.save();
       ctx.globalAlpha = Math.max(0.05, Math.min(1, l.opacity / 100));
       ctx.globalCompositeOperation = l.blendMode || "source-over";
-      ctx.filter = `brightness(${l.brightness || 100}%) contrast(105%)`;
+      try { ctx.filter = `brightness(${l.brightness || 100}%) contrast(105%)`; } catch (e) {}
       ctx.translate(l.x, l.y);
       ctx.rotate((l.rotate * Math.PI) / 180);
       const targetSize = Math.min(simCanvas.width, simCanvas.height) * l.scale;
@@ -3154,7 +3029,6 @@
       ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
       ctx.restore();
 
-      // Selection frame
       if (l.layerId === activeSimLayerId) {
         ctx.save();
         ctx.strokeStyle = "rgba(255,255,255,0.85)";
@@ -3223,7 +3097,6 @@
   simCanvas.addEventListener("pointerup", () => { simDragging = false; });
   simCanvas.addEventListener("pointercancel", () => { simDragging = false; });
 
-  /* SLIDERS & CONTROLS FOR SIMULATION */
   document.getElementById("simScaleRange").addEventListener("input", e => {
     const l = getActiveSimLayer(); if (!l) return;
     l.scale = Number(e.target.value);
@@ -3313,8 +3186,7 @@
     try {
       const src = item.originalImage || getItemImages(item)[0];
       const blob = dataUrlToBlob(src);
-      const outSize = 640;
-      const newProcessed = await runCutoutEngine(blob, "ai", 44, { zoom: 1, x: 0, y: 0, rotate: 0 }, outSize);
+      const newProcessed = await runCutoutEngine(blob, "ai", 44, { zoom: 1, x: 0, y: 0, rotate: 0 }, 640);
       item.images = getItemImages(item);
       if (item.images.length === 1) item.images[0] = newProcessed;
       else item.images[item.images.length - 1] = newProcessed;
@@ -3338,7 +3210,6 @@
     showToast("SIMULATION EXPORTED");
   });
 
-  // Static model upload
   staticModelInput.addEventListener("change", async e => {
     const file = e.target.files && e.target.files[0];
     staticModelInput.value = "";
@@ -3378,7 +3249,6 @@
     openUploadModal();
   });
 
-  /* RENDER ALL & VIEW SWITCH */
   function renderAll() {
     updateFilterBadge();
     renderCategoryBar();
@@ -3410,10 +3280,12 @@
     renderAll();
   }
 
-  /* BULK */
   function toggleBulkMode(force) {
     bulkMode = typeof force === "boolean" ? force : !bulkMode;
     document.body.classList.toggle("bulk-mode", bulkMode);
+    const btn = document.getElementById("bulkTopBtn");
+    btn.classList.toggle("active", bulkMode);
+    btn.textContent = bulkMode ? "DONE" : "SELECT";
     if (!bulkMode) selectedIds.clear();
     updateBulkBar(); renderAll();
   }
@@ -3426,7 +3298,6 @@
     bulkCount.textContent = `${selectedIds.size} SELECTED`;
   }
 
-  /* DASHBOARD */
   function openDashboard() {
     const total = items.length;
     const owned = items.filter(i => !i.isWishlist);
@@ -3471,7 +3342,6 @@
     showToast(`RANDOM PICK: ${item.label}`);
   }
 
-  /* UPLOAD QUEUE */
   function appendFilesToQueue(fileList) {
     const incoming = Array.from(fileList || []).filter(f => f.type.startsWith("image/"));
     if (!incoming.length) return;
@@ -3557,7 +3427,6 @@
     else showToast("UPLOAD FAILED");
   }
 
-  /* ITEM MODAL & MULTI-PERSPECTIVE */
   function populateEditCategories(selectedCat) {
     const cats = getAvailableCategories();
     const normalizedSelected = normalizeCategory(selectedCat);
@@ -3701,7 +3570,6 @@
   }
   function closeModal() { modalBackdrop.classList.remove("open"); currentEditItem = null; editDraft = null; }
 
-  // Add extra perspective photos to the SAME card
   document.getElementById("addPerspectiveBtn").addEventListener("click", () => perspectiveInput.click());
   perspectiveInput.addEventListener("change", async e => {
     const files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/"));
@@ -3856,7 +3724,6 @@
     processingBar.classList.remove("active");
   }
 
-  /* OUTFIT BUILDER */
   function openOutfitModal(outfit = null) {
     currentEditOutfit = outfit;
     outfitSelectedIds = new Set(outfit ? (outfit.itemIds || []) : []);
@@ -3908,7 +3775,6 @@
     const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = `d4rkm4tt4-outfit-${Date.now()}.png`; a.click();
   }
 
-  /* EXPORT ZIP / SHOWCASE */
   function strToU8(str) { return new TextEncoder().encode(str); }
   const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c; } return t; })();
   function crc32(buf) { let c = -1; for (let i = 0; i < buf.length; i++) c = (c >>> 8) ^ CRC_TABLE[(c ^ buf[i]) & 0xFF]; return (c ^ -1) >>> 0; }
@@ -3992,7 +3858,6 @@
     reader.readAsText(file);
   }
 
-  /* PIN LOCK */
   async function hashPin(pin) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("d4rk:" + pin));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -4035,7 +3900,6 @@
     } catch (e) { console.error(e); return false; }
   }
 
-  /* EVENT BINDINGS */
   fileInput.addEventListener("change", e => { if (e.target.files && e.target.files.length) appendFilesToQueue(e.target.files); fileInput.value = ""; });
   document.getElementById("brandTrigger").addEventListener("click", () => { setView("catalog"); activeCategory = "ALL"; searchQuery = ""; searchInput.value = ""; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   document.getElementById("homeNav").addEventListener("click", () => { setView("catalog"); activeCategory = "ALL"; searchQuery = ""; searchInput.value = ""; searchPanel.classList.remove("open"); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); triggerSync(500); });
@@ -4049,6 +3913,7 @@
   document.getElementById("simulationNav").addEventListener("click", () => setView(currentView === "simulation" ? "catalog" : "simulation"));
   document.getElementById("filterNavBtn").addEventListener("click", openFilterModal);
   document.getElementById("rouletteTopBtn").addEventListener("click", pickRandomItem);
+  document.getElementById("bulkTopBtn").addEventListener("click", () => toggleBulkMode());
   document.getElementById("countNav").addEventListener("click", () => { activeCategory = "ALL"; setView("catalog"); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   document.querySelectorAll(".view-switcher .mini-btn").forEach(btn => {
@@ -4059,7 +3924,6 @@
     });
   });
 
-  // Upload modal
   document.getElementById("closeUploadModalBtn").addEventListener("click", closeUploadModal);
   uploadModalBackdrop.addEventListener("click", e => { if (e.target === uploadModalBackdrop) closeUploadModal(); });
   document.getElementById("pickImagesBtn").addEventListener("click", () => fileInput.click());
@@ -4080,7 +3944,6 @@
     uploadCatGrid.querySelectorAll(".cat-option").forEach(b => b.classList.toggle("active", b === existingBtn));
   });
 
-  // Item modal
   document.getElementById("closeModalBtn").addEventListener("click", closeModal);
   modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
   document.getElementById("tabDetailsBtn").addEventListener("click", openDetailsTab);
@@ -4095,7 +3958,6 @@
     openModal(filteredItems[(idx + dir + filteredItems.length) % filteredItems.length].id);
   }
 
-  // Swipe in modal preview
   let touchStartX = 0, touchStartY = 0;
   modalPreview.addEventListener("touchstart", e => { if (modalPreview.classList.contains("brush-active")) return; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, { passive: true });
   modalPreview.addEventListener("touchend", e => {
@@ -4123,7 +3985,6 @@
   document.getElementById("markWornBtn").addEventListener("click", () => { if (!editDraft) return; editDraft.wearCount = Number(editDraft.wearCount || 0) + 1; editDraft.lastWorn = new Date().toISOString(); updateWearStatsUI(); });
   document.getElementById("resetWornBtn").addEventListener("click", () => { if (!editDraft) return; editDraft.wearCount = 0; editDraft.lastWorn = null; updateWearStatsUI(); });
 
-  // Studio controls
   document.getElementById("brushEraseBtn").addEventListener("click", () => { editBrushMode = "erase"; modalPreview.classList.add("brush-active"); });
   document.getElementById("brushRestoreBtn").addEventListener("click", () => { editBrushMode = "restore"; modalPreview.classList.add("brush-active"); });
   document.getElementById("undoBrushBtn").addEventListener("click", undoCanvas);
@@ -4191,7 +4052,6 @@
   });
   window.addEventListener("keydown", e => { if (!modalBackdrop.classList.contains("open")) return; if (e.key === "ArrowLeft") stepModal(-1); if (e.key === "ArrowRight") stepModal(1); if (e.key === "Escape") closeModal(); });
 
-  // Outfit
   document.getElementById("newOutfitBtn").addEventListener("click", () => openOutfitModal(null));
   document.getElementById("closeOutfitModalBtn").addEventListener("click", () => outfitModalBackdrop.classList.remove("open"));
   outfitModalBackdrop.addEventListener("click", e => { if (e.target === outfitModalBackdrop) outfitModalBackdrop.classList.remove("open"); });
@@ -4212,12 +4072,10 @@
     outfitModalBackdrop.classList.remove("open"); setView("lookbook"); showToast("OUTFIT SAVED"); triggerSync(800);
   });
 
-  // Dashboard
   document.getElementById("openDashBtn").addEventListener("click", openDashboard);
   document.getElementById("closeDashModalBtn").addEventListener("click", () => dashModalBackdrop.classList.remove("open"));
   dashModalBackdrop.addEventListener("click", e => { if (e.target === dashModalBackdrop) dashModalBackdrop.classList.remove("open"); });
 
-  // Filter modal bindings
   document.getElementById("closeFilterModalBtn").addEventListener("click", () => filterModalBackdrop.classList.remove("open"));
   filterModalBackdrop.addEventListener("click", e => { if (e.target === filterModalBackdrop) filterModalBackdrop.classList.remove("open"); });
   document.getElementById("topResetFilterBtn").addEventListener("click", () => { tempFilters = { colorKey:"",customColorHex:"",colorTolerance:80,ownership:"all",wear:"all",condition:"all",brand:"",size:"",location:"",tag:"",minPrice:"",maxPrice:"",minValue:"",maxValue:"",dateAdded:"all",engine:"all" }; tempSortBy = "newest"; syncFilterModalChips(); updateFilterPreviewCount(); });
@@ -4237,7 +4095,6 @@
   document.getElementById("applyCustomColorBtn").addEventListener("click", () => { tempFilters.customColorHex = customFilterColor.value; tempFilters.colorKey = "CUSTOM"; syncFilterModalChips(); updateFilterPreviewCount(); });
   applyFilterBtn.addEventListener("click", () => { filters = JSON.parse(JSON.stringify(tempFilters)); sortBy = tempSortBy; localStorage.setItem(LS_SORT, sortBy); filterModalBackdrop.classList.remove("open"); renderAll(); });
 
-  // Bulk
   document.getElementById("bulkSelectAllBtn").addEventListener("click", () => { filteredItems.forEach(it => selectedIds.add(it.id)); updateBulkBar(); renderAll(); });
   document.getElementById("bulkCancelBtn").addEventListener("click", () => toggleBulkMode(false));
   document.getElementById("bulkMoveCatBtn").addEventListener("click", async () => {
@@ -4266,7 +4123,6 @@
     showToast(`DELETED ${selectedIds.size} ITEMS`); toggleBulkMode(false); triggerSync(700);
   });
 
-  // Sync modal
   function openSyncModal() {
     syncModeSelect.value = getSyncMode(); syncTokenInput.value = getToken();
     mediaRepoInput.value = getMediaRepo(); supabaseUrlInput.value = getSupaUrl(); supabaseKeyInput.value = getSupaKey();
@@ -4295,7 +4151,6 @@
     setSyncDot("local"); syncStatusBox.textContent = "Status: LOCAL ONLY"; showToast("DISCONNECTED");
   });
 
-  // Settings
   document.getElementById("openSettingsBtn").addEventListener("click", () => {
     themeSelect.value = document.documentElement.getAttribute("data-theme") || "black";
     globalCompressionSelect.value = localStorage.getItem(LS_COMP) || "640";
@@ -4318,7 +4173,6 @@
   document.getElementById("generateShowcaseBtn").addEventListener("click", generatePublicShowcaseLink);
   document.getElementById("downloadShowcaseHtmlBtn").addEventListener("click", downloadStandaloneShowcaseHtml);
 
-  // Drag & drop
   window.addEventListener("dragover", e => { e.preventDefault(); dropOverlay.classList.add("active"); });
   window.addEventListener("dragleave", e => { if (e.relatedTarget === null) dropOverlay.classList.remove("active"); });
   window.addEventListener("drop", e => { e.preventDefault(); dropOverlay.classList.remove("active"); if (e.dataTransfer.files && e.dataTransfer.files.length) openUploadModal(Array.from(e.dataTransfer.files)); });
@@ -4330,10 +4184,9 @@
     const link = document.createElement("link"); link.rel = "manifest";
     link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
     document.head.appendChild(link);
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    /* Service worker registration intentionally disabled to prevent stale Home Screen cache */
   }
 
-  /* INIT */
   (async function init() {
     document.documentElement.setAttribute("data-theme", localStorage.getItem(LS_THEME) || "black");
     document.querySelectorAll(".view-switcher .mini-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewMode));
