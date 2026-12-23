@@ -10,56 +10,26 @@
 <title>D4RKM4TT4.GUN — ARSENAL</title>
 <style>
   :root, [data-theme="black"] {
-    --bg: #000000;
-    --bg-elev: #0a0a0a;
-    --bg-panel: #111111;
-    --bg-card: #ffffff;
-    --muted: #9a9a9a;
-    --dim: #777777;
-    --line: #1e1e1e;
-    --line-strong: #333333;
-    --text: #f2f2f2;
-    --accent: #ffffff;
-    --accent-inv: #000000;
-    --ok: #35d07f;
-    --warn: #f5c542;
-    --err: #ff5a5a;
-    --header-bg: rgba(0,0,0,0.92);
-    --footer-bg: rgba(0,0,0,0.94);
-    --modal-bg: #0a0a0a;
-    --input-bg: #111111;
+    --bg: #000000; --bg-elev: #0a0a0a; --bg-panel: #111111; --bg-card: #ffffff;
+    --muted: #9a9a9a; --dim: #777777; --line: #1e1e1e; --line-strong: #333333;
+    --text: #f2f2f2; --accent: #ffffff; --accent-inv: #000000;
+    --ok: #35d07f; --warn: #f5c542; --err: #ff5a5a;
+    --header-bg: rgba(0,0,0,0.92); --footer-bg: rgba(0,0,0,0.94);
+    --modal-bg: #0a0a0a; --input-bg: #111111;
   }
   [data-theme="dark"] {
-    --bg: #111214;
-    --bg-elev: #16181b;
-    --bg-panel: #1c1f24;
-    --muted: #a2a6ad;
-    --dim: #7d828a;
-    --line: #262a30;
-    --line-strong: #3a4048;
-    --text: #f0f2f5;
-    --accent: #ffffff;
-    --accent-inv: #111214;
-    --header-bg: rgba(17,18,20,0.92);
-    --footer-bg: rgba(17,18,20,0.94);
-    --modal-bg: #16181b;
-    --input-bg: #1f2227;
+    --bg: #111214; --bg-elev: #16181b; --bg-panel: #1c1f24;
+    --muted: #a2a6ad; --dim: #7d828a; --line: #262a30; --line-strong: #3a4048;
+    --text: #f0f2f5; --accent: #ffffff; --accent-inv: #111214;
+    --header-bg: rgba(17,18,20,0.92); --footer-bg: rgba(17,18,20,0.94);
+    --modal-bg: #16181b; --input-bg: #1f2227;
   }
   [data-theme="light"] {
-    --bg: #f4f4f4;
-    --bg-elev: #ffffff;
-    --bg-panel: #ffffff;
-    --muted: #555555;
-    --dim: #777777;
-    --line: #e2e2e2;
-    --line-strong: #cccccc;
-    --text: #111111;
-    --accent: #111111;
-    --accent-inv: #ffffff;
-    --header-bg: rgba(244,244,244,0.94);
-    --footer-bg: rgba(255,255,255,0.96);
-    --modal-bg: #ffffff;
-    --input-bg: #f7f7f7;
+    --bg: #f4f4f4; --bg-elev: #ffffff; --bg-panel: #ffffff;
+    --muted: #555555; --dim: #777777; --line: #e2e2e2; --line-strong: #cccccc;
+    --text: #111111; --accent: #111111; --accent-inv: #ffffff;
+    --header-bg: rgba(244,244,244,0.94); --footer-bg: rgba(255,255,255,0.96);
+    --modal-bg: #ffffff; --input-bg: #f7f7f7;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -68,7 +38,7 @@
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     min-height: 100%; overflow-x: hidden;
   }
-  body { padding-bottom: 138px; transition: background 0.25s ease, color 0.25s ease; }
+  body { padding-bottom: 142px; transition: background 0.25s ease, color 0.25s ease; }
 
   #spotlight {
     position: fixed; inset: 0; pointer-events: none; z-index: 1;
@@ -190,6 +160,7 @@
   main { position: relative; z-index: 2; padding-top: 96px; }
   body.has-filter-bar main { padding-top: 122px; }
 
+  /* Catalog */
   .catalog {
     padding: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 12px; row-gap: 26px;
@@ -214,11 +185,25 @@
   .image-frame img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
   [data-theme="light"] .image-frame { border-color: #e5e5e5; }
 
-  .card-badges { position: absolute; top: 6px; left: 6px; display: flex; gap: 4px; z-index: 3; }
+  .card-badges { position: absolute; top: 6px; left: 6px; display: flex; gap: 4px; z-index: 3; align-items: center; }
   .badge { background: rgba(0,0,0,0.78); color: #fff; font-size: 9px; padding: 3px 6px; letter-spacing: 0.08em; }
   .badge.wish { background: #333; }
   .badge.pin { background: #fff; color: #000; font-weight: 700; }
   .badge.color-dot { border-radius: 50%; width: 14px; height: 14px; padding: 0; border: 2px solid #fff; }
+  .badge.multi-count { background: rgba(0,0,0,0.82); border: 1px solid rgba(255,255,255,0.25); }
+
+  /* Perspective arrows on card */
+  .card-persp-nav {
+    position: absolute; bottom: 6px; left: 6px; right: 6px;
+    display: none; justify-content: space-between; z-index: 4; pointer-events: none;
+  }
+  .has-multi .card-persp-nav { display: flex; }
+  .persp-arrow {
+    pointer-events: auto; background: rgba(0,0,0,0.65); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+    width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 13px; padding: 0; border-radius: 2px;
+  }
+  .persp-arrow:hover { background: #fff; color: #000; }
 
   .quick-actions { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; z-index: 3; }
   .qa-btn {
@@ -251,6 +236,7 @@
   .editorial .image-frame { aspect-ratio: 3 / 4; }
   .editorial .item-label { font-size: 13px; letter-spacing: 0.08em; }
 
+  /* List View */
   .list-view { display: none; padding: 8px 12px; flex-direction: column; gap: 6px; }
   .list-view.active { display: flex; }
   .catalog.hidden { display: none; }
@@ -258,9 +244,7 @@
     display: grid; grid-template-columns: 52px 1.4fr 1fr 0.9fr 0.8fr 0.8fr 0.7fr auto;
     gap: 10px; align-items: center; font-size: 11px;
   }
-  .list-row {
-    background: var(--bg-panel); border: 1px solid var(--line); padding: 6px 10px; cursor: pointer;
-  }
+  .list-row { background: var(--bg-panel); border: 1px solid var(--line); padding: 6px 10px; cursor: pointer; }
   .list-row:hover { border-color: var(--line-strong); }
   .list-row.selected { outline: 2px solid var(--accent); }
   .list-thumb { width: 52px; height: 52px; object-fit: contain; background: #fff; }
@@ -286,6 +270,189 @@
   .outfit-title { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; margin-top: 10px; color: var(--text); }
   .outfit-sub { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 0.06em; }
   .outfit-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+  /* SIMULATION VIEW */
+  #simulationView { display: none; padding: 12px; }
+  #simulationView.active { display: block; }
+
+  .sim-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .sim-layout { grid-template-columns: 1fr; }
+  }
+
+  .sim-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    padding: 12px;
+  }
+
+  .sim-panel-title {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* 3 Static Model Slots */
+  .static-slots-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .static-slot {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: #0d0d0d;
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .static-slot.active {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .static-slot img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .static-slot-empty {
+    font-size: 9px; letter-spacing: 0.12em; color: var(--dim); text-align: center; padding: 8px;
+  }
+  .static-slot-label {
+    position: absolute; top: 4px; left: 4px;
+    background: rgba(0,0,0,0.78); color: #fff; font-size: 8px; padding: 2px 5px;
+    letter-spacing: 0.1em;
+  }
+  .static-slot-actions {
+    position: absolute; bottom: 4px; right: 4px; display: flex; gap: 4px;
+  }
+  .slot-mini-btn {
+    background: rgba(0,0,0,0.8); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+    font-size: 8px; padding: 3px 5px; cursor: pointer; letter-spacing: 0.08em;
+  }
+  .slot-mini-btn:hover { background: #fff; color: #000; }
+
+  /* Simulation Canvas Stage */
+  .sim-stage-wrap {
+    position: relative;
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 340px;
+    max-height: 68vh;
+    touch-action: none;
+  }
+  #simCanvas {
+    display: block;
+    max-width: 100%;
+    max-height: 68vh;
+    cursor: grab;
+    touch-action: none;
+  }
+  #simCanvas:active { cursor: grabbing; }
+
+  .sim-empty-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--dim);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding: 20px;
+    pointer-events: none;
+  }
+
+  .sim-layer-list {
+    display: flex; flex-direction: column; gap: 6px; margin: 10px 0;
+    max-height: 150px; overflow-y: auto;
+  }
+  .sim-layer-row {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg-elev); border: 1px solid var(--line); padding: 5px 7px;
+    cursor: pointer;
+  }
+  .sim-layer-row.active { border-color: var(--accent); }
+  .sim-layer-thumb { width: 32px; height: 32px; object-fit: contain; background: #fff; flex-shrink: 0; }
+  .sim-layer-name { flex: 1; font-size: 10px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sim-layer-zone { font-size: 8px; color: var(--dim); letter-spacing: 0.08em; }
+
+  .zone-btns {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px;
+  }
+  .zone-btn {
+    background: var(--bg-elev); border: 1px solid var(--line-strong); color: var(--muted);
+    font-size: 8px; letter-spacing: 0.1em; padding: 6px 4px; cursor: pointer; text-transform: uppercase;
+  }
+  .zone-btn.active, .zone-btn:hover { border-color: var(--text); color: var(--text); }
+
+  .sim-sliders-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;
+  }
+  .sim-slider-field label {
+    display: flex; justify-content: space-between; font-size: 8px; letter-spacing: 0.1em;
+    color: var(--dim); text-transform: uppercase; margin-bottom: 2px;
+  }
+  .sim-slider-field input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+  /* Wishlist Picker */
+  .wishlist-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+    margin-top: 8px;
+  }
+  .wishlist-card {
+    background: #0d0d0d;
+    border: 1px solid var(--line);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .wishlist-card img {
+    width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; display: block;
+  }
+  .wishlist-card-name {
+    font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .wishlist-card-sub {
+    font-size: 8px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .wishlist-card-btns {
+    display: flex; gap: 4px; margin-top: 2px;
+  }
+  .wishlist-try-btn {
+    flex: 1; background: var(--accent); color: var(--accent-inv); border: none;
+    font-size: 8px; font-weight: 700; letter-spacing: 0.1em; padding: 6px 4px; cursor: pointer;
+  }
+  .wishlist-wish-toggle {
+    background: transparent; border: 1px solid var(--line-strong); color: var(--muted);
+    font-size: 8px; padding: 6px 6px; cursor: pointer;
+  }
 
   /* Dashboard */
   .dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
@@ -358,7 +525,7 @@
     max-width: 560px; max-height: 92vh; overflow-y: auto; padding: 18px;
     color: var(--text); box-shadow: 0 24px 80px rgba(0,0,0,0.85);
   }
-  .modal.wide { max-width: 760px; }
+  .modal.wide { max-width: 780px; }
   .modal-header {
     display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
     position: sticky; top: -18px; background: var(--modal-bg); padding: 6px 0; z-index: 5;
@@ -398,10 +565,33 @@
   }
 
   .modal-preview {
-    background: #ffffff; aspect-ratio: 1 / 1; width: 100%; margin-bottom: 10px;
+    background: #ffffff; aspect-ratio: 1 / 1; width: 100%; margin-bottom: 8px;
     display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;
   }
   .modal-preview img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* Perspective strip in modal */
+  .perspective-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none;
+  }
+  .perspective-strip::-webkit-scrollbar { display: none; }
+  .persp-thumb-wrap {
+    position: relative; width: 64px; height: 64px; flex-shrink: 0;
+    border: 2px solid var(--line-strong); background: #fff; cursor: pointer; overflow: hidden;
+  }
+  .persp-thumb-wrap.active { border-color: var(--accent); }
+  .persp-thumb-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .persp-thumb-index {
+    position: absolute; bottom: 2px; left: 2px; background: rgba(0,0,0,0.75); color: #fff;
+    font-size: 8px; padding: 1px 4px;
+  }
+  .persp-thumb-remove {
+    position: absolute; top: 2px; right: 2px; background: rgba(0,0,0,0.8); color: #fff;
+    border: none; font-size: 10px; width: 16px; height: 16px; line-height: 14px; cursor: pointer; padding: 0;
+  }
+  .persp-actions-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+  }
 
   .studio-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
   .brush-overlay { display: none; position: absolute; inset: 0; pointer-events: none; }
@@ -464,7 +654,7 @@
 
   /* Bulk bar */
   #bulkBar {
-    position: fixed; bottom: 128px; left: 50%; transform: translateX(-50%); z-index: 70;
+    position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%); z-index: 70;
     background: var(--modal-bg); border: 1px solid var(--line-strong); padding: 8px 12px;
     display: none; gap: 8px; align-items: center; flex-wrap: wrap;
     width: min(94vw, 620px); box-shadow: 0 12px 40px rgba(0,0,0,0.7);
@@ -472,32 +662,31 @@
   #bulkBar.active { display: flex; }
   .bulk-count { font-size: 10px; letter-spacing: 0.12em; color: var(--text); margin-right: auto; }
 
-  /* Bottom shell */
+  /* Bottom shell (7 tabs now) */
   .bottom-shell {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--footer-bg);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid var(--line); transition: transform 0.3s ease;
   }
   .bottom-shell.hidden { transform: translateY(100%); }
-  .country-strip { text-align: center; padding: 7px 12px 6px; border-bottom: 1px solid var(--line); }
-  .country-title { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; color: var(--text); }
+  .country-strip { text-align: center; padding: 6px 12px 5px; border-bottom: 1px solid var(--line); }
+  .country-title { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; color: var(--text); }
   .country-sub { font-size: 8px; letter-spacing: 0.16em; color: var(--muted); margin-top: 1px; }
-  .nav-bar { display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; height: 52px; padding: 0 4px; }
+  .nav-bar { display: grid; grid-template-columns: repeat(7, 1fr); align-items: center; height: 52px; padding: 0 2px; }
   .nav-item {
     background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 3px; font-size: 9px; letter-spacing: 0.1em;
+    align-items: center; justify-content: center; gap: 3px; font-size: 8px; letter-spacing: 0.08em;
     cursor: pointer; height: 100%; position: relative;
   }
   .nav-item.active, .nav-item:hover { color: var(--text); }
   .nav-count { font-size: 10px; color: var(--text); }
   .filter-badge {
-    position: absolute; top: 4px; right: 12px; background: var(--accent); color: var(--accent-inv);
+    position: absolute; top: 4px; right: 8px; background: var(--accent); color: var(--accent-inv);
     font-size: 8px; font-weight: 800; min-width: 14px; height: 14px; border-radius: 7px;
     display: none; align-items: center; justify-content: center; padding: 0 3px;
   }
   .filter-badge.active { display: inline-flex; }
 
-  /* Toast */
   #toastContainer {
     position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 300;
     display: flex; flex-direction: column; gap: 6px; pointer-events: none; align-items: center;
@@ -512,31 +701,21 @@
   @keyframes toastOut { to { opacity: 0; transform: translateY(-6px); } }
 
   /* Color Swatches */
-  .swatch-grid {
-    display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 10px;
-  }
+  .swatch-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 10px; }
   @media (max-width: 520px) { .swatch-grid { grid-template-columns: repeat(5, 1fr); } }
-  .swatch-btn {
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    background: transparent; border: none; cursor: pointer; padding: 2px;
-  }
-  .swatch-circle {
-    width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-strong);
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
+  .swatch-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: none; cursor: pointer; padding: 2px; }
+  .swatch-circle { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-strong); transition: transform 0.15s ease; }
   .swatch-btn:hover .swatch-circle { transform: scale(1.12); }
   .swatch-btn.active .swatch-circle { border-color: var(--accent); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
   .swatch-name { font-size: 7px; letter-spacing: 0.06em; color: var(--dim); text-transform: uppercase; text-align: center; }
   .swatch-btn.active .swatch-name { color: var(--text); font-weight: 700; }
 
-  /* Filter chips */
   .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .filter-chip {
     background: var(--bg-panel); border: 1px solid var(--line-strong); color: var(--muted);
     font-size: 9px; letter-spacing: 0.1em; padding: 5px 9px; cursor: pointer; text-transform: uppercase;
   }
   .filter-chip.active { background: var(--accent); color: var(--accent-inv); border-color: var(--accent); font-weight: 700; }
-
   .filter-section-title {
     font-size: 9px; letter-spacing: 0.16em; color: var(--dim); text-transform: uppercase;
     margin: 12px 0 6px; border-top: 1px solid var(--line); padding-top: 10px;
@@ -552,9 +731,7 @@
   body.showcase .header-shell { top: 26px; }
   body.showcase #bulkBar, body.showcase .quick-actions, body.showcase .select-check,
   body.showcase #uploadNav, body.showcase #openSyncBtn, body.showcase #openSettingsBtn,
-  body.showcase #openDashBtn, body.showcase #rouletteTopBtn {
-    display: none !important;
-  }
+  body.showcase #openDashBtn, body.showcase #rouletteTopBtn { display: none !important; }
 
   @media print {
     .header-shell, .bottom-shell, #bulkBar, #toastContainer, #spotlight,
@@ -636,14 +813,119 @@
 </div>
 
 <main>
+  <!-- Catalog View -->
   <div class="catalog" id="catalog"></div>
   <div class="list-view" id="listView"></div>
+
+  <!-- Lookbook View -->
   <div id="lookbookView">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
       <div class="modal-title">LOOKBOOK / OUTFITS</div>
       <button class="primary-btn" id="newOutfitBtn">+ CREATE OUTFIT</button>
     </div>
     <div class="lookbook-grid" id="lookbookGrid"></div>
+  </div>
+
+  <!-- SIMULATION VIEW -->
+  <div id="simulationView">
+    <div class="sim-panel-title">
+      <span>SIMULATION STUDIO — STATIC MODEL + WISHLIST TRY-ON</span>
+      <span style="font-size:8px;color:var(--dim);letter-spacing:0.1em;">3 STATIC MODEL SLOTS</span>
+    </div>
+
+    <div class="sim-layout">
+      <!-- Left: 3 Static Model Photos + Interactive Canvas -->
+      <div class="sim-panel">
+        <div class="sim-panel-title">
+          <span>1. STATIC MODEL PHOTOS (UPLOAD 3 PERSPECTIVES)</span>
+        </div>
+        <div class="static-slots-row" id="staticSlotsRow"></div>
+        <input type="file" id="staticModelInput" accept="image/*" style="display:none" />
+
+        <div class="sim-panel-title" style="margin-top:8px;">
+          <span>2. LIVE TRY-ON CANVAS</span>
+          <button class="ghost-btn" id="exportSimPngBtn" style="padding:5px 10px;font-size:9px;">EXPORT PNG</button>
+        </div>
+
+        <div class="sim-stage-wrap" id="simStageWrap">
+          <canvas id="simCanvas" width="720" height="960"></canvas>
+          <div class="sim-empty-stage" id="simEmptyStage">
+            <div>UPLOAD A STATIC MODEL PHOTO ABOVE, THEN SELECT WISHLIST ITEMS TO TRY ON.</div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:10px;">
+          <label>ACTIVE OVERLAY LAYERS (DRAG ON CANVAS OR USE SLIDERS)</label>
+          <div class="sim-layer-list" id="simLayerList"></div>
+        </div>
+
+        <div class="zone-btns" id="simZoneBtns">
+          <button class="zone-btn active" data-zone="AUTO">AUTO PLACE</button>
+          <button class="zone-btn" data-zone="TORSO">TORSO / TOP</button>
+          <button class="zone-btn" data-zone="BOTTOM">PANTS / BOTTOM</button>
+          <button class="zone-btn" data-zone="FEET">FOOTWEAR</button>
+          <button class="zone-btn" data-zone="HEAD">HEAD / CAP</button>
+          <button class="zone-btn" data-zone="ACCESSORY">ACCESSORY</button>
+        </div>
+
+        <div class="sim-sliders-grid">
+          <div class="sim-slider-field">
+            <label><span>SCALE</span><span id="simScaleVal">1.00</span></label>
+            <input type="range" id="simScaleRange" min="0.2" max="2.8" step="0.02" value="1" />
+          </div>
+          <div class="sim-slider-field">
+            <label><span>ROTATE</span><span id="simRotVal">0°</span></label>
+            <input type="range" id="simRotRange" min="-180" max="180" step="1" value="0" />
+          </div>
+          <div class="sim-slider-field">
+            <label><span>X POSITION</span><span id="simXVal">0</span></label>
+            <input type="range" id="simXRange" min="-350" max="350" step="1" value="0" />
+          </div>
+          <div class="sim-slider-field">
+            <label><span>Y POSITION</span><span id="simYVal">0</span></label>
+            <input type="range" id="simYRange" min="-450" max="450" step="1" value="0" />
+          </div>
+          <div class="sim-slider-field">
+            <label><span>OPACITY</span><span id="simOpacityVal">100%</span></label>
+            <input type="range" id="simOpacityRange" min="15" max="100" step="1" value="100" />
+          </div>
+          <div class="sim-slider-field">
+            <label><span>LIGHTING MATCH</span><span id="simBrightVal">100%</span></label>
+            <input type="range" id="simBrightRange" min="50" max="150" step="1" value="100" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="ghost-btn" id="simFlipBtn">FLIP H</button>
+          <button class="ghost-btn" id="simForwardBtn">BRING FORWARD</button>
+          <button class="ghost-btn" id="simBackBtn">SEND BACK</button>
+          <button class="ghost-btn" id="simAiRecutLayerBtn">AI CUTOUT LAYER</button>
+          <button class="danger-btn" id="simRemoveLayerBtn">REMOVE LAYER</button>
+        </div>
+      </div>
+
+      <!-- Right: Wishlist Picker -->
+      <div class="sim-panel">
+        <div class="sim-panel-title">
+          <span>3. SELECT FROM WISHLIST</span>
+          <button class="ghost-btn" id="simQuickWishlistUploadBtn" style="padding:5px 9px;font-size:9px;">+ UPLOAD WISHLIST ITEM</button>
+        </div>
+
+        <div class="chip-row" id="simSourceRow">
+          <button class="filter-chip active" data-src="wishlist">WISHLIST ONLY</button>
+          <button class="filter-chip" data-src="all">ALL ITEMS</button>
+        </div>
+        <div class="chip-row" id="simCategoryRow">
+          <button class="filter-chip active" data-cat="ALL">ALL</button>
+          <button class="filter-chip" data-cat="CLOTHES">CLOTHES</button>
+          <button class="filter-chip" data-cat="FOOTWEAR">FOOTWEAR</button>
+          <button class="filter-chip" data-cat="GADGETS">GADGETS</button>
+          <button class="filter-chip" data-cat="ACCESSORIES">ACCESSORIES</button>
+        </div>
+
+        <div class="wishlist-picker-grid" id="simWishlistGrid"></div>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -661,6 +943,7 @@
 <div class="drop-overlay" id="dropOverlay">DROP MULTIPLE IMAGES TO ADD TO ARSENAL</div>
 
 <input type="file" id="fileInput" accept="image/*" multiple style="display:none" />
+<input type="file" id="perspectiveInput" accept="image/*" multiple style="display:none" />
 <input type="file" id="importFileInput" accept="application/json" style="display:none" />
 
 <!-- Upload Modal -->
@@ -706,11 +989,11 @@
   </div>
 </div>
 
-<!-- Item Modal -->
+<!-- Item Modal with Multi-Perspective Support -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal wide">
     <div class="modal-header">
-      <div class="modal-title">ITEM DETAIL & CUTOUT STUDIO</div>
+      <div class="modal-title">ITEM DETAIL & MULTIPLE PERSPECTIVES</div>
       <button class="icon-btn" id="closeModalBtn">✕</button>
     </div>
     <div class="studio-tabs">
@@ -733,10 +1016,17 @@
       </div>
     </div>
 
+    <!-- Multi-perspective strip -->
+    <div class="perspective-strip" id="perspectiveStrip"></div>
+    <div class="persp-actions-row">
+      <button class="primary-btn" id="addPerspectiveBtn" type="button" style="padding:8px 12px;">+ ADD PERSPECTIVE PHOTO(S)</button>
+      <button class="ghost-btn" id="setCoverPerspBtn" type="button" style="padding:8px 12px;">SET ACTIVE AS COVER</button>
+    </div>
+
     <div id="studioPanel" style="display:none;background:var(--bg-panel);border:1px solid var(--line);padding:10px;margin-bottom:10px;">
       <div class="grid-2">
         <div>
-          <label style="font-size:9px;color:var(--dim);letter-spacing:0.12em;">ROTATE ORIGINAL BEFORE CUT</label>
+          <label style="font-size:9px;color:var(--dim);letter-spacing:0.12em;">ROTATE & RE-CUT</label>
           <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
             <button class="ghost-btn" id="rotLeftBtn">↺ 90°</button>
             <button class="ghost-btn" id="rotRightBtn">↻ 90°</button>
@@ -784,9 +1074,9 @@
         <div class="field" style="margin:0;">
           <label>RESOLUTION</label>
           <select id="compressionSelect">
-            <option value="512">512px (FASTEST SYNC)</option>
-            <option value="640" selected>640px (BALANCED)</option>
-            <option value="800">800px (HIGH)</option>
+            <option value="512">512px</option>
+            <option value="640" selected>640px</option>
+            <option value="800">800px</option>
           </select>
         </div>
       </div>
@@ -873,9 +1163,10 @@
           </div>
         </div>
         <div class="field">
-          <label>STATUS & FLAGS</label>
+          <label>STATUS & FLAGS (WISHLIST APPEARS IN SIMULATION)</label>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
             <button class="ghost-btn" id="toggleOwnedBtn" type="button">OWNED</button>
+            <button class="ghost-btn" id="toggleWishlistBtn" type="button">♡ WISHLIST</button>
             <button class="ghost-btn" id="toggleFavBtn" type="button">★ FAV</button>
             <button class="ghost-btn" id="togglePinBtn" type="button">📌 PIN</button>
           </div>
@@ -956,7 +1247,7 @@
   </div>
 </div>
 
-<!-- NEW STANDALONE FILTER MODAL -->
+<!-- Filter Modal -->
 <div class="modal-backdrop" id="filterModalBackdrop">
   <div class="modal wide">
     <div class="modal-header">
@@ -967,7 +1258,6 @@
       </div>
     </div>
 
-    <!-- COLOR SWATCH FILTER -->
     <div class="filter-section-title">COLOR FILTER</div>
     <div class="swatch-grid" id="colorSwatchGrid"></div>
     <div class="grid-2" style="margin-bottom:10px;">
@@ -985,7 +1275,6 @@
     </div>
     <div id="activeColorInfo" style="font-size:10px;color:var(--muted);margin-bottom:8px;"></div>
 
-    <!-- SORT -->
     <div class="filter-section-title">SORT BY</div>
     <div class="chip-row" id="sortChipRow">
       <button class="filter-chip" data-sort="newest">NEWEST</button>
@@ -999,7 +1288,6 @@
       <button class="filter-chip" data-sort="color_az">COLOR A→Z</button>
     </div>
 
-    <!-- OWNERSHIP / STATUS -->
     <div class="filter-section-title">OWNERSHIP & STATUS</div>
     <div class="chip-row" id="ownershipChipRow">
       <button class="filter-chip" data-own="all">ALL ITEMS</button>
@@ -1009,17 +1297,15 @@
       <button class="filter-chip" data-own="pinned">PINNED 📌</button>
     </div>
 
-    <!-- WEAR -->
     <div class="filter-section-title">WEAR STATUS</div>
     <div class="chip-row" id="wearChipRow">
       <button class="filter-chip" data-wear="all">ANY</button>
-      <button class="filter-chip" data-wear="unworn">UNWORN / DEAD STOCK (0)</button>
+      <button class="filter-chip" data-wear="unworn">UNWORN (0)</button>
       <button class="filter-chip" data-wear="worn">WORN (1+)</button>
-      <button class="filter-chip" data-wear="heavy">HEAVY ROTATION (5+)</button>
-      <button class="filter-chip" data-wear="recent">RECENTLY WORN (30D)</button>
+      <button class="filter-chip" data-wear="heavy">HEAVY (5+)</button>
+      <button class="filter-chip" data-wear="recent">RECENT (30D)</button>
     </div>
 
-    <!-- CONDITION -->
     <div class="filter-section-title">CONDITION</div>
     <div class="chip-row" id="conditionChipRow">
       <button class="filter-chip" data-cond="all">ALL</button>
@@ -1029,7 +1315,6 @@
       <button class="filter-chip" data-cond="DAMAGED">DAMAGED</button>
     </div>
 
-    <!-- PRICE & VALUE -->
     <div class="filter-section-title">PRICE & VALUE RANGE</div>
     <div class="chip-row" id="pricePresetRow">
       <button class="filter-chip" data-pmin="" data-pmax="">ANY PRICE</button>
@@ -1039,43 +1324,23 @@
       <button class="filter-chip" data-pmin="500" data-pmax="">500+</button>
     </div>
     <div class="grid-2">
-      <div class="field">
-        <label>MIN PRICE</label>
-        <input type="number" id="minPriceFilter" placeholder="0" />
-      </div>
-      <div class="field">
-        <label>MAX PRICE</label>
-        <input type="number" id="maxPriceFilter" placeholder="9999" />
-      </div>
+      <div class="field"><label>MIN PRICE</label><input type="number" id="minPriceFilter" placeholder="0" /></div>
+      <div class="field"><label>MAX PRICE</label><input type="number" id="maxPriceFilter" placeholder="9999" /></div>
     </div>
     <div class="grid-2">
-      <div class="field">
-        <label>MIN CURRENT VALUE</label>
-        <input type="number" id="minValueFilter" placeholder="0" />
-      </div>
-      <div class="field">
-        <label>MAX CURRENT VALUE</label>
-        <input type="number" id="maxValueFilter" placeholder="9999" />
-      </div>
+      <div class="field"><label>MIN CURRENT VALUE</label><input type="number" id="minValueFilter" placeholder="0" /></div>
+      <div class="field"><label>MAX CURRENT VALUE</label><input type="number" id="maxValueFilter" placeholder="9999" /></div>
     </div>
 
-    <!-- BRAND -->
     <div class="filter-section-title">BRAND</div>
     <div class="chip-row" id="brandChipRow"></div>
-
-    <!-- SIZE -->
     <div class="filter-section-title">SIZE / FIT</div>
     <div class="chip-row" id="sizeChipRow"></div>
-
-    <!-- LOCATION -->
     <div class="filter-section-title">STORAGE LOCATION</div>
     <div class="chip-row" id="locationChipRow"></div>
-
-    <!-- TAGS -->
     <div class="filter-section-title">TAGS</div>
     <div class="chip-row" id="tagChipRow"></div>
 
-    <!-- DATE ADDED & ENGINE -->
     <div class="filter-section-title">DATE ADDED & CUTOUT ENGINE</div>
     <div class="chip-row" id="dateChipRow">
       <button class="filter-chip" data-date="all">ALL TIME</button>
@@ -1111,8 +1376,8 @@
       <label>STORAGE / SYNC MODE</label>
       <select id="syncModeSelect">
         <option value="gist">GITHUB GIST SYNC (SIMPLE)</option>
-        <option value="repo">GITHUB REPO MEDIA STORAGE (SCALES BETTER)</option>
-        <option value="supabase">SUPABASE REST + STORAGE (RECOMMENDED FOR LARGE ARSENAL)</option>
+        <option value="repo">GITHUB REPO MEDIA STORAGE</option>
+        <option value="supabase">SUPABASE REST + STORAGE</option>
       </select>
     </div>
     <div class="field">
@@ -1124,14 +1389,8 @@
       <input type="text" id="mediaRepoInput" placeholder="e.g. fabiyiai/d4rkm4tt4-media" />
     </div>
     <div class="grid-2">
-      <div class="field">
-        <label>SUPABASE URL</label>
-        <input type="text" id="supabaseUrlInput" placeholder="https://xyz.supabase.co" />
-      </div>
-      <div class="field">
-        <label>SUPABASE ANON KEY</label>
-        <input type="password" id="supabaseKeyInput" placeholder="eyJ..." />
-      </div>
+      <div class="field"><label>SUPABASE URL</label><input type="text" id="supabaseUrlInput" placeholder="https://xyz.supabase.co" /></div>
+      <div class="field"><label>SUPABASE ANON KEY</label><input type="password" id="supabaseKeyInput" placeholder="eyJ..." /></div>
     </div>
     <div class="modal-actions">
       <button class="primary-btn" id="connectSyncBtn">CONNECT & SYNC</button>
@@ -1196,7 +1455,7 @@
   </div>
 </div>
 
-<!-- Bottom Bar with STANDALONE FILTER -->
+<!-- Bottom Bar with 7 Tabs incl. SIMULATION -->
 <footer class="bottom-shell" id="bottomShell">
   <div class="country-strip">
     <div class="country-title">UNITED KINGDOM</div>
@@ -1204,41 +1463,45 @@
   </div>
   <div class="nav-bar">
     <button class="nav-item" id="homeNav">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path>
       </svg>
       <span>HOME</span>
     </button>
     <button class="nav-item" id="uploadNav">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 20h16"></path>
       </svg>
       <span>UPLOAD</span>
     </button>
     <button class="nav-item" id="searchNav">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
       </svg>
       <span>SEARCH</span>
     </button>
     <button class="nav-item" id="lookbookNav">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
         <rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect>
       </svg>
       <span>LOOKBOOK</span>
     </button>
     <button class="nav-item" id="filterNavBtn">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <line x1="4" y1="6" x2="20" y2="6"></line>
-        <circle cx="8" cy="6" r="2" fill="currentColor"></circle>
-        <line x1="4" y1="12" x2="20" y2="12"></line>
-        <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
-        <line x1="4" y1="18" x2="20" y2="18"></line>
-        <circle cx="10" cy="18" r="2" fill="currentColor"></circle>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <line x1="4" y1="6" x2="20" y2="6"></line><circle cx="8" cy="6" r="2" fill="currentColor"></circle>
+        <line x1="4" y1="12" x2="20" y2="12"></line><circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+        <line x1="4" y1="18" x2="20" y2="18"></line><circle cx="10" cy="18" r="2" fill="currentColor"></circle>
       </svg>
       <span>FILTER</span>
       <span class="filter-badge" id="filterBadge">0</span>
+    </button>
+    <button class="nav-item" id="simulationNav">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="6" r="3"></circle>
+        <path d="M6 21v-4a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4"></path>
+      </svg>
+      <span>SIM</span>
     </button>
     <button class="nav-item" id="countNav" title="Total items">
       <span class="nav-count" id="inventoryCount">[ 00 ]</span>
@@ -1250,9 +1513,10 @@
 <script>
 (() => {
   const DB_NAME = "d4rkm4tt4_arsenal_db";
-  const DB_VERSION = 2;
+  const DB_VERSION = 3;
   const STORE_ITEMS = "items";
   const STORE_OUTFITS = "outfits";
+  const STORE_SIMMODELS = "simModels";
 
   const LS_TOKEN = "d4rk_gh_token";
   const LS_GIST_ID = "d4rk_gist_id";
@@ -1273,7 +1537,6 @@
   const GIST_DESC = "D4RKM4TT4.GUN ARSENAL SYNC";
   const BASE_CATEGORIES = ["CLOTHES", "GADGETS", "FOOTWEAR", "ACCESSORIES", "GEAR", "OTHER"];
 
-  // Color presets with aliases and RGB distance matching
   const PRESET_COLORS = [
     { key: "BLACK", name: "Black", hex: "#111111", aliases: ["black", "jet", "onyx", "charcoal"] },
     { key: "WHITE", name: "White", hex: "#ffffff", aliases: ["white", "ivory", "cream", "off white", "off-white"] },
@@ -1296,18 +1559,22 @@
   let db = null;
   let items = [];
   let outfits = [];
+  let staticModels = []; // 3 static model slots { slot: 0..2, image: dataUrl, name }
+  let activeStaticSlot = 0;
   let filteredItems = [];
 
-  let currentView = "catalog";
+  let currentView = "catalog"; // catalog | lookbook | simulation
   let viewMode = localStorage.getItem(LS_VIEW) || "studio";
   let activeCategory = "ALL";
   let searchQuery = "";
   let bulkMode = false;
   let selectedIds = new Set();
 
+  // Item modal state
   let currentEditItem = null;
   let editDraft = null;
   let editTags = [];
+  let editPerspectiveIndex = 0;
   let editUndoStack = [];
   let editRedoStack = [];
   let editBrushMode = "erase";
@@ -1320,31 +1587,27 @@
   let uploadQueue = [];
   let pendingUploadCategory = "CLOTHES";
   let pendingUploadEngine = localStorage.getItem(LS_ENGINE) || "ai";
+  let forceWishlistOnUpload = false;
 
   let imglyRemoveBackground = null;
 
-  // Expanded Filter State
+  // Simulation layers: [{ layerId, itemId, label, image, x, y, scale, rotate, opacity, brightness, flip, blendMode, zone }]
+  let simLayers = [];
+  let activeSimLayerId = null;
+  let simSourceMode = "wishlist"; // wishlist | all
+  let simCatFilter = "ALL";
+  let simDragging = false;
+  let simDragOffsetX = 0, simDragOffsetY = 0;
+
+  // Filter state
   let filters = {
-    colorKey: "",        // preset key or "CUSTOM"
-    customColorHex: "",
-    colorTolerance: 80,
-    ownership: "all",
-    wear: "all",
-    condition: "all",
-    brand: "",
-    size: "",
-    location: "",
-    tag: "",
-    minPrice: "",
-    maxPrice: "",
-    minValue: "",
-    maxValue: "",
-    dateAdded: "all",
-    engine: "all"
+    colorKey: "", customColorHex: "", colorTolerance: 80,
+    ownership: "all", wear: "all", condition: "all",
+    brand: "", size: "", location: "", tag: "",
+    minPrice: "", maxPrice: "", minValue: "", maxValue: "",
+    dateAdded: "all", engine: "all"
   };
   let sortBy = localStorage.getItem(LS_SORT) || "newest";
-
-  // Temp filter state while modal open (preview count)
   let tempFilters = JSON.parse(JSON.stringify(filters));
   let tempSortBy = sortBy;
 
@@ -1352,16 +1615,18 @@
   let syncPending = false;
   let syncDebounceTimer = null;
 
-  /* DOM */
+  /* DOM REFS */
   const catalogEl = document.getElementById("catalog");
   const listViewEl = document.getElementById("listView");
   const lookbookViewEl = document.getElementById("lookbookView");
   const lookbookGridEl = document.getElementById("lookbookGrid");
+  const simulationViewEl = document.getElementById("simulationView");
   const categoryBar = document.getElementById("categoryBar");
   const activeFilterBar = document.getElementById("activeFilterBar");
   const filterBadge = document.getElementById("filterBadge");
 
   const fileInput = document.getElementById("fileInput");
+  const perspectiveInput = document.getElementById("perspectiveInput");
   const importFileInput = document.getElementById("importFileInput");
   const processingBar = document.getElementById("processingBar");
   const processingText = document.getElementById("processingText");
@@ -1380,6 +1645,8 @@
   const studioCanvas = document.getElementById("studioCanvas");
   const detailsPanel = document.getElementById("detailsPanel");
   const studioPanel = document.getElementById("studioPanel");
+  const perspectiveStrip = document.getElementById("perspectiveStrip");
+
   const editLabel = document.getElementById("editLabel");
   const editBrand = document.getElementById("editBrand");
   const editCategory = document.getElementById("editCategory");
@@ -1447,6 +1714,15 @@
   const bulkBar = document.getElementById("bulkBar");
   const bulkCount = document.getElementById("bulkCount");
 
+  // Simulation DOM
+  const staticSlotsRow = document.getElementById("staticSlotsRow");
+  const staticModelInput = document.getElementById("staticModelInput");
+  const simCanvas = document.getElementById("simCanvas");
+  const simStageWrap = document.getElementById("simStageWrap");
+  const simEmptyStage = document.getElementById("simEmptyStage");
+  const simLayerList = document.getElementById("simLayerList");
+  const simWishlistGrid = document.getElementById("simWishlistGrid");
+
   /* UTILITIES */
   function showToast(msg) {
     const el = document.createElement("div");
@@ -1483,6 +1759,18 @@
     return Array.from(set);
   }
 
+  function getItemImages(it) {
+    if (Array.isArray(it.images) && it.images.length > 0) return it.images.filter(Boolean);
+    if (it.processedImage) return [it.processedImage];
+    return [];
+  }
+
+  function syncPrimaryImage(it) {
+    const imgs = getItemImages(it);
+    it.images = imgs;
+    it.processedImage = imgs[0] || "";
+  }
+
   function formatMoney(val, cur = "GBP") {
     if (val === null || val === undefined || val === "" || isNaN(Number(val))) return "—";
     const symbols = { GBP: "£", USD: "$", EUR: "€", JPY: "¥" };
@@ -1491,18 +1779,13 @@
   }
 
   function getItemEffectiveValue(it) {
-    if (it.currentValue !== "" && it.currentValue !== null && it.currentValue !== undefined && !isNaN(Number(it.currentValue))) {
-      return Number(it.currentValue);
-    }
-    if (it.price !== "" && it.price !== null && it.price !== undefined && !isNaN(Number(it.price))) {
-      return Number(it.price);
-    }
+    if (it.currentValue !== "" && it.currentValue !== null && it.currentValue !== undefined && !isNaN(Number(it.currentValue))) return Number(it.currentValue);
+    if (it.price !== "" && it.price !== null && it.price !== undefined && !isNaN(Number(it.price))) return Number(it.price);
     return 0;
   }
 
   function getCostPerWear(it) {
-    const wears = Number(it.wearCount || 0);
-    const price = Number(it.price || 0);
+    const wears = Number(it.wearCount || 0), price = Number(it.price || 0);
     if (wears <= 0 || price <= 0) return null;
     return price / wears;
   }
@@ -1518,31 +1801,20 @@
     if (isNaN(num)) return [128, 128, 128];
     return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
   }
-
   function colorDistanceHex(hex1, hex2) {
-    const [r1, g1, b1] = hexToRgb(hex1);
-    const [r2, g2, b2] = hexToRgb(hex2);
-    const dr = r1 - r2, dg = g1 - g2, db = b1 - b2;
-    return Math.sqrt(dr * dr + dg * dg + db * db);
+    const [r1, g1, b1] = hexToRgb(hex1), [r2, g2, b2] = hexToRgb(hex2);
+    return Math.sqrt((r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2);
   }
-
   function itemHasColorSet(it) {
-    const name = String(it.colorName || "").trim();
-    if (name.length > 0) return true;
-    // If hex differs from default #808080, consider set
+    if (String(it.colorName || "").trim().length > 0) return true;
     if (it.colorHex && it.colorHex.toLowerCase() !== "#808080") return true;
-    if (it.colorSet === true) return true;
-    return false;
+    return it.colorSet === true;
   }
-
   function itemMatchesColor(it, filterColor) {
     if (!filterColor || !filterColor.key) return true;
     if (!itemHasColorSet(it)) return false;
-
     const itemName = String(it.colorName || "").toLowerCase();
     const itemHex = it.colorHex || "#808080";
-
-    // Preset match
     if (filterColor.key !== "CUSTOM") {
       const preset = PRESET_COLORS.find(p => p.key === filterColor.key);
       if (!preset) return true;
@@ -1550,12 +1822,7 @@
       const hexHit = colorDistanceHex(itemHex, preset.hex) <= filterColor.tolerance;
       return aliasHit || hexHit;
     }
-
-    // Custom color match
-    if (filterColor.key === "CUSTOM" && filterColor.hex) {
-      const dist = colorDistanceHex(itemHex, filterColor.hex);
-      return dist <= filterColor.tolerance;
-    }
+    if (filterColor.key === "CUSTOM" && filterColor.hex) return colorDistanceHex(itemHex, filterColor.hex) <= filterColor.tolerance;
     return true;
   }
 
@@ -1586,6 +1853,9 @@
         if (!database.objectStoreNames.contains(STORE_OUTFITS)) {
           const ostore = database.createObjectStore(STORE_OUTFITS, { keyPath: "id" });
           ostore.createIndex("createdAt", "createdAt", { unique: false });
+        }
+        if (!database.objectStoreNames.contains(STORE_SIMMODELS)) {
+          database.createObjectStore(STORE_SIMMODELS, { keyPath: "slot" });
         }
       };
       req.onsuccess = e => { db = e.target.result; resolve(db); };
@@ -1651,12 +1921,10 @@
 
   async function fileToDownscaledDataUrl(file, maxDim = 900, mime = "image/jpeg", quality = 0.86) {
     const img = await loadImageFromBlob(file);
-    let w = img.naturalWidth || img.width;
-    let h = img.naturalHeight || img.height;
+    let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
     if (Math.max(w, h) > maxDim) {
       const scale = maxDim / Math.max(w, h);
-      w = Math.round(w * scale);
-      h = Math.round(h * scale);
+      w = Math.round(w * scale); h = Math.round(h * scale);
     }
     const canvas = document.createElement("canvas");
     canvas.width = w; canvas.height = h;
@@ -1671,17 +1939,14 @@
       try {
         const img = await loadImageFromBlob(file);
         const rad = (degrees * Math.PI) / 180;
-        const w = img.naturalWidth || img.width;
-        const h = img.naturalHeight || img.height;
+        const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
         const swap = Math.abs(degrees) % 180 === 90;
-        const cw = swap ? h : w;
-        const ch = swap ? w : h;
+        const cw = swap ? h : w, ch = swap ? w : h;
         const canvas = document.createElement("canvas");
         canvas.width = cw; canvas.height = ch;
         const ctx = canvas.getContext("2d");
         ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, ch);
-        ctx.translate(cw / 2, ch / 2);
-        ctx.rotate(rad);
+        ctx.translate(cw / 2, ch / 2); ctx.rotate(rad);
         ctx.drawImage(img, -w / 2, -h / 2);
         canvas.toBlob(blob => {
           if (!blob) reject(new Error("Rotate failed"));
@@ -1692,8 +1957,7 @@
   }
 
   function compositeTransparentToZaraWhite(img, framing = {}, outSize = 640) {
-    const w = img.naturalWidth || img.width;
-    const h = img.naturalHeight || img.height;
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
     const tempCanvas = document.createElement("canvas");
     tempCanvas.width = w; tempCanvas.height = h;
     const tempCtx = tempCanvas.getContext("2d", { willReadFrequently: true });
@@ -1705,22 +1969,18 @@
       for (let x = 0; x < w; x++) {
         if (data[(y * w + x) * 4 + 3] > 20) {
           found = true;
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
         }
       }
     }
     if (!found) { minX = 0; minY = 0; maxX = w - 1; maxY = h - 1; }
-    const bw = Math.max(1, maxX - minX + 1);
-    const bh = Math.max(1, maxY - minY + 1);
+    const bw = Math.max(1, maxX - minX + 1), bh = Math.max(1, maxY - minY + 1);
 
     const outCanvas = document.createElement("canvas");
     outCanvas.width = outSize; outCanvas.height = outSize;
     const outCtx = outCanvas.getContext("2d");
-    outCtx.fillStyle = "#ffffff";
-    outCtx.fillRect(0, 0, outSize, outSize);
+    outCtx.fillStyle = "#ffffff"; outCtx.fillRect(0, 0, outSize, outSize);
 
     const paddingRatio = 0.09;
     const usable = outSize * (1 - paddingRatio * 2);
@@ -1731,14 +1991,12 @@
     const rotDeg = Number(framing.rotate || 0);
 
     const scale = baseScale * zoom;
-    const drawW = bw * scale;
-    const drawH = bh * scale;
+    const drawW = bw * scale, drawH = bh * scale;
 
     outCtx.save();
     outCtx.translate(outSize / 2 + offsetX, outSize / 2 + offsetY);
     if (rotDeg) outCtx.rotate((rotDeg * Math.PI) / 180);
-    outCtx.imageSmoothingEnabled = true;
-    outCtx.imageSmoothingQuality = "high";
+    outCtx.imageSmoothingEnabled = true; outCtx.imageSmoothingQuality = "high";
     outCtx.drawImage(tempCanvas, minX, minY, bw, bh, -drawW / 2, -drawH / 2, drawW, drawH);
     outCtx.restore();
     return outCanvas.toDataURL("image/jpeg", 0.88);
@@ -1751,8 +2009,7 @@
         const canvas = document.createElement("canvas");
         canvas.width = outSize; canvas.height = outSize;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, outSize, outSize);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, outSize, outSize);
         const zoom = Number(framing.zoom || 1);
         const offsetX = Number(framing.x || 0) * (outSize / 800);
         const offsetY = Number(framing.y || 0) * (outSize / 800);
@@ -1812,12 +2069,10 @@
   async function processWithFastStudio(sourceBlob, tolerance = 44, framing = {}, outSize = 640) {
     const img = await loadImageFromBlob(sourceBlob);
     const maxDim = 1200;
-    let w = img.naturalWidth || img.width;
-    let h = img.naturalHeight || img.height;
+    let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
     if (Math.max(w, h) > maxDim) {
       const scale = maxDim / Math.max(w, h);
-      w = Math.round(w * scale);
-      h = Math.round(h * scale);
+      w = Math.round(w * scale); h = Math.round(h * scale);
     }
     const srcCanvas = document.createElement("canvas");
     srcCanvas.width = w; srcCanvas.height = h;
@@ -1828,57 +2083,33 @@
 
     const borderSamples = [];
     const step = Math.max(1, Math.floor(Math.min(w, h) / 80));
-    for (let x = 0; x < w; x += step) {
-      pushPixel(data, w, x, 0, borderSamples);
-      pushPixel(data, w, x, h - 1, borderSamples);
-    }
-    for (let y = 0; y < h; y += step) {
-      pushPixel(data, w, 0, y, borderSamples);
-      pushPixel(data, w, w - 1, y, borderSamples);
-    }
+    for (let x = 0; x < w; x += step) { pushPixel(data, w, x, 0, borderSamples); pushPixel(data, w, x, h - 1, borderSamples); }
+    for (let y = 0; y < h; y += step) { pushPixel(data, w, 0, y, borderSamples); pushPixel(data, w, w - 1, y, borderSamples); }
 
     const bg = medianColor(borderSamples);
     const total = w * h;
-    const visited = new Uint8Array(total);
-    const isBg = new Uint8Array(total);
+    const visited = new Uint8Array(total), isBg = new Uint8Array(total);
     const queue = new Int32Array(total);
     let qHead = 0, qTail = 0;
     const tolSq = tolerance * tolerance * 3;
 
-    function colorDistSq(r, g, b, tr, tg, tb) {
-      const dr = r - tr, dg = g - tg, db = b - tb;
-      return dr * dr + dg * dg + db * db;
-    }
-
+    function colorDistSq(r, g, b, tr, tg, tb) { const dr = r - tr, dg = g - tg, db = b - tb; return dr * dr + dg * dg + db * db; }
     function trySeed(x, y) {
-      const idx = y * w + x;
-      if (visited[idx]) return;
+      const idx = y * w + x; if (visited[idx]) return;
       const p = idx * 4;
-      if (colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]) <= tolSq) {
-        visited[idx] = 1; isBg[idx] = 1; queue[qTail++] = idx;
-      }
+      if (colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]) <= tolSq) { visited[idx] = 1; isBg[idx] = 1; queue[qTail++] = idx; }
     }
 
     for (let x = 0; x < w; x++) { trySeed(x, 0); trySeed(x, h - 1); }
     for (let y = 0; y < h; y++) { trySeed(0, y); trySeed(w - 1, y); }
 
     while (qHead < qTail) {
-      const idx = queue[qHead++];
-      const x = idx % w;
-      const y = (idx / w) | 0;
-      const neighbors = [
-        x > 0 ? idx - 1 : -1,
-        x < w - 1 ? idx + 1 : -1,
-        y > 0 ? idx - w : -1,
-        y < h - 1 ? idx + w : -1
-      ];
+      const idx = queue[qHead++], x = idx % w, y = (idx / w) | 0;
+      const neighbors = [x > 0 ? idx - 1 : -1, x < w - 1 ? idx + 1 : -1, y > 0 ? idx - w : -1, y < h - 1 ? idx + w : -1];
       for (let i = 0; i < 4; i++) {
-        const nIdx = neighbors[i];
-        if (nIdx < 0 || visited[nIdx]) continue;
+        const nIdx = neighbors[i]; if (nIdx < 0 || visited[nIdx]) continue;
         const p = nIdx * 4;
-        if (colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]) <= tolSq) {
-          visited[nIdx] = 1; isBg[nIdx] = 1; queue[qTail++] = nIdx;
-        }
+        if (colorDistSq(data[p], data[p + 1], data[p + 2], bg[0], bg[1], bg[2]) <= tolSq) { visited[nIdx] = 1; isBg[nIdx] = 1; queue[qTail++] = nIdx; }
       }
     }
 
@@ -1886,8 +2117,7 @@
       const p = i * 4;
       if (isBg[i]) data[p + 3] = 0;
       else {
-        const x = i % w;
-        const y = (i / w) | 0;
+        const x = i % w, y = (i / w) | 0;
         let nearBg = false;
         if (x > 0 && isBg[i - 1]) nearBg = true;
         if (x < w - 1 && isBg[i + 1]) nearBg = true;
@@ -1900,23 +2130,21 @@
         }
       }
     }
-
     ctx.putImageData(imageData, 0, 0);
     return compositeTransparentToZaraWhite(srcCanvas, framing, outSize);
   }
 
   async function runCutoutEngine(sourceBlob, engine, tolerance = 44, framing = {}, outSize = 640) {
     if (engine === "fast") return await processWithFastStudio(sourceBlob, tolerance, framing, outSize);
-    try {
-      return await processWithAI(sourceBlob, framing, outSize);
-    } catch (err) {
+    try { return await processWithAI(sourceBlob, framing, outSize); }
+    catch (err) {
       console.error("AI cutout failed, falling back:", err);
       processingText.textContent = "AI FAILED — USING FAST CUTOUT FALLBACK...";
       return await processWithFastStudio(sourceBlob, tolerance, framing, outSize);
     }
   }
 
-  /* SYNC */
+  /* CLOUD SYNC */
   function getToken() { return localStorage.getItem(LS_TOKEN) || ""; }
   function getGistId() { return localStorage.getItem(LS_GIST_ID) || ""; }
   function getSyncMode() { return localStorage.getItem(LS_SYNC_MODE) || "gist"; }
@@ -1935,10 +2163,8 @@
     const token = getToken();
     if (!token) throw new Error("No GitHub token");
     const headers = Object.assign({
-      "Authorization": `Bearer ${token}`,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json"
+      "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json"
     }, options.headers || {});
     const resp = await fetch("https://api.github.com" + path, Object.assign({}, options, { headers }));
     if (!resp.ok) {
@@ -1950,25 +2176,20 @@
   }
 
   async function supaFetch(path, options = {}) {
-    const url = getSupaUrl();
-    const key = getSupaKey();
+    const url = getSupaUrl(), key = getSupaKey();
     if (!url || !key) throw new Error("Supabase URL/key missing");
-    const headers = Object.assign({
-      "apikey": key,
-      "Authorization": `Bearer ${key}`,
-      "Content-Type": "application/json"
-    }, options.headers || {});
+    const headers = Object.assign({ "apikey": key, "Authorization": `Bearer ${key}`, "Content-Type": "application/json" }, options.headers || {});
     const resp = await fetch(url + path, Object.assign({}, options, { headers }));
     if (!resp.ok) throw new Error(`${resp.status} ${resp.statusText}`);
     const text = await resp.text();
     return text ? JSON.parse(text) : null;
   }
 
-  async function uploadToSupaStorage(id, dataUrl) {
+  async function uploadToSupaStorage(filename, dataUrl) {
     const url = getSupaUrl(), key = getSupaKey();
     if (!url || !key) return;
     const blob = dataUrlToBlob(dataUrl);
-    const resp = await fetch(`${url}/storage/v1/object/arsenal-media/img_${id}.jpg`, {
+    const resp = await fetch(`${url}/storage/v1/object/arsenal-media/${filename}`, {
       method: "POST",
       headers: { "apikey": key, "Authorization": `Bearer ${key}`, "Content-Type": "image/jpeg", "x-upsert": "true" },
       body: blob
@@ -1976,51 +2197,41 @@
     if (!resp.ok) throw new Error("Supa upload failed " + resp.status);
   }
 
-  async function downloadFromSupaStorage(id) {
+  async function downloadFromSupaStorage(filename) {
     const url = getSupaUrl(), key = getSupaKey();
     if (!url || !key) return null;
-    const resp = await fetch(`${url}/storage/v1/object/arsenal-media/img_${id}.jpg`, {
+    const resp = await fetch(`${url}/storage/v1/object/arsenal-media/${filename}`, {
       headers: { "apikey": key, "Authorization": `Bearer ${key}` }
     });
     if (!resp.ok) return null;
     const blob = await resp.blob();
     return await new Promise((resolve, reject) => {
-      const fr = new FileReader();
-      fr.onload = () => resolve(fr.result);
-      fr.onerror = reject;
-      fr.readAsDataURL(blob);
+      const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = reject; fr.readAsDataURL(blob);
     });
   }
 
-  async function uploadToGithubRepo(id, dataUrl) {
+  async function uploadToGithubRepo(path, dataUrl) {
     const repo = getMediaRepo();
     if (!repo) throw new Error("Media repo not configured");
-    const path = `arsenal/img_${id}.jpg`;
     const base64 = dataUrl.split(",")[1];
     let sha = null;
-    try {
-      const existing = await ghFetch(`/repos/${repo}/contents/${path}`);
-      if (existing && existing.sha) sha = existing.sha;
-    } catch {}
+    try { const existing = await ghFetch(`/repos/${repo}/contents/${path}`); if (existing && existing.sha) sha = existing.sha; } catch {}
     await ghFetch(`/repos/${repo}/contents/${path}`, {
       method: "PUT",
-      body: JSON.stringify({ message: `Update arsenal image ${id}`, content: base64, ...(sha ? { sha } : {}) })
+      body: JSON.stringify({ message: `Update arsenal asset ${path}`, content: base64, ...(sha ? { sha } : {}) })
     });
   }
 
-  async function downloadFromGithubRepo(id) {
+  async function downloadFromGithubRepo(path) {
     const repo = getMediaRepo();
     if (!repo) return null;
-    const resp = await fetch(`https://api.github.com/repos/${repo}/contents/arsenal/img_${id}.jpg`, {
+    const resp = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
       headers: { "Authorization": `Bearer ${getToken()}`, "Accept": "application/vnd.github.raw" }
     });
     if (!resp.ok) return null;
     const blob = await resp.blob();
     return await new Promise((resolve, reject) => {
-      const fr = new FileReader();
-      fr.onload = () => resolve(fr.result);
-      fr.onerror = reject;
-      fr.readAsDataURL(blob);
+      const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = reject; fr.readAsDataURL(blob);
     });
   }
 
@@ -2033,9 +2244,8 @@
     const created = await ghFetch("/gists", {
       method: "POST",
       body: JSON.stringify({
-        description: GIST_DESC,
-        public: false,
-        files: { "meta.json": { content: JSON.stringify({ version: 1, updatedAt: Date.now(), items: [], outfits: [], tombstones: {}, outfitTombstones: {} }, null, 2) } }
+        description: GIST_DESC, public: false,
+        files: { "meta.json": { content: JSON.stringify({ version: 2, updatedAt: Date.now(), items: [], outfits: [], simModels: [], tombstones: {}, outfitTombstones: {} }, null, 2) } }
       })
     });
     localStorage.setItem(LS_GIST_ID, created.id);
@@ -2065,13 +2275,11 @@
     if (syncInProgress) { syncPending = true; return; }
 
     syncInProgress = true; syncPending = false;
-    setSyncDot("syncing");
-    updateSyncStatusUI("Status: SYNCING...");
+    setSyncDot("syncing"); updateSyncStatusUI("Status: SYNCING...");
 
     try {
-      const localTomb = getTombstones();
-      const localOutfitTomb = getOutfitTombstones();
-      let remoteMeta = { items: [], outfits: [], tombstones: {}, outfitTombstones: {} };
+      const localTomb = getTombstones(), localOutfitTomb = getOutfitTombstones();
+      let remoteMeta = { items: [], outfits: [], simModels: [], tombstones: {}, outfitTombstones: {} };
       let gist = null;
 
       if (mode === "supabase") {
@@ -2079,6 +2287,7 @@
         if (rows && rows[0]) {
           remoteMeta.items = rows[0].items || [];
           remoteMeta.outfits = rows[0].outfits || [];
+          remoteMeta.simModels = rows[0].simModels || [];
           remoteMeta.tombstones = rows[0].tombstones || {};
           remoteMeta.outfitTombstones = rows[0].outfitTombstones || {};
         }
@@ -2090,116 +2299,123 @@
       }
 
       const mergedTomb = Object.assign({}, remoteMeta.tombstones || {});
-      for (const id of Object.keys(localTomb)) {
-        if (!mergedTomb[id] || localTomb[id] > mergedTomb[id]) mergedTomb[id] = localTomb[id];
-      }
+      for (const id of Object.keys(localTomb)) if (!mergedTomb[id] || localTomb[id] > mergedTomb[id]) mergedTomb[id] = localTomb[id];
       const mergedOutfitTomb = Object.assign({}, remoteMeta.outfitTombstones || {});
-      for (const id of Object.keys(localOutfitTomb)) {
-        if (!mergedOutfitTomb[id] || localOutfitTomb[id] > mergedOutfitTomb[id]) mergedOutfitTomb[id] = localOutfitTomb[id];
-      }
+      for (const id of Object.keys(localOutfitTomb)) if (!mergedOutfitTomb[id] || localOutfitTomb[id] > mergedOutfitTomb[id]) mergedOutfitTomb[id] = localOutfitTomb[id];
 
       const localMap = new Map(items.map(it => [it.id, it]));
       const remoteMap = new Map((remoteMeta.items || []).map(it => [it.id, it]));
       const allIds = new Set([...localMap.keys(), ...remoteMap.keys()]);
-      const mergedActive = [];
-      const filesPatch = {};
-      const idsToDeleteLocal = [];
-      const supaMediaUploads = [];
+      const mergedActive = [], filesPatch = {}, idsToDeleteLocal = [], mediaUploads = [];
 
       for (const id of allIds) {
-        const local = localMap.get(id);
-        const rem = remoteMap.get(id);
+        const local = localMap.get(id), rem = remoteMap.get(id);
         const localTs = local ? (local.updatedAt || local.createdAt || 0) : 0;
         const remTs = rem ? (rem.updatedAt || rem.createdAt || 0) : 0;
         const delTs = mergedTomb[id] || 0;
-        if (delTs && delTs >= Math.max(localTs, remTs)) {
-          if (local) idsToDeleteLocal.push(id);
-          continue;
-        }
+        if (delTs && delTs >= Math.max(localTs, remTs)) { if (local) idsToDeleteLocal.push(id); continue; }
 
         let chosen = null, needUpload = false;
         if (local && (!rem || localTs >= remTs)) {
           chosen = Object.assign({}, local);
           if (!rem || localTs > remTs) needUpload = true;
-          if (mode === "gist" && gist && (!gist.files || !gist.files[`img_${id}.jpg`])) needUpload = true;
         } else if (rem) {
-          const hasLocalImage = local && local.processedImage && (localTs === remTs);
-          if (hasLocalImage) {
-            chosen = Object.assign({}, local, rem);
+          const hasLocalImages = local && getItemImages(local).length > 0 && (localTs === remTs);
+          if (hasLocalImages) {
+            chosen = Object.assign({}, local, rem, { images: getItemImages(local), processedImage: getItemImages(local)[0] });
           } else {
-            let imgContent = null;
-            if (mode === "supabase") imgContent = await downloadFromSupaStorage(id);
-            else if (mode === "repo") imgContent = await downloadFromGithubRepo(id);
-            else if (gist) imgContent = await fetchGistFileContent(gist, `img_${id}.jpg`);
-            if (!imgContent) continue;
+            const imgCount = rem.imageCount || 1;
+            const imgs = [];
+            for (let idx = 0; idx < imgCount; idx++) {
+              const fname = `img_${id}_${idx}.jpg`;
+              let imgContent = null;
+              if (mode === "supabase") imgContent = await downloadFromSupaStorage(fname);
+              else if (mode === "repo") imgContent = await downloadFromGithubRepo(`arsenal/${fname}`);
+              else if (gist) imgContent = await fetchGistFileContent(gist, fname);
+              if (!imgContent && idx === 0) {
+                if (mode === "gist" && gist) imgContent = await fetchGistFileContent(gist, `img_${id}.jpg`);
+                if (!imgContent) break;
+              }
+              if (imgContent) imgs.push(imgContent);
+            }
+            if (!imgs.length) continue;
             chosen = Object.assign({}, rem, {
-              id, processedImage: imgContent,
-              originalImage: (local && local.originalImage) || null,
-              framing: rem.framing || { zoom: 1, x: 0, y: 0, rotate: 0 },
-              tolerance: rem.tolerance || 44,
-              engineUsed: rem.engineUsed || "ai"
+              id, images: imgs, processedImage: imgs[0],
+              originalImage: (local && local.originalImage) || null
             });
           }
         }
         if (!chosen) continue;
+        syncPrimaryImage(chosen);
         if (mergedTomb[id] && mergedTomb[id] < (chosen.updatedAt || 0)) delete mergedTomb[id];
         mergedActive.push(chosen);
 
         if (needUpload) {
-          if (mode === "gist") filesPatch[`img_${chosen.id}.jpg`] = { content: chosen.processedImage };
-          else if (mode === "repo") { try { await uploadToGithubRepo(chosen.id, chosen.processedImage); } catch (e) { console.error(e); } }
-          else if (mode === "supabase") supaMediaUploads.push(chosen);
+          const imgs = getItemImages(chosen);
+          for (let idx = 0; idx < imgs.length; idx++) {
+            const fname = `img_${chosen.id}_${idx}.jpg`;
+            if (mode === "gist") filesPatch[fname] = { content: imgs[idx] };
+            else mediaUploads.push({ filename: fname, dataUrl: imgs[idx] });
+          }
         }
       }
 
-      const localOutfitMap = new Map(outfits.map(o => [o.id, o]));
-      const remoteOutfitMap = new Map((remoteMeta.outfits || []).map(o => [o.id, o]));
-      const allOutfitIds = new Set([...localOutfitMap.keys(), ...remoteOutfitMap.keys()]);
-      const mergedOutfits = [], outfitsToDeleteLocal = [];
-
-      for (const oid of allOutfitIds) {
-        const lo = localOutfitMap.get(oid), ro = remoteOutfitMap.get(oid);
-        const lTs = lo ? (lo.updatedAt || lo.createdAt || 0) : 0;
-        const rTs = ro ? (ro.updatedAt || ro.createdAt || 0) : 0;
-        const delTs = mergedOutfitTomb[oid] || 0;
-        if (delTs && delTs >= Math.max(lTs, rTs)) { if (lo) outfitsToDeleteLocal.push(oid); continue; }
-        let chosen = null;
-        if (lo && (!ro || lTs >= rTs)) chosen = Object.assign({}, lo);
-        else if (ro) chosen = Object.assign({}, ro);
-        if (!chosen) continue;
-        if (mergedOutfitTomb[oid] && mergedOutfitTomb[oid] < (chosen.updatedAt || 0)) delete mergedOutfitTomb[oid];
-        mergedOutfits.push(chosen);
+      // Sync 3 static models
+      const remoteSimMap = new Map((remoteMeta.simModels || []).map(m => [m.slot, m]));
+      const mergedSimModels = [];
+      for (let slot = 0; slot < 3; slot++) {
+        const localSlot = staticModels.find(m => Number(m.slot) === slot);
+        const remoteSlot = remoteSimMap.get(slot);
+        let chosenModel = null;
+        if (localSlot && localSlot.image) {
+          chosenModel = Object.assign({}, localSlot);
+          if (mode === "gist" && gist && !gist.files[`sim_${slot}.jpg`]) {
+            filesPatch[`sim_${slot}.jpg`] = { content: localSlot.image };
+          } else if (mode !== "gist") {
+            mediaUploads.push({ filename: `sim_${slot}.jpg`, dataUrl: localSlot.image });
+          }
+        } else if (remoteSlot && remoteSlot.hasImage) {
+          let img = null;
+          if (mode === "supabase") img = await downloadFromSupaStorage(`sim_${slot}.jpg`);
+          else if (mode === "repo") img = await downloadFromGithubRepo(`arsenal/sim_${slot}.jpg`);
+          else if (gist) img = await fetchGistFileContent(gist, `sim_${slot}.jpg`);
+          if (img) chosenModel = { slot, name: `MODEL ${slot + 1}`, image: img };
+        }
+        if (chosenModel) mergedSimModels.push(chosenModel);
       }
 
       for (const id of idsToDeleteLocal) await dbDelete(STORE_ITEMS, id);
-      for (const oid of outfitsToDeleteLocal) await dbDelete(STORE_OUTFITS, oid);
       for (const it of mergedActive) await dbPut(STORE_ITEMS, it);
-      for (const o of mergedOutfits) await dbPut(STORE_OUTFITS, o);
+      for (const m of mergedSimModels) await dbPut(STORE_SIMMODELS, m);
 
       items = mergedActive;
-      outfits = mergedOutfits;
+      staticModels = mergedSimModels;
       saveTombstones(mergedTomb);
-      saveOutfitTombstones(mergedOutfitTomb);
 
-      const cleanItemMeta = mergedActive.map(({ processedImage, originalImage, ...rest }) => rest);
-      const cleanOutfitMeta = mergedOutfits.map(o => Object.assign({}, o));
+      const cleanItemMeta = mergedActive.map(it => {
+        const { processedImage, originalImage, images, ...rest } = it;
+        return { ...rest, imageCount: getItemImages(it).length };
+      });
+      const cleanSimMeta = mergedSimModels.map(m => ({ slot: m.slot, name: m.name, hasImage: !!m.image }));
 
       if (mode === "supabase") {
-        for (const it of supaMediaUploads) await uploadToSupaStorage(it.id, it.processedImage);
+        for (const up of mediaUploads) { try { await uploadToSupaStorage(up.filename, up.dataUrl); } catch (e) { console.error(e); } }
         await supaFetch(`/rest/v1/arsenal_state`, {
           method: "POST",
           headers: { "Prefer": "resolution=merge-duplicates" },
           body: JSON.stringify({
-            id: "main", items: cleanItemMeta, outfits: cleanOutfitMeta,
+            id: "main", items: cleanItemMeta, outfits, simModels: cleanSimMeta,
             tombstones: mergedTomb, outfitTombstones: mergedOutfitTomb, updated_at: new Date().toISOString()
           })
         });
+      } else if (mode === "repo") {
+        for (const up of mediaUploads) { try { await uploadToGithubRepo(`arsenal/${up.filename}`, up.dataUrl); } catch (e) { console.error(e); } }
       } else {
         const gistId = await ensureGist();
         filesPatch["meta.json"] = {
           content: JSON.stringify({
-            version: 1, updatedAt: Date.now(),
-            items: cleanItemMeta, outfits: cleanOutfitMeta,
+            version: 2, updatedAt: Date.now(),
+            items: cleanItemMeta, outfits, simModels: cleanSimMeta,
             tombstones: mergedTomb, outfitTombstones: mergedOutfitTomb
           }, null, 2)
         };
@@ -2209,11 +2425,11 @@
       setSyncDot("synced");
       updateSyncStatusUI(`Status: SYNCED (${mergedActive.length} items) at ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`);
       renderAll();
+      renderSimulation();
       showToast("CLOUD SYNC COMPLETE");
     } catch (err) {
       console.error("Sync error:", err);
-      setSyncDot("error");
-      updateSyncStatusUI("Status: SYNC ERROR — " + err.message);
+      setSyncDot("error"); updateSyncStatusUI("Status: SYNC ERROR — " + err.message);
       showToast("SYNC ERROR");
     } finally {
       syncInProgress = false;
@@ -2230,7 +2446,7 @@
     syncDebounceTimer = setTimeout(() => runCloudSync(), delay);
   }
 
-  /* FILTER ENGINE */
+  /* FILTERING */
   function countActiveFilters(f) {
     let count = 0;
     if (f.colorKey) count++;
@@ -2250,7 +2466,6 @@
     if (sortBy && sortBy !== "newest") count++;
     return count;
   }
-
   function updateFilterBadge() {
     const c = countActiveFilters(filters);
     filterBadge.textContent = c;
@@ -2258,7 +2473,6 @@
   }
 
   function itemMatchesFilters(it, f) {
-    // Color
     if (f.colorKey) {
       const filterColor = {
         key: f.colorKey,
@@ -2267,14 +2481,10 @@
       };
       if (!itemMatchesColor(it, filterColor)) return false;
     }
-
-    // Ownership
     if (f.ownership === "owned" && it.isWishlist) return false;
     if (f.ownership === "wishlist" && !it.isWishlist) return false;
     if (f.ownership === "favorites" && !it.favorite) return false;
     if (f.ownership === "pinned" && !it.pinned) return false;
-
-    // Wear
     const wears = Number(it.wearCount || 0);
     if (f.wear === "unworn" && wears > 0) return false;
     if (f.wear === "worn" && wears === 0) return false;
@@ -2283,11 +2493,7 @@
       const last = it.lastWorn ? new Date(it.lastWorn).getTime() : 0;
       if (!last || (Date.now() - last) > 30 * 86400000) return false;
     }
-
-    // Condition
     if (f.condition !== "all" && (it.condition || "NEW") !== f.condition) return false;
-
-    // Brand / Size / Location / Tag
     if (f.brand && String(it.brand || "").toUpperCase() !== f.brand.toUpperCase()) return false;
     if (f.size && String(it.size || "").toUpperCase() !== f.size.toUpperCase()) return false;
     if (f.location && String(it.location || "").toUpperCase() !== f.location.toUpperCase()) return false;
@@ -2295,32 +2501,20 @@
       const tags = (it.tags || []).map(t => t.toUpperCase());
       if (!tags.some(t => t === f.tag.toUpperCase() || t.includes(f.tag.toUpperCase()))) return false;
     }
-
-    // Price & Value
     const price = Number(it.price || 0);
     if (f.minPrice !== "" && !isNaN(Number(f.minPrice)) && price < Number(f.minPrice)) return false;
     if (f.maxPrice !== "" && !isNaN(Number(f.maxPrice)) && price > Number(f.maxPrice)) return false;
-
     const val = getItemEffectiveValue(it);
     if (f.minValue !== "" && !isNaN(Number(f.minValue)) && val < Number(f.minValue)) return false;
     if (f.maxValue !== "" && !isNaN(Number(f.maxValue)) && val > Number(f.maxValue)) return false;
-
-    // Date Added
     if (f.dateAdded !== "all") {
-      const created = Number(it.createdAt || 0);
-      const diff = Date.now() - created;
+      const created = Number(it.createdAt || 0), diff = Date.now() - created;
       if (f.dateAdded === "24h" && diff > 86400000) return false;
       if (f.dateAdded === "7d" && diff > 7 * 86400000) return false;
       if (f.dateAdded === "30d" && diff > 30 * 86400000) return false;
-      if (f.dateAdded === "year") {
-        const d = new Date(created), now = new Date();
-        if (d.getFullYear() !== now.getFullYear()) return false;
-      }
+      if (f.dateAdded === "year") { if (new Date(created).getFullYear() !== new Date().getFullYear()) return false; }
     }
-
-    // Engine
     if (f.engine !== "all" && (it.engineUsed || "ai") !== f.engine) return false;
-
     return true;
   }
 
@@ -2328,22 +2522,16 @@
     const f = useTemp ? tempFilters : filters;
     const sBy = useTemp ? tempSortBy : sortBy;
     const q = searchQuery.trim().toLowerCase();
-
     let list = items.filter(it => {
       const cat = normalizeCategory(it.category);
       if (activeCategory !== "ALL" && cat !== activeCategory) return false;
       if (!itemMatchesFilters(it, f)) return false;
-
       if (q) {
-        const hay = [
-          it.label, it.brand, it.category, it.colorName, it.size, it.location,
-          it.condition, it.notes, (it.tags || []).join(" ")
-        ].join(" ").toLowerCase();
+        const hay = [it.label, it.brand, it.category, it.colorName, it.size, it.location, it.condition, it.notes, (it.tags || []).join(" ")].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-
     list.sort((a, b) => {
       if (a.pinned && !b.pinned) return -1;
       if (!a.pinned && b.pinned) return 1;
@@ -2356,33 +2544,14 @@
         case "most_worn": return Number(b.wearCount || 0) - Number(a.wearCount || 0);
         case "least_worn": return Number(a.wearCount || 0) - Number(b.wearCount || 0);
         case "color_az": return String(a.colorName || "ZZZ").localeCompare(String(b.colorName || "ZZZ"));
-        case "newest":
-        default: return (b.createdAt || 0) - (a.createdAt || 0);
+        case "newest": default: return (b.createdAt || 0) - (a.createdAt || 0);
       }
     });
-
     return list;
   }
 
   function resetFilters() {
-    filters = {
-      colorKey: "",
-      customColorHex: "",
-      colorTolerance: 80,
-      ownership: "all",
-      wear: "all",
-      condition: "all",
-      brand: "",
-      size: "",
-      location: "",
-      tag: "",
-      minPrice: "",
-      maxPrice: "",
-      minValue: "",
-      maxValue: "",
-      dateAdded: "all",
-      engine: "all"
-    };
+    filters = { colorKey: "", customColorHex: "", colorTolerance: 80, ownership: "all", wear: "all", condition: "all", brand: "", size: "", location: "", tag: "", minPrice: "", maxPrice: "", minValue: "", maxValue: "", dateAdded: "all", engine: "all" };
     sortBy = "newest";
     localStorage.setItem(LS_SORT, sortBy);
     updateFilterBadge();
@@ -2391,23 +2560,12 @@
 
   function renderActiveFilterBar() {
     const pills = [];
-
     if (filters.colorKey) {
-      let swatchHex = "#000";
-      let label = filters.colorKey;
-      if (filters.colorKey === "CUSTOM") {
-        swatchHex = filters.customColorHex;
-        label = "CUSTOM " + swatchHex.toUpperCase();
-      } else {
-        const p = PRESET_COLORS.find(x => x.key === filters.colorKey);
-        if (p) { swatchHex = p.hex; label = p.name.toUpperCase(); }
-      }
-      pills.push({
-        html: `<span class="pill-swatch" style="background:${swatchHex};"></span> COLOR: ${escapeHtml(label)} <span>✕</span>`,
-        fn: () => { filters.colorKey = ""; filters.customColorHex = ""; updateFilterBadge(); renderAll(); }
-      });
+      let swatchHex = "#000", label = filters.colorKey;
+      if (filters.colorKey === "CUSTOM") { swatchHex = filters.customColorHex; label = "CUSTOM " + swatchHex.toUpperCase(); }
+      else { const p = PRESET_COLORS.find(x => x.key === filters.colorKey); if (p) { swatchHex = p.hex; label = p.name.toUpperCase(); } }
+      pills.push({ html: `<span class="pill-swatch" style="background:${swatchHex};"></span> COLOR: ${escapeHtml(label)} <span>✕</span>`, fn: () => { filters.colorKey = ""; filters.customColorHex = ""; updateFilterBadge(); renderAll(); } });
     }
-
     if (filters.ownership !== "all") pills.push({ html: `OWNERSHIP: ${filters.ownership.toUpperCase()} <span>✕</span>`, fn: () => { filters.ownership = "all"; updateFilterBadge(); renderAll(); } });
     if (filters.wear !== "all") pills.push({ html: `WEAR: ${filters.wear.toUpperCase()} <span>✕</span>`, fn: () => { filters.wear = "all"; updateFilterBadge(); renderAll(); } });
     if (filters.condition !== "all") pills.push({ html: `COND: ${filters.condition} <span>✕</span>`, fn: () => { filters.condition = "all"; updateFilterBadge(); renderAll(); } });
@@ -2415,18 +2573,8 @@
     if (filters.size) pills.push({ html: `SIZE: ${filters.size} <span>✕</span>`, fn: () => { filters.size = ""; updateFilterBadge(); renderAll(); } });
     if (filters.location) pills.push({ html: `LOC: ${filters.location} <span>✕</span>`, fn: () => { filters.location = ""; updateFilterBadge(); renderAll(); } });
     if (filters.tag) pills.push({ html: `TAG: ${filters.tag} <span>✕</span>`, fn: () => { filters.tag = ""; updateFilterBadge(); renderAll(); } });
-    if (filters.minPrice !== "" || filters.maxPrice !== "") {
-      pills.push({
-        html: `PRICE: ${filters.minPrice || 0}–${filters.maxPrice || "∞"} <span>✕</span>`,
-        fn: () => { filters.minPrice = ""; filters.maxPrice = ""; updateFilterBadge(); renderAll(); }
-      });
-    }
-    if (filters.minValue !== "" || filters.maxValue !== "") {
-      pills.push({
-        html: `VALUE: ${filters.minValue || 0}–${filters.maxValue || "∞"} <span>✕</span>`,
-        fn: () => { filters.minValue = ""; filters.maxValue = ""; updateFilterBadge(); renderAll(); }
-      });
-    }
+    if (filters.minPrice !== "" || filters.maxPrice !== "") pills.push({ html: `PRICE: ${filters.minPrice || 0}–${filters.maxPrice || "∞"} <span>✕</span>`, fn: () => { filters.minPrice = ""; filters.maxPrice = ""; updateFilterBadge(); renderAll(); } });
+    if (filters.minValue !== "" || filters.maxValue !== "") pills.push({ html: `VALUE: ${filters.minValue || 0}–${filters.maxValue || "∞"} <span>✕</span>`, fn: () => { filters.minValue = ""; filters.maxValue = ""; updateFilterBadge(); renderAll(); } });
     if (filters.dateAdded !== "all") pills.push({ html: `DATE: ${filters.dateAdded.toUpperCase()} <span>✕</span>`, fn: () => { filters.dateAdded = "all"; updateFilterBadge(); renderAll(); } });
     if (filters.engine !== "all") pills.push({ html: `ENGINE: ${filters.engine.toUpperCase()} <span>✕</span>`, fn: () => { filters.engine = "all"; updateFilterBadge(); renderAll(); } });
     if (sortBy !== "newest") pills.push({ html: `SORT: ${sortBy.toUpperCase()} <span>✕</span>`, fn: () => { sortBy = "newest"; localStorage.setItem(LS_SORT, sortBy); updateFilterBadge(); renderAll(); } });
@@ -2437,126 +2585,75 @@
       activeFilterBar.innerHTML = "";
       return;
     }
-
     activeFilterBar.classList.add("active");
     document.body.classList.add("has-filter-bar");
     activeFilterBar.innerHTML = "";
-
     pills.forEach(p => {
-      const el = document.createElement("span");
-      el.className = "filter-pill";
-      el.innerHTML = p.html;
-      el.addEventListener("click", p.fn);
-      activeFilterBar.appendChild(el);
+      const el = document.createElement("span"); el.className = "filter-pill"; el.innerHTML = p.html;
+      el.addEventListener("click", p.fn); activeFilterBar.appendChild(el);
     });
-
-    const clearAll = document.createElement("span");
-    clearAll.className = "filter-pill";
-    clearAll.textContent = "CLEAR ALL";
-    clearAll.addEventListener("click", resetFilters);
-    activeFilterBar.appendChild(clearAll);
+    const clearAll = document.createElement("span"); clearAll.className = "filter-pill"; clearAll.textContent = "CLEAR ALL";
+    clearAll.addEventListener("click", resetFilters); activeFilterBar.appendChild(clearAll);
   }
 
-  /* FILTER MODAL POPULATION */
   function syncFilterModalChips() {
-    // Sync all chip rows from tempFilters/tempSortBy
     document.querySelectorAll("#sortChipRow .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.sort === tempSortBy));
     document.querySelectorAll("#ownershipChipRow .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.own === tempFilters.ownership));
     document.querySelectorAll("#wearChipRow .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.wear === tempFilters.wear));
     document.querySelectorAll("#conditionChipRow .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.cond === tempFilters.condition));
     document.querySelectorAll("#dateChipRow .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.date === tempFilters.dateAdded));
     document.querySelectorAll("#engineChipRow .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.engine === tempFilters.engine));
-
-    // Price presets active
     document.querySelectorAll("#pricePresetRow .filter-chip").forEach(b => {
-      const active = String(tempFilters.minPrice) === String(b.dataset.pmin) && String(tempFilters.maxPrice) === String(b.dataset.pmax) && (tempFilters.minPrice !== "" || tempFilters.maxPrice !== "");
-      b.classList.toggle("active", active);
+      b.classList.toggle("active", String(tempFilters.minPrice) === String(b.dataset.pmin) && String(tempFilters.maxPrice) === String(b.dataset.pmax) && (tempFilters.minPrice !== "" || tempFilters.maxPrice !== ""));
     });
 
-    // Brand chips
     const brands = Array.from(new Set(items.map(i => String(i.brand || "").trim().toUpperCase()).filter(Boolean))).sort();
     const brandRow = document.getElementById("brandChipRow");
-    brandRow.innerHTML = `<button class="filter-chip ${!tempFilters.brand ? "active" : ""}" data-brand="">ALL BRANDS</button>` +
-      brands.map(b => `<button class="filter-chip ${tempFilters.brand === b ? "active" : ""}" data-brand="${escapeHtml(b)}">${escapeHtml(b)}</button>`).join("");
-    brandRow.querySelectorAll(".filter-chip").forEach(btn => {
-      btn.addEventListener("click", () => { tempFilters.brand = btn.dataset.brand; syncFilterModalChips(); updateFilterPreviewCount(); });
-    });
+    brandRow.innerHTML = `<button class="filter-chip ${!tempFilters.brand ? "active" : ""}" data-brand="">ALL BRANDS</button>` + brands.map(b => `<button class="filter-chip ${tempFilters.brand === b ? "active" : ""}" data-brand="${escapeHtml(b)}">${escapeHtml(b)}</button>`).join("");
+    brandRow.querySelectorAll(".filter-chip").forEach(btn => btn.addEventListener("click", () => { tempFilters.brand = btn.dataset.brand; syncFilterModalChips(); updateFilterPreviewCount(); }));
 
-    // Size chips
     const sizes = Array.from(new Set(items.map(i => String(i.size || "").trim().toUpperCase()).filter(Boolean))).sort();
     const sizeRow = document.getElementById("sizeChipRow");
-    sizeRow.innerHTML = `<button class="filter-chip ${!tempFilters.size ? "active" : ""}" data-size="">ALL SIZES</button>` +
-      sizes.map(s => `<button class="filter-chip ${tempFilters.size === s ? "active" : ""}" data-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join("");
-    sizeRow.querySelectorAll(".filter-chip").forEach(btn => {
-      btn.addEventListener("click", () => { tempFilters.size = btn.dataset.size; syncFilterModalChips(); updateFilterPreviewCount(); });
-    });
+    sizeRow.innerHTML = `<button class="filter-chip ${!tempFilters.size ? "active" : ""}" data-size="">ALL SIZES</button>` + sizes.map(s => `<button class="filter-chip ${tempFilters.size === s ? "active" : ""}" data-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join("");
+    sizeRow.querySelectorAll(".filter-chip").forEach(btn => btn.addEventListener("click", () => { tempFilters.size = btn.dataset.size; syncFilterModalChips(); updateFilterPreviewCount(); }));
 
-    // Location chips
     const locs = Array.from(new Set(items.map(i => String(i.location || "").trim().toUpperCase()).filter(Boolean))).sort();
     const locRow = document.getElementById("locationChipRow");
-    locRow.innerHTML = `<button class="filter-chip ${!tempFilters.location ? "active" : ""}" data-loc="">ANY LOCATION</button>` +
-      locs.map(l => `<button class="filter-chip ${tempFilters.location === l ? "active" : ""}" data-loc="${escapeHtml(l)}">${escapeHtml(l)}</button>`).join("");
-    locRow.querySelectorAll(".filter-chip").forEach(btn => {
-      btn.addEventListener("click", () => { tempFilters.location = btn.dataset.loc; syncFilterModalChips(); updateFilterPreviewCount(); });
-    });
+    locRow.innerHTML = `<button class="filter-chip ${!tempFilters.location ? "active" : ""}" data-loc="">ANY LOCATION</button>` + locs.map(l => `<button class="filter-chip ${tempFilters.location === l ? "active" : ""}" data-loc="${escapeHtml(l)}">${escapeHtml(l)}</button>`).join("");
+    locRow.querySelectorAll(".filter-chip").forEach(btn => btn.addEventListener("click", () => { tempFilters.location = btn.dataset.loc; syncFilterModalChips(); updateFilterPreviewCount(); }));
 
-    // Tag chips
     const tagSet = new Set();
     items.forEach(i => (i.tags || []).forEach(t => tagSet.add(String(t).toUpperCase())));
     const tags = Array.from(tagSet).sort();
     const tagRow = document.getElementById("tagChipRow");
-    tagRow.innerHTML = `<button class="filter-chip ${!tempFilters.tag ? "active" : ""}" data-tag="">ANY TAG</button>` +
-      tags.map(t => `<button class="filter-chip ${tempFilters.tag === t ? "active" : ""}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("");
-    tagRow.querySelectorAll(".filter-chip").forEach(btn => {
-      btn.addEventListener("click", () => { tempFilters.tag = btn.dataset.tag; syncFilterModalChips(); updateFilterPreviewCount(); });
-    });
+    tagRow.innerHTML = `<button class="filter-chip ${!tempFilters.tag ? "active" : ""}" data-tag="">ANY TAG</button>` + tags.map(t => `<button class="filter-chip ${tempFilters.tag === t ? "active" : ""}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("");
+    tagRow.querySelectorAll(".filter-chip").forEach(btn => btn.addEventListener("click", () => { tempFilters.tag = btn.dataset.tag; syncFilterModalChips(); updateFilterPreviewCount(); }));
 
-    // Swatches
     colorSwatchGrid.innerHTML = "";
     PRESET_COLORS.forEach(c => {
-      const btn = document.createElement("button");
-      btn.type = "button";
+      const btn = document.createElement("button"); btn.type = "button";
       btn.className = "swatch-btn" + (tempFilters.colorKey === c.key ? " active" : "");
       btn.innerHTML = `<span class="swatch-circle" style="background:${c.hex};"></span><span class="swatch-name">${c.name}</span>`;
-      btn.addEventListener("click", () => {
-        if (tempFilters.colorKey === c.key) tempFilters.colorKey = "";
-        else tempFilters.colorKey = c.key;
-        syncFilterModalChips();
-        updateFilterPreviewCount();
-      });
+      btn.addEventListener("click", () => { tempFilters.colorKey = (tempFilters.colorKey === c.key ? "" : c.key); syncFilterModalChips(); updateFilterPreviewCount(); });
       colorSwatchGrid.appendChild(btn);
     });
 
-    // Custom swatch button
-    const customBtn = document.createElement("button");
-    customBtn.type = "button";
+    const customBtn = document.createElement("button"); customBtn.type = "button";
     customBtn.className = "swatch-btn" + (tempFilters.colorKey === "CUSTOM" ? " active" : "");
     customBtn.innerHTML = `<span class="swatch-circle" style="background:${tempFilters.customColorHex || customFilterColor.value};"></span><span class="swatch-name">Custom</span>`;
-    customBtn.addEventListener("click", () => {
-      tempFilters.customColorHex = customFilterColor.value;
-      tempFilters.colorKey = "CUSTOM";
-      syncFilterModalChips();
-      updateFilterPreviewCount();
-    });
+    customBtn.addEventListener("click", () => { tempFilters.customColorHex = customFilterColor.value; tempFilters.colorKey = "CUSTOM"; syncFilterModalChips(); updateFilterPreviewCount(); });
     colorSwatchGrid.appendChild(customBtn);
 
     if (tempFilters.colorKey) {
-      const p = tempFilters.colorKey === "CUSTOM"
-        ? { name: "Custom " + (tempFilters.customColorHex || customFilterColor.value) }
-        : PRESET_COLORS.find(x => x.key === tempFilters.colorKey);
+      const p = tempFilters.colorKey === "CUSTOM" ? { name: "Custom " + (tempFilters.customColorHex || customFilterColor.value) } : PRESET_COLORS.find(x => x.key === tempFilters.colorKey);
       activeColorInfo.innerHTML = `ACTIVE COLOR: <strong>${escapeHtml((p && p.name || tempFilters.colorKey).toUpperCase())}</strong> <button class="ghost-btn" id="clearColorFilterBtn" style="padding:3px 8px;margin-left:8px;">CLEAR COLOR</button>`;
       const clearBtn = document.getElementById("clearColorFilterBtn");
       if (clearBtn) clearBtn.addEventListener("click", () => { tempFilters.colorKey = ""; tempFilters.customColorHex = ""; syncFilterModalChips(); updateFilterPreviewCount(); });
-    } else {
-      activeColorInfo.textContent = "NO COLOR FILTER — SELECT A SWATCH OR CUSTOM HEX";
-    }
+    } else activeColorInfo.textContent = "NO COLOR FILTER — SELECT A SWATCH OR CUSTOM HEX";
 
-    minPriceFilter.value = tempFilters.minPrice;
-    maxPriceFilter.value = tempFilters.maxPrice;
-    minValueFilter.value = tempFilters.minValue;
-    maxValueFilter.value = tempFilters.maxValue;
-    colorTolRange.value = tempFilters.colorTolerance;
-    colorTolVal.textContent = tempFilters.colorTolerance;
+    minPriceFilter.value = tempFilters.minPrice; maxPriceFilter.value = tempFilters.maxPrice;
+    minValueFilter.value = tempFilters.minValue; maxValueFilter.value = tempFilters.maxValue;
+    colorTolRange.value = tempFilters.colorTolerance; colorTolVal.textContent = tempFilters.colorTolerance;
   }
 
   function updateFilterPreviewCount() {
@@ -2572,7 +2669,7 @@
     filterModalBackdrop.classList.add("open");
   }
 
-  /* RENDERING */
+  /* RENDERING CATALOG / LIST / LOOKBOOK */
   function renderCategoryBar() {
     const cats = ["ALL", ...getAvailableCategories()];
     categoryBar.innerHTML = "";
@@ -2613,7 +2710,7 @@
       if (items.length === 0) {
         empty.innerHTML = `<h2>ARSENAL EMPTY</h2><p>Upload multiple photos at once.</p><button class="primary-btn" id="emptyUploadBtn">UPLOAD MULTIPLE ITEMS</button>`;
       } else {
-        empty.innerHTML = `<h2>NO MATCHING ITEMS</h2><p>No items match your current category, color, or filters.</p><button class="primary-btn" id="emptyResetBtn">CLEAR ALL FILTERS</button>`;
+        empty.innerHTML = `<h2>NO MATCHING ITEMS</h2><p>No items match your current filters.</p><button class="primary-btn" id="emptyResetBtn">CLEAR ALL FILTERS</button>`;
       }
       catalogEl.appendChild(empty);
       const upBtn = document.getElementById("emptyUploadBtn");
@@ -2626,11 +2723,12 @@
       head.innerHTML = `<div></div><div>ITEM</div><div>BRAND / CAT</div><div>PRICE</div><div class="list-col-hide">COLOR</div><div class="list-col-hide">CONDITION</div><div class="list-col-hide">WEARS</div><div></div>`;
       listViewEl.appendChild(head);
       filteredItems.forEach(item => {
+        const imgs = getItemImages(item);
         const row = document.createElement("div");
         row.className = "list-row" + (selectedIds.has(item.id) ? " selected" : "");
         row.innerHTML = `
-          <img class="list-thumb" src="${item.processedImage}" alt="" />
-          <div class="list-cell"><strong>${escapeHtml(item.label || "UNTITLED")}</strong></div>
+          <img class="list-thumb" src="${imgs[0] || ""}" alt="" />
+          <div class="list-cell"><strong>${escapeHtml(item.label || "UNTITLED")}</strong> ${imgs.length > 1 ? `(${imgs.length} VIEWS)` : ""}</div>
           <div class="list-cell">${escapeHtml(item.brand || "—")} / ${escapeHtml(normalizeCategory(item.category))}</div>
           <div class="list-cell">${formatMoney(item.price, item.currency || "GBP")}</div>
           <div class="list-cell list-col-hide">${escapeHtml(item.colorName || "—")}</div>
@@ -2644,20 +2742,23 @@
     } else {
       catalogEl.style.display = "grid";
       filteredItems.forEach((item, idx) => {
+        const imgs = getItemImages(item);
         const card = document.createElement("div");
-        card.className = "card" + (selectedIds.has(item.id) ? " selected" : "");
+        card.className = "card" + (selectedIds.has(item.id) ? " selected" : "") + (imgs.length > 1 ? " has-multi" : "");
         card.dataset.idx = idx;
+        card.dataset.imgIdx = 0;
 
         const frame = document.createElement("div");
         frame.className = "image-frame";
-        frame.innerHTML = `<img src="${item.processedImage}" alt="${escapeHtml(item.label)}" loading="lazy" />`;
+        frame.innerHTML = `<img src="${imgs[0] || ""}" alt="${escapeHtml(item.label)}" loading="lazy" />`;
 
         const badges = document.createElement("div");
         badges.className = "card-badges";
         if (item.pinned) badges.innerHTML += `<span class="badge pin">PIN</span>`;
         if (item.isWishlist) badges.innerHTML += `<span class="badge wish">WISH</span>`;
         if (item.favorite) badges.innerHTML += `<span class="badge">★</span>`;
-        if (itemHasColorSet(item)) badges.innerHTML += `<span class="badge color-dot" style="background:${item.colorHex};" title="${escapeHtml(item.colorName || item.colorHex)}"></span>`;
+        if (itemHasColorSet(item)) badges.innerHTML += `<span class="badge color-dot" style="background:${item.colorHex};"></span>`;
+        if (imgs.length > 1) badges.innerHTML += `<span class="badge multi-count" data-persp-counter>1/${imgs.length}</span>`;
         frame.appendChild(badges);
 
         const qa = document.createElement("div");
@@ -2680,12 +2781,39 @@
         qa.appendChild(favBtn); qa.appendChild(pinBtn); qa.appendChild(wearBtn);
         frame.appendChild(qa);
 
+        // Perspective nav arrows on card
+        if (imgs.length > 1) {
+          const pnav = document.createElement("div");
+          pnav.className = "card-persp-nav";
+          const leftBtn = document.createElement("button");
+          leftBtn.className = "persp-arrow"; leftBtn.textContent = "‹";
+          const rightBtn = document.createElement("button");
+          rightBtn.className = "persp-arrow"; rightBtn.textContent = "›";
+
+          function setCardImg(delta) {
+            const cur = Number(card.dataset.imgIdx || 0);
+            const next = (cur + delta + imgs.length) % imgs.length;
+            card.dataset.imgIdx = next;
+            const imgEl = frame.querySelector("img");
+            if (imgEl) imgEl.src = imgs[next];
+            const counter = frame.querySelector("[data-persp-counter]");
+            if (counter) counter.textContent = `${next + 1}/${imgs.length}`;
+          }
+          leftBtn.addEventListener("click", e => { e.stopPropagation(); setCardImg(-1); });
+          rightBtn.addEventListener("click", e => { e.stopPropagation(); setCardImg(1); });
+          pnav.appendChild(leftBtn); pnav.appendChild(rightBtn);
+          frame.appendChild(pnav);
+        }
+
         const check = document.createElement("div");
         check.className = "select-check";
         check.textContent = selectedIds.has(item.id) ? "✓" : "";
         frame.appendChild(check);
 
-        frame.addEventListener("click", () => bulkMode ? toggleSelectItem(item.id) : openModal(item.id));
+        frame.addEventListener("click", () => {
+          if (bulkMode) toggleSelectItem(item.id);
+          else openModal(item.id, Number(card.dataset.imgIdx || 0));
+        });
 
         const meta = document.createElement("div");
         meta.className = "meta";
@@ -2726,7 +2854,7 @@
       board.className = "outfit-board" + (o.blackBoard ? " black-board" : "");
       const picked = (o.itemIds || []).map(id => items.find(it => it.id === id)).filter(Boolean).slice(0, 6);
       if (!picked.length) board.innerHTML = `<div style="grid-column:1/-1;color:#888;font-size:10px;">NO ITEMS</div>`;
-      else picked.forEach(it => { const img = document.createElement("img"); img.src = it.processedImage; board.appendChild(img); });
+      else picked.forEach(it => { const img = document.createElement("img"); img.src = getItemImages(it)[0] || ""; board.appendChild(img); });
       const title = document.createElement("div"); title.className = "outfit-title"; title.textContent = o.name || "UNTITLED OUTFIT";
       const sub = document.createElement("div"); sub.className = "outfit-sub"; sub.textContent = `${o.occasion ? o.occasion + " · " : ""}${picked.length} ITEMS`;
       const actions = document.createElement("div"); actions.className = "outfit-actions";
@@ -2744,6 +2872,513 @@
     });
   }
 
+  /* =========================================================
+     SIMULATION STUDIO (3 STATIC MODEL PHOTOS + WISHLIST)
+     ========================================================= */
+  const simImgCache = new Map();
+  async function getSimImage(dataUrl) {
+    if (!dataUrl) return null;
+    if (simImgCache.has(dataUrl)) return simImgCache.get(dataUrl);
+    try {
+      const img = await loadImageFromDataUrl(dataUrl);
+      simImgCache.set(dataUrl, img);
+      return img;
+    } catch { return null; }
+  }
+
+  function renderStaticSlots() {
+    staticSlotsRow.innerHTML = "";
+    for (let slot = 0; slot < 3; slot++) {
+      const model = staticModels.find(m => Number(m.slot) === slot);
+      const div = document.createElement("div");
+      div.className = "static-slot" + (activeStaticSlot === slot ? " active" : "");
+
+      if (model && model.image) {
+        div.innerHTML = `<img src="${model.image}" alt="Static model ${slot + 1}" />`;
+      } else {
+        div.innerHTML = `<div class="static-slot-empty">SLOT ${slot + 1}<br/>TAP TO UPLOAD<br/>STATIC PHOTO</div>`;
+      }
+
+      const lbl = document.createElement("div");
+      lbl.className = "static-slot-label";
+      lbl.textContent = `MODEL ${slot + 1}`;
+      div.appendChild(lbl);
+
+      const acts = document.createElement("div");
+      acts.className = "static-slot-actions";
+
+      const upBtn = document.createElement("button");
+      upBtn.className = "slot-mini-btn";
+      upBtn.textContent = model && model.image ? "CHANGE" : "UPLOAD";
+      upBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        activeStaticSlot = slot;
+        staticModelInput.click();
+      });
+
+      acts.appendChild(upBtn);
+
+      if (model && model.image) {
+        const rmBtn = document.createElement("button");
+        rmBtn.className = "slot-mini-btn";
+        rmBtn.textContent = "✕";
+        rmBtn.addEventListener("click", async e => {
+          e.stopPropagation();
+          await dbDelete(STORE_SIMMODELS, slot);
+          staticModels = staticModels.filter(m => Number(m.slot) !== slot);
+          renderSimulation();
+          triggerSync(800);
+        });
+        acts.appendChild(rmBtn);
+      }
+
+      div.appendChild(acts);
+      div.addEventListener("click", () => {
+        activeStaticSlot = slot;
+        renderStaticSlots();
+        renderSimCanvas();
+      });
+
+      staticSlotsRow.appendChild(div);
+    }
+  }
+
+  function getSimCategoryFilteredItems() {
+    let list = items.slice();
+    if (simSourceMode === "wishlist") list = list.filter(it => it.isWishlist);
+    if (simCatFilter !== "ALL") list = list.filter(it => normalizeCategory(it.category) === simCatFilter);
+    return list.sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+  }
+
+  function renderSimWishlistPicker() {
+    simWishlistGrid.innerHTML = "";
+    const list = getSimCategoryFilteredItems();
+    if (!list.length) {
+      simWishlistGrid.innerHTML = `<div style="grid-column:1/-1;padding:16px;text-align:center;font-size:11px;color:var(--dim);">
+        ${simSourceMode === "wishlist" ? "NO WISHLIST ITEMS YET. MARK ITEMS AS ♡ WISHLIST OR UPLOAD ONE." : "NO ITEMS IN THIS CATEGORY."}
+      </div>`;
+      return;
+    }
+    list.forEach(it => {
+      const imgs = getItemImages(it);
+      const card = document.createElement("div");
+      card.className = "wishlist-card";
+      card.innerHTML = `
+        <img src="${imgs[0] || ""}" alt="${escapeHtml(it.label)}" />
+        <div class="wishlist-card-name">${escapeHtml(it.label || "UNTITLED")}</div>
+        <div class="wishlist-card-sub">${escapeHtml(normalizeCategory(it.category))} ${it.isWishlist ? "· ♡ WISH" : ""}</div>
+        <div class="wishlist-card-btns">
+          <button class="wishlist-try-btn">+ TRY ON</button>
+          <button class="wishlist-wish-toggle">${it.isWishlist ? "WISH ✓" : "WISH"}</button>
+        </div>
+      `;
+      card.querySelector(".wishlist-try-btn").addEventListener("click", () => addWishlistItemToSimulation(it));
+      card.querySelector(".wishlist-wish-toggle").addEventListener("click", async () => {
+        it.isWishlist = !it.isWishlist;
+        it.updatedAt = Date.now();
+        await dbPut(STORE_ITEMS, it);
+        renderSimWishlistPicker();
+        renderAll();
+        triggerSync(600);
+      });
+      simWishlistGrid.appendChild(card);
+    });
+  }
+
+  function inferZoneForItem(it) {
+    const cat = normalizeCategory(it.category);
+    const lbl = String(it.label || "").toLowerCase();
+    if (cat === "FOOTWEAR" || lbl.includes("shoe") || lbl.includes("boot") || lbl.includes("sneaker")) return "FEET";
+    if (lbl.includes("cap") || lbl.includes("hat") || lbl.includes("beanie")) return "HEAD";
+    if (cat === "ACCESSORIES") return "ACCESSORY";
+    if (cat === "GADGETS") return "TORSO";
+    if (cat === "CLOTHES") {
+      if (lbl.includes("pant") || lbl.includes("trouser") || lbl.includes("jean") || lbl.includes("short") || lbl.includes("bottom")) return "BOTTOM";
+      return "TORSO";
+    }
+    return "AUTO";
+  }
+
+  function applyZoneToLayer(layer, zone) {
+    layer.zone = zone;
+    const W = simCanvas.width, H = simCanvas.height;
+    if (zone === "TORSO") {
+      layer.x = W * 0.5; layer.y = H * 0.38; layer.scale = 0.56;
+    } else if (zone === "BOTTOM") {
+      layer.x = W * 0.5; layer.y = H * 0.64; layer.scale = 0.58;
+    } else if (zone === "FEET") {
+      layer.x = W * 0.5; layer.y = H * 0.88; layer.scale = 0.28;
+    } else if (zone === "HEAD") {
+      layer.x = W * 0.5; layer.y = H * 0.13; layer.scale = 0.20;
+    } else if (zone === "ACCESSORY") {
+      layer.x = W * 0.68; layer.y = H * 0.42; layer.scale = 0.22;
+    }
+  }
+
+  function addWishlistItemToSimulation(it) {
+    if (!it) return;
+    const imgs = getItemImages(it);
+    if (!imgs.length) { showToast("NO IMAGE ON ITEM"); return; }
+    const layer = {
+      layerId: generateId(),
+      itemId: it.id,
+      label: it.label || "ITEM",
+      category: normalizeCategory(it.category),
+      image: imgs[0],
+      x: simCanvas.width * 0.5,
+      y: simCanvas.height * 0.42,
+      scale: 0.55,
+      rotate: 0,
+      opacity: 100,
+      brightness: 100,
+      flip: false,
+      blendMode: "source-over",
+      zone: "AUTO"
+    };
+    const zone = inferZoneForItem(it);
+    if (zone !== "AUTO") applyZoneToLayer(layer, zone);
+    simLayers.push(layer);
+    activeSimLayerId = layer.layerId;
+    renderSimulation();
+    showToast(`ADDED ${layer.label} TO MODEL`);
+  }
+
+  function getActiveSimLayer() {
+    return simLayers.find(l => l.layerId === activeSimLayerId) || null;
+  }
+
+  function syncSimSlidersFromActive() {
+    const l = getActiveSimLayer();
+    const disabled = !l;
+    document.getElementById("simScaleRange").disabled = disabled;
+    document.getElementById("simRotRange").disabled = disabled;
+    document.getElementById("simXRange").disabled = disabled;
+    document.getElementById("simYRange").disabled = disabled;
+    document.getElementById("simOpacityRange").disabled = disabled;
+    document.getElementById("simBrightRange").disabled = disabled;
+
+    if (!l) {
+      document.getElementById("simScaleVal").textContent = "—";
+      document.getElementById("simRotVal").textContent = "—";
+      document.getElementById("simXVal").textContent = "—";
+      document.getElementById("simYVal").textContent = "—";
+      document.getElementById("simOpacityVal").textContent = "—";
+      document.getElementById("simBrightVal").textContent = "—";
+      return;
+    }
+    document.getElementById("simScaleRange").value = l.scale;
+    document.getElementById("simScaleVal").textContent = Number(l.scale).toFixed(2);
+    document.getElementById("simRotRange").value = l.rotate;
+    document.getElementById("simRotVal").textContent = Math.round(l.rotate) + "°";
+    document.getElementById("simXRange").value = Math.round(l.x - simCanvas.width / 2);
+    document.getElementById("simXVal").textContent = Math.round(l.x);
+    document.getElementById("simYRange").value = Math.round(l.y - simCanvas.height / 2);
+    document.getElementById("simYVal").textContent = Math.round(l.y);
+    document.getElementById("simOpacityRange").value = l.opacity;
+    document.getElementById("simOpacityVal").textContent = Math.round(l.opacity) + "%";
+    document.getElementById("simBrightRange").value = l.brightness;
+    document.getElementById("simBrightVal").textContent = Math.round(l.brightness) + "%";
+
+    document.querySelectorAll("#simZoneBtns .zone-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.zone === l.zone);
+    });
+  }
+
+  function renderSimLayersList() {
+    simLayerList.innerHTML = "";
+    if (!simLayers.length) {
+      simLayerList.innerHTML = `<div style="font-size:10px;color:var(--dim);padding:6px;">NO WISHLIST ITEMS LAYERED YET.</div>`;
+      return;
+    }
+    simLayers.forEach(l => {
+      const row = document.createElement("div");
+      row.className = "sim-layer-row" + (l.layerId === activeSimLayerId ? " active" : "");
+      row.innerHTML = `
+        <img class="sim-layer-thumb" src="${l.image}" alt="" />
+        <div class="sim-layer-name">${escapeHtml(l.label)}<div class="sim-layer-zone">${escapeHtml(l.category)} · ${escapeHtml(l.zone)}</div></div>
+        <button class="queue-remove" type="button" title="Remove">✕</button>
+      `;
+      row.addEventListener("click", () => {
+        activeSimLayerId = l.layerId;
+        renderSimLayersList();
+        syncSimSlidersFromActive();
+        renderSimCanvas();
+      });
+      row.querySelector(".queue-remove").addEventListener("click", e => {
+        e.stopPropagation();
+        simLayers = simLayers.filter(x => x.layerId !== l.layerId);
+        if (activeSimLayerId === l.layerId) activeSimLayerId = simLayers.length ? simLayers[simLayers.length - 1].layerId : null;
+        renderSimLayersList();
+        syncSimSlidersFromActive();
+        renderSimCanvas();
+      });
+      simLayerList.appendChild(row);
+    });
+  }
+
+  async function renderSimCanvas() {
+    const ctx = simCanvas.getContext("2d");
+    ctx.clearRect(0, 0, simCanvas.width, simCanvas.height);
+    const baseModel = staticModels.find(m => Number(m.slot) === activeStaticSlot) || staticModels[0];
+
+    if (!baseModel || !baseModel.image) {
+      simEmptyStage.style.display = "flex";
+      ctx.fillStyle = "#0a0a0a";
+      ctx.fillRect(0, 0, simCanvas.width, simCanvas.height);
+      return;
+    }
+    simEmptyStage.style.display = "none";
+
+    const baseImg = await getSimImage(baseModel.image);
+    if (!baseImg) return;
+
+    // Cover-fit static model photo into canvas
+    const ratio = Math.max(simCanvas.width / baseImg.width, simCanvas.height / baseImg.height);
+    const bw = baseImg.width * ratio, bh = baseImg.height * ratio;
+    ctx.drawImage(baseImg, (simCanvas.width - bw) / 2, (simCanvas.height - bh) / 2, bw, bh);
+
+    // Draw overlay layers
+    for (const l of simLayers) {
+      const img = await getSimImage(l.image);
+      if (!img) continue;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0.05, Math.min(1, l.opacity / 100));
+      ctx.globalCompositeOperation = l.blendMode || "source-over";
+      ctx.filter = `brightness(${l.brightness || 100}%) contrast(105%)`;
+      ctx.translate(l.x, l.y);
+      ctx.rotate((l.rotate * Math.PI) / 180);
+      const targetSize = Math.min(simCanvas.width, simCanvas.height) * l.scale;
+      const scaleFit = Math.min(targetSize / img.width, targetSize / img.height);
+      const dw = img.width * scaleFit, dh = img.height * scaleFit;
+      if (l.flip) ctx.scale(-1, 1);
+      ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+
+      // Selection frame
+      if (l.layerId === activeSimLayerId) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,0.85)";
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 2;
+        const boxSize = Math.min(simCanvas.width, simCanvas.height) * l.scale;
+        ctx.strokeRect(l.x - boxSize / 2, l.y - boxSize / 2, boxSize, boxSize);
+        ctx.restore();
+      }
+    }
+  }
+
+  function renderSimulation() {
+    renderStaticSlots();
+    renderSimWishlistPicker();
+    renderSimLayersList();
+    syncSimSlidersFromActive();
+    renderSimCanvas();
+  }
+
+  function hitTestSimLayer(px, py) {
+    for (let i = simLayers.length - 1; i >= 0; i--) {
+      const l = simLayers[i];
+      const box = Math.min(simCanvas.width, simCanvas.height) * l.scale;
+      if (Math.abs(px - l.x) <= box / 2 && Math.abs(py - l.y) <= box / 2) return l;
+    }
+    return null;
+  }
+
+  function getCanvasPointerPos(e) {
+    const rect = simCanvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: ((clientX - rect.left) / rect.width) * simCanvas.width,
+      y: ((clientY - rect.top) / rect.height) * simCanvas.height
+    };
+  }
+
+  simCanvas.addEventListener("pointerdown", e => {
+    const p = getCanvasPointerPos(e);
+    const hit = hitTestSimLayer(p.x, p.y);
+    if (hit) {
+      activeSimLayerId = hit.layerId;
+      simDragging = true;
+      simDragOffsetX = p.x - hit.x;
+      simDragOffsetY = p.y - hit.y;
+      renderSimLayersList();
+      syncSimSlidersFromActive();
+      renderSimCanvas();
+      try { simCanvas.setPointerCapture(e.pointerId); } catch {}
+    }
+  });
+
+  simCanvas.addEventListener("pointermove", e => {
+    if (!simDragging) return;
+    const l = getActiveSimLayer();
+    if (!l) return;
+    const p = getCanvasPointerPos(e);
+    l.x = Math.max(0, Math.min(simCanvas.width, p.x - simDragOffsetX));
+    l.y = Math.max(0, Math.min(simCanvas.height, p.y - simDragOffsetY));
+    syncSimSlidersFromActive();
+    renderSimCanvas();
+  });
+
+  simCanvas.addEventListener("pointerup", () => { simDragging = false; });
+  simCanvas.addEventListener("pointercancel", () => { simDragging = false; });
+
+  /* SLIDERS & CONTROLS FOR SIMULATION */
+  document.getElementById("simScaleRange").addEventListener("input", e => {
+    const l = getActiveSimLayer(); if (!l) return;
+    l.scale = Number(e.target.value);
+    document.getElementById("simScaleVal").textContent = l.scale.toFixed(2);
+    renderSimCanvas();
+  });
+  document.getElementById("simRotRange").addEventListener("input", e => {
+    const l = getActiveSimLayer(); if (!l) return;
+    l.rotate = Number(e.target.value);
+    document.getElementById("simRotVal").textContent = Math.round(l.rotate) + "°";
+    renderSimCanvas();
+  });
+  document.getElementById("simXRange").addEventListener("input", e => {
+    const l = getActiveSimLayer(); if (!l) return;
+    l.x = simCanvas.width / 2 + Number(e.target.value);
+    document.getElementById("simXVal").textContent = Math.round(l.x);
+    renderSimCanvas();
+  });
+  document.getElementById("simYRange").addEventListener("input", e => {
+    const l = getActiveSimLayer(); if (!l) return;
+    l.y = simCanvas.height / 2 + Number(e.target.value);
+    document.getElementById("simYVal").textContent = Math.round(l.y);
+    renderSimCanvas();
+  });
+  document.getElementById("simOpacityRange").addEventListener("input", e => {
+    const l = getActiveSimLayer(); if (!l) return;
+    l.opacity = Number(e.target.value);
+    document.getElementById("simOpacityVal").textContent = Math.round(l.opacity) + "%";
+    renderSimCanvas();
+  });
+  document.getElementById("simBrightRange").addEventListener("input", e => {
+    const l = getActiveSimLayer(); if (!l) return;
+    l.brightness = Number(e.target.value);
+    document.getElementById("simBrightVal").textContent = Math.round(l.brightness) + "%";
+    renderSimCanvas();
+  });
+
+  document.querySelectorAll("#simZoneBtns .zone-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const l = getActiveSimLayer();
+      if (!l) { showToast("SELECT A LAYER FIRST"); return; }
+      const zone = btn.dataset.zone;
+      if (zone === "AUTO") {
+        const auto = inferZoneForItem({ category: l.category, label: l.label });
+        applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto);
+      } else {
+        applyZoneToLayer(l, zone);
+      }
+      syncSimSlidersFromActive();
+      renderSimCanvas();
+    });
+  });
+
+  document.getElementById("simFlipBtn").addEventListener("click", () => {
+    const l = getActiveSimLayer(); if (!l) return;
+    l.flip = !l.flip; renderSimCanvas();
+  });
+  document.getElementById("simForwardBtn").addEventListener("click", () => {
+    const l = getActiveSimLayer(); if (!l) return;
+    const idx = simLayers.findIndex(x => x.layerId === l.layerId);
+    if (idx >= 0 && idx < simLayers.length - 1) {
+      simLayers.splice(idx, 1); simLayers.push(l);
+      renderSimLayersList(); renderSimCanvas();
+    }
+  });
+  document.getElementById("simBackBtn").addEventListener("click", () => {
+    const l = getActiveSimLayer(); if (!l) return;
+    const idx = simLayers.findIndex(x => x.layerId === l.layerId);
+    if (idx > 0) {
+      simLayers.splice(idx, 1); simLayers.unshift(l);
+      renderSimLayersList(); renderSimCanvas();
+    }
+  });
+  document.getElementById("simRemoveLayerBtn").addEventListener("click", () => {
+    const l = getActiveSimLayer(); if (!l) return;
+    simLayers = simLayers.filter(x => x.layerId !== l.layerId);
+    activeSimLayerId = simLayers.length ? simLayers[simLayers.length - 1].layerId : null;
+    renderSimLayersList(); syncSimSlidersFromActive(); renderSimCanvas();
+  });
+  document.getElementById("simAiRecutLayerBtn").addEventListener("click", async () => {
+    const l = getActiveSimLayer();
+    if (!l) { showToast("SELECT A LAYER FIRST"); return; }
+    const item = items.find(x => x.id === l.itemId);
+    if (!item) { showToast("ORIGINAL ITEM NOT FOUND"); return; }
+    processingBar.classList.add("active");
+    processingText.textContent = "AI RE-CUTTING LAYER...";
+    try {
+      const src = item.originalImage || getItemImages(item)[0];
+      const blob = dataUrlToBlob(src);
+      const outSize = 640;
+      const newProcessed = await runCutoutEngine(blob, "ai", 44, { zoom: 1, x: 0, y: 0, rotate: 0 }, outSize);
+      item.images = getItemImages(item);
+      if (item.images.length === 1) item.images[0] = newProcessed;
+      else item.images[item.images.length - 1] = newProcessed;
+      syncPrimaryImage(item);
+      item.updatedAt = Date.now();
+      await dbPut(STORE_ITEMS, item);
+      l.image = newProcessed;
+      renderSimulation();
+      renderAll();
+      showToast("AI CUTOUT UPDATED FOR LAYER");
+      triggerSync(700);
+    } catch (e) { showToast("AI CUTOUT FAILED"); }
+    processingBar.classList.remove("active");
+  });
+
+  document.getElementById("exportSimPngBtn").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = simCanvas.toDataURL("image/png");
+    a.download = `d4rkm4tt4-simulation-${Date.now()}.png`;
+    a.click();
+    showToast("SIMULATION EXPORTED");
+  });
+
+  // Static model upload
+  staticModelInput.addEventListener("change", async e => {
+    const file = e.target.files && e.target.files[0];
+    staticModelInput.value = "";
+    if (!file) return;
+    processingBar.classList.add("active");
+    processingText.textContent = "SAVING STATIC MODEL PHOTO...";
+    try {
+      const dataUrl = await fileToDownscaledDataUrl(file, 1200, "image/jpeg", 0.88);
+      const modelObj = { slot: activeStaticSlot, name: `MODEL ${activeStaticSlot + 1}`, image: dataUrl };
+      await dbPut(STORE_SIMMODELS, modelObj);
+      staticModels = staticModels.filter(m => Number(m.slot) !== activeStaticSlot);
+      staticModels.push(modelObj);
+      renderSimulation();
+      showToast(`MODEL ${activeStaticSlot + 1} SAVED`);
+      triggerSync(800);
+    } catch (err) { showToast("STATIC MODEL UPLOAD FAILED"); }
+    processingBar.classList.remove("active");
+  });
+
+  document.querySelectorAll("#simSourceRow .filter-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      simSourceMode = btn.dataset.src;
+      document.querySelectorAll("#simSourceRow .filter-chip").forEach(b => b.classList.toggle("active", b === btn));
+      renderSimWishlistPicker();
+    });
+  });
+  document.querySelectorAll("#simCategoryRow .filter-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      simCatFilter = btn.dataset.cat;
+      document.querySelectorAll("#simCategoryRow .filter-chip").forEach(b => b.classList.toggle("active", b === btn));
+      renderSimWishlistPicker();
+    });
+  });
+
+  document.getElementById("simQuickWishlistUploadBtn").addEventListener("click", () => {
+    forceWishlistOnUpload = true;
+    openUploadModal();
+  });
+
+  /* RENDER ALL & VIEW SWITCH */
   function renderAll() {
     updateFilterBadge();
     renderCategoryBar();
@@ -2751,13 +3386,28 @@
     if (currentView === "lookbook") {
       catalogEl.classList.add("hidden");
       listViewEl.classList.remove("active");
+      simulationViewEl.classList.remove("active");
       lookbookViewEl.classList.add("active");
       renderLookbook();
+    } else if (currentView === "simulation") {
+      catalogEl.classList.add("hidden");
+      listViewEl.classList.remove("active");
+      lookbookViewEl.classList.remove("active");
+      simulationViewEl.classList.add("active");
+      renderSimulation();
     } else {
       lookbookViewEl.classList.remove("active");
+      simulationViewEl.classList.remove("active");
       renderCatalog();
     }
     updateBulkBar();
+  }
+
+  function setView(v) {
+    currentView = v;
+    document.getElementById("lookbookNav").classList.toggle("active", v === "lookbook");
+    document.getElementById("simulationNav").classList.toggle("active", v === "simulation");
+    renderAll();
   }
 
   /* BULK */
@@ -2861,7 +3511,7 @@
     customCatInput.value = "";
     uploadModalBackdrop.classList.add("open");
   }
-  function closeUploadModal() { uploadModalBackdrop.classList.remove("open"); }
+  function closeUploadModal() { uploadModalBackdrop.classList.remove("open"); forceWishlistOnUpload = false; }
 
   async function processUploadQueue() {
     if (!uploadQueue.length) { showToast("SELECT AT LEAST 1 PHOTO"); return; }
@@ -2869,6 +3519,8 @@
     const cat = normalizeCategory(pendingUploadCategory);
     const engine = pendingUploadEngine;
     const outSize = Number(localStorage.getItem(LS_COMP) || 640);
+    const wishFlag = forceWishlistOnUpload;
+    forceWishlistOnUpload = false;
     uploadQueue = [];
     uploadModalBackdrop.classList.remove("open");
     processingBar.classList.add("active");
@@ -2887,8 +3539,9 @@
           id: generateId(), label: cleanFileName(file.name), brand: "", category: cat,
           size: "", colorName: "", colorHex: "#808080", colorSet: false,
           price: "", currency: "GBP", currentValue: "", purchaseDate: "", condition: "NEW",
-          location: "", tags: [], notes: "", favorite: false, pinned: false, isWishlist: false,
-          wearCount: 0, lastWorn: null, processedImage: processed, originalImage: originalDataUrl,
+          location: "", tags: [], notes: "", favorite: false, pinned: false, isWishlist: wishFlag,
+          wearCount: 0, lastWorn: null,
+          images: [processed], processedImage: processed, originalImage: originalDataUrl,
           engineUsed: engine, tolerance: 44, framing, createdAt: now, updatedAt: now
         };
         await dbPut(STORE_ITEMS, item);
@@ -2899,11 +3552,12 @@
     }
     processingBar.classList.remove("active");
     renderAll();
+    if (currentView === "simulation") renderSimulation();
     if (addedCount > 0) { showToast(`ADDED ${addedCount} ITEM(S) TO ${cat}`); triggerSync(800); }
     else showToast("UPLOAD FAILED");
   }
 
-  /* ITEM MODAL */
+  /* ITEM MODAL & MULTI-PERSPECTIVE */
   function populateEditCategories(selectedCat) {
     const cats = getAvailableCategories();
     const normalizedSelected = normalizeCategory(selectedCat);
@@ -2931,6 +3585,43 @@
     const last = editDraft.lastWorn ? new Date(editDraft.lastWorn).toLocaleDateString() : "NEVER";
     wearStatsText.textContent = `WORN ${wears} TIME${wears === 1 ? "" : "S"} · LAST: ${last}${cpw ? ` · COST/WEAR: ${formatMoney(cpw, editDraft.currency || "GBP")}` : ""}`;
   }
+  function renderPerspectiveStrip() {
+    perspectiveStrip.innerHTML = "";
+    if (!editDraft) return;
+    const imgs = getItemImages(editDraft);
+    imgs.forEach((url, idx) => {
+      const wrap = document.createElement("div");
+      wrap.className = "persp-thumb-wrap" + (idx === editPerspectiveIndex ? " active" : "");
+      wrap.innerHTML = `<img src="${url}" alt="View ${idx + 1}" /><span class="persp-thumb-index">${idx === 0 ? "COVER" : "VIEW " + (idx + 1)}</span>`;
+      if (idx > 0) {
+        const rm = document.createElement("button");
+        rm.type = "button"; rm.className = "persp-thumb-remove"; rm.textContent = "✕";
+        rm.addEventListener("click", e => {
+          e.stopPropagation();
+          const list = getItemImages(editDraft);
+          list.splice(idx, 1);
+          editDraft.images = list;
+          syncPrimaryImage(editDraft);
+          editPerspectiveIndex = Math.max(0, Math.min(editPerspectiveIndex, list.length - 1));
+          modalImage.src = getItemImages(editDraft)[editPerspectiveIndex] || "";
+          renderPerspectiveStrip();
+          showToast("PERSPECTIVE REMOVED");
+        });
+        wrap.appendChild(rm);
+      }
+      wrap.addEventListener("click", () => {
+        editPerspectiveIndex = idx;
+        const activeUrl = getItemImages(editDraft)[idx];
+        if (activeUrl) {
+          editBaseCutoutDataUrl = activeUrl;
+          modalImage.src = activeUrl;
+        }
+        renderPerspectiveStrip();
+      });
+      perspectiveStrip.appendChild(wrap);
+    });
+  }
+
   function updateDraftFromForm() {
     if (!editDraft) return;
     editDraft.label = editLabel.value.trim() || "UNTITLED ITEM";
@@ -2938,11 +3629,9 @@
     editDraft.category = normalizeCategory(editCategory.value);
     editDraft.size = editSize.value.trim();
     editDraft.condition = editCondition.value;
-    const newHex = editColorHex.value;
-    const newName = editColorName.value.trim();
+    const newHex = editColorHex.value, newName = editColorName.value.trim();
     if (newHex !== editDraft.colorHex || newName !== (editDraft.colorName || "")) editDraft.colorSet = true;
-    editDraft.colorHex = newHex;
-    editDraft.colorName = newName;
+    editDraft.colorHex = newHex; editDraft.colorName = newName;
     editDraft.price = editPrice.value === "" ? "" : Number(editPrice.value);
     editDraft.currency = editCurrency.value;
     editDraft.currentValue = editCurrentValue.value === "" ? "" : Number(editCurrentValue.value);
@@ -2951,6 +3640,7 @@
     editDraft.notes = editNotes.value.trim();
     editDraft.tags = editTags.slice();
   }
+
   function populateItemForm(it) {
     editLabel.value = it.label || "";
     editBrand.value = it.brand || "";
@@ -2966,21 +3656,26 @@
     editLocation.value = it.location || "";
     editNotes.value = it.notes || "";
     editTags = Array.isArray(it.tags) ? it.tags.slice() : [];
-    renderTagsUI();
-    updateWearStatsUI();
+    renderTagsUI(); updateWearStatsUI();
     document.getElementById("toggleOwnedBtn").textContent = it.isWishlist ? "WISHLIST" : "OWNED";
+    document.getElementById("toggleWishlistBtn").textContent = it.isWishlist ? "♡ WISHLIST ON" : "♡ WISHLIST";
     document.getElementById("toggleFavBtn").textContent = it.favorite ? "★ FAV ON" : "★ FAV";
     document.getElementById("togglePinBtn").textContent = it.pinned ? "📌 PIN ON" : "📌 PIN";
   }
 
-  function openModal(id) {
+  function openModal(id, startPerspective = 0) {
     const item = items.find(x => x.id === id);
     if (!item) return;
+    const imgs = getItemImages(item);
+    item.images = imgs; item.processedImage = imgs[0] || "";
     currentEditItem = item;
     editDraft = JSON.parse(JSON.stringify(item));
-    editBaseCutoutDataUrl = item.processedImage;
+    editDraft.images = imgs.slice();
+    editPerspectiveIndex = Math.max(0, Math.min(startPerspective, imgs.length - 1));
+    editBaseCutoutDataUrl = imgs[editPerspectiveIndex] || imgs[0] || "";
     editUndoStack = []; editRedoStack = []; editBrushMode = "erase";
-    modalImage.src = editDraft.processedImage;
+
+    modalImage.src = editBaseCutoutDataUrl;
     modalImage.style.display = "block";
     studioCanvas.style.display = "none";
     modalPreview.classList.remove("brush-active", "hud-active");
@@ -2989,6 +3684,7 @@
     document.getElementById("tabDetailsBtn").classList.add("active");
     document.getElementById("tabStudioBtn").classList.remove("active");
     populateItemForm(editDraft);
+    renderPerspectiveStrip();
 
     const fr = editDraft.framing || { zoom: 1, x: 0, y: 0, rotate: 0 };
     document.getElementById("frameZoomRange").value = fr.zoom || 1;
@@ -3004,6 +3700,48 @@
     modalBackdrop.classList.add("open");
   }
   function closeModal() { modalBackdrop.classList.remove("open"); currentEditItem = null; editDraft = null; }
+
+  // Add extra perspective photos to the SAME card
+  document.getElementById("addPerspectiveBtn").addEventListener("click", () => perspectiveInput.click());
+  perspectiveInput.addEventListener("change", async e => {
+    const files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/"));
+    perspectiveInput.value = "";
+    if (!files.length || !editDraft) return;
+    const engine = editDraft.engineUsed || pendingUploadEngine || "ai";
+    const outSize = Number(localStorage.getItem(LS_COMP) || 640);
+    processingBar.classList.add("active");
+    processingText.textContent = `ADDING ${files.length} PERSPECTIVE(S)...`;
+    try {
+      for (let i = 0; i < files.length; i++) {
+        processingText.textContent = `CUTTING PERSPECTIVE ${i + 1} / ${files.length}...`;
+        const processed = await runCutoutEngine(files[i], engine, 44, { zoom: 1, x: 0, y: 0, rotate: 0 }, outSize);
+        editDraft.images = getItemImages(editDraft);
+        editDraft.images.push(processed);
+        syncPrimaryImage(editDraft);
+      }
+      editPerspectiveIndex = editDraft.images.length - 1;
+      editBaseCutoutDataUrl = editDraft.images[editPerspectiveIndex];
+      modalImage.src = editBaseCutoutDataUrl;
+      renderPerspectiveStrip();
+      showToast(`ADDED ${files.length} PERSPECTIVE(S) — TAP SAVE CHANGES`);
+    } catch (err) { console.error(err); showToast("PERSPECTIVE CUTOUT FAILED"); }
+    processingBar.classList.remove("active");
+  });
+
+  document.getElementById("setCoverPerspBtn").addEventListener("click", () => {
+    if (!editDraft) return;
+    const imgs = getItemImages(editDraft);
+    if (editPerspectiveIndex <= 0 || editPerspectiveIndex >= imgs.length) { showToast("ALREADY COVER OR INVALID"); return; }
+    const [picked] = imgs.splice(editPerspectiveIndex, 1);
+    imgs.unshift(picked);
+    editDraft.images = imgs;
+    syncPrimaryImage(editDraft);
+    editPerspectiveIndex = 0;
+    modalImage.src = imgs[0];
+    renderPerspectiveStrip();
+    showToast("SET AS COVER PERSPECTIVE");
+  });
+
   async function openStudioTab() {
     detailsPanel.style.display = "none"; studioPanel.style.display = "block";
     modalImage.style.display = "none"; studioCanvas.style.display = "block";
@@ -3012,16 +3750,26 @@
     await loadCanvasFromCurrentImage();
   }
   function openDetailsTab() {
-    if (studioCanvas.style.display !== "none") editDraft.processedImage = studioCanvas.toDataURL("image/jpeg", 0.88);
+    if (studioCanvas.style.display !== "none") {
+      const updated = studioCanvas.toDataURL("image/jpeg", 0.88);
+      editDraft.images = getItemImages(editDraft);
+      if (editDraft.images.length === 0) editDraft.images.push(updated);
+      else editDraft.images[editPerspectiveIndex] = updated;
+      syncPrimaryImage(editDraft);
+      editBaseCutoutDataUrl = updated;
+    }
     detailsPanel.style.display = "block"; studioPanel.style.display = "none";
     studioCanvas.style.display = "none"; modalImage.style.display = "block";
-    modalImage.src = editDraft.processedImage;
+    modalImage.src = editDraft.images[editPerspectiveIndex] || editDraft.processedImage;
     document.getElementById("tabDetailsBtn").classList.add("active");
     document.getElementById("tabStudioBtn").classList.remove("active");
   }
   async function loadCanvasFromCurrentImage() {
     if (!editDraft) return;
-    const img = await loadImageFromDataUrl(editDraft.processedImage);
+    const imgs = getItemImages(editDraft);
+    const activeUrl = imgs[editPerspectiveIndex] || imgs[0];
+    if (!activeUrl) return;
+    const img = await loadImageFromDataUrl(activeUrl);
     const size = 640; studioCanvas.width = size; studioCanvas.height = size;
     const ctx = studioCanvas.getContext("2d", { willReadFrequently: true });
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
@@ -3094,11 +3842,15 @@
         rotate: Number(document.getElementById("frameRotRange").value || 0)
       };
       const newProcessed = await runCutoutEngine(sourceBlob, engine, tol, framing, outSize);
-      editDraft.processedImage = newProcessed;
+      editDraft.images = getItemImages(editDraft);
+      if (editDraft.images.length === 0) editDraft.images.push(newProcessed);
+      else editDraft.images[editPerspectiveIndex] = newProcessed;
+      syncPrimaryImage(editDraft);
       editDraft.engineUsed = engine; editDraft.tolerance = tol; editDraft.framing = framing;
       editBaseCutoutDataUrl = newProcessed;
       modalImage.src = newProcessed;
       if (studioCanvas.style.display !== "none") await loadCanvasFromCurrentImage();
+      renderPerspectiveStrip();
       showToast(engine === "ai" ? "AI CUTOUT UPDATED" : "FAST CUTOUT UPDATED");
     } catch (err) { console.error(err); showToast("RE-CUT FAILED"); }
     processingBar.classList.remove("active");
@@ -3116,7 +3868,7 @@
     items.forEach(it => {
       const wrap = document.createElement("div");
       wrap.style.cssText = "cursor:pointer;border:1px solid var(--line);padding:4px;background:#fff;position:relative;";
-      const img = document.createElement("img"); img.src = it.processedImage; img.style.cssText = "width:100%;height:64px;object-fit:contain;display:block;";
+      const img = document.createElement("img"); img.src = getItemImages(it)[0] || ""; img.style.cssText = "width:100%;height:64px;object-fit:contain;display:block;";
       const cap = document.createElement("div"); cap.style.cssText = "font-size:8px;color:#333;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;"; cap.textContent = it.label || "ITEM";
       const check = document.createElement("div"); check.style.cssText = "position:absolute;top:4px;right:4px;width:18px;height:18px;background:#fff;border:1px solid #111;color:#111;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;";
       check.textContent = outfitSelectedIds.has(it.id) ? "✓" : "";
@@ -3139,7 +3891,7 @@
     outfitBoardPreview.innerHTML = "";
     const picked = Array.from(outfitSelectedIds).map(id => items.find(it => it.id === id)).filter(Boolean).slice(0, 6);
     if (!picked.length) { outfitBoardPreview.innerHTML = `<div style="grid-column:1/-1;color:#888;font-size:10px;">SELECT ITEMS TO PREVIEW</div>`; return; }
-    picked.forEach(it => { const img = document.createElement("img"); img.src = it.processedImage; outfitBoardPreview.appendChild(img); });
+    picked.forEach(it => { const img = document.createElement("img"); img.src = getItemImages(it)[0] || ""; outfitBoardPreview.appendChild(img); });
   }
   async function exportOutfitBoardPng() {
     const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 900;
@@ -3148,7 +3900,7 @@
     const cols = 3, rows = Math.ceil(Math.max(1, picked.length) / cols);
     const cellW = 1200 / cols, cellH = 900 / Math.max(1, rows);
     for (let i = 0; i < picked.length; i++) {
-      const img = await loadImageFromDataUrl(picked[i].processedImage);
+      const img = await loadImageFromDataUrl(getItemImages(picked[i])[0]);
       const cx = (i % cols) * cellW, cy = Math.floor(i / cols) * cellH, pad = 30;
       const scale = Math.min((cellW - pad * 2) / img.width, (cellH - pad * 2) / img.height);
       ctx.drawImage(img, cx + (cellW - img.width * scale) / 2, cy + (cellH - img.height * scale) / 2, img.width * scale, img.height * scale);
@@ -3183,21 +3935,26 @@
     return new Blob([...localParts, ...centralParts, end], { type: "application/zip" });
   }
   function buildStandaloneShowcaseHtml(list) {
-    const safeItems = list.map(it => ({ label: it.label, brand: it.brand, category: normalizeCategory(it.category), image: it.processedImage }));
+    const safeItems = list.map(it => ({ label: it.label, brand: it.brand, category: normalizeCategory(it.category), image: getItemImages(it)[0] }));
     return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D4RKM4TT4.GUN SHOWCASE</title><style>body{margin:0;background:#000;color:#fff;font-family:Helvetica,Arial,sans-serif;padding:20px;}h1{font-size:14px;letter-spacing:.24em;text-align:center;margin-bottom:20px;}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;}.card{background:#fff;color:#111;padding:8px;text-align:center;}.card img{width:100%;aspect-ratio:1/1;object-fit:contain;}.lbl{font-size:11px;margin-top:6px;}.sub{font-size:9px;color:#666;}</style></head><body><h1>D4RKM4TT4.GUN — SHOWCASE</h1><div class="grid">${safeItems.map(it => `<div class="card"><img src="${it.image}"><div class="lbl">${escapeHtml(it.label || "ITEM")}</div><div class="sub">${escapeHtml(it.brand || "")} ${escapeHtml(it.category)}</div></div>`).join("")}</div></body></html>`;
   }
   async function exportZip() {
     const files = [];
-    const meta = { app: "D4RKM4TT4.GUN", exportedAt: new Date().toISOString(), items: items.map(({ processedImage, originalImage, ...rest }) => rest), outfits };
+    const meta = { app: "D4RKM4TT4.GUN", exportedAt: new Date().toISOString(), items: items.map(({ processedImage, originalImage, images, ...rest }) => rest), outfits };
     files.push({ name: "inventory.json", data: strToU8(JSON.stringify(meta, null, 2)) });
     files.push({ name: "showcase.html", data: strToU8(buildStandaloneShowcaseHtml(items)) });
-    for (const it of items) if (it.processedImage) files.push({ name: `items/img_${it.id}.jpg`, data: new Uint8Array(await dataUrlToBlob(it.processedImage).arrayBuffer()) });
+    for (const it of items) {
+      const imgs = getItemImages(it);
+      for (let idx = 0; idx < imgs.length; idx++) {
+        files.push({ name: `items/img_${it.id}_${idx}.jpg`, data: new Uint8Array(await dataUrlToBlob(imgs[idx]).arrayBuffer()) });
+      }
+    }
     const url = URL.createObjectURL(createZip(files));
     const a = document.createElement("a"); a.href = url; a.download = `d4rkm4tt4-arsenal-archive-${Date.now()}.zip`; a.click(); URL.revokeObjectURL(url);
     showToast("ZIP ARCHIVE EXPORTED");
   }
   function generatePublicShowcaseLink() {
-    const sanitized = items.map(it => ({ id: it.id, label: it.label, brand: it.brand, category: normalizeCategory(it.category), condition: it.condition || "NEW", colorName: it.colorName, size: it.size, tags: it.tags || [], processedImage: it.processedImage }));
+    const sanitized = items.map(it => ({ id: it.id, label: it.label, brand: it.brand, category: normalizeCategory(it.category), condition: it.condition || "NEW", colorName: it.colorName, size: it.size, tags: it.tags || [], processedImage: getItemImages(it)[0] }));
     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify({ showcase: true, items: sanitized }))));
     const url = location.origin + location.pathname + "#showcase=" + b64;
     showcaseLinkOutput.textContent = url;
@@ -3209,7 +3966,7 @@
     showToast("SHOWCASE DOWNLOADED");
   }
   async function exportJsonBackup() {
-    const blob = new Blob([JSON.stringify({ app: "D4RKM4TT4.GUN", exportedAt: new Date().toISOString(), items, outfits }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ app: "D4RKM4TT4.GUN", exportedAt: new Date().toISOString(), items, outfits, staticModels }, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `d4rkm4tt4-backup-${Date.now()}.json`; a.click(); URL.revokeObjectURL(url);
     showToast("JSON BACKUP EXPORTED");
   }
@@ -3218,9 +3975,17 @@
     reader.onload = async () => {
       try {
         const data = JSON.parse(reader.result);
-        for (const it of (data.items || [])) { if (!it.id || !it.processedImage) continue; it.category = normalizeCategory(it.category); await dbPut(STORE_ITEMS, it); }
+        for (const it of (data.items || [])) {
+          if (!it.id) continue;
+          if (!it.images && it.processedImage) it.images = [it.processedImage];
+          syncPrimaryImage(it);
+          if (!it.processedImage) continue;
+          it.category = normalizeCategory(it.category);
+          await dbPut(STORE_ITEMS, it);
+        }
         for (const o of (data.outfits || [])) { if (o.id) await dbPut(STORE_OUTFITS, o); }
-        items = await dbGetAll(STORE_ITEMS); outfits = await dbGetAll(STORE_OUTFITS);
+        for (const m of (data.staticModels || [])) { if (m.slot !== undefined && m.image) await dbPut(STORE_SIMMODELS, m); }
+        items = await dbGetAll(STORE_ITEMS); outfits = await dbGetAll(STORE_OUTFITS); staticModels = await dbGetAll(STORE_SIMMODELS);
         renderAll(); showToast(`IMPORTED ${(data.items || []).length} ITEMS`); triggerSync(800);
       } catch (e) { showToast("INVALID BACKUP FILE"); }
     };
@@ -3263,8 +4028,8 @@
         id: it.id || generateId(), label: it.label || "ITEM", brand: it.brand || "",
         category: normalizeCategory(it.category), condition: it.condition || "NEW",
         colorName: it.colorName || "", size: it.size || "", tags: it.tags || [],
-        processedImage: it.processedImage, createdAt: Date.now(), updatedAt: Date.now(),
-        price: "", currency: "GBP", wearCount: 0
+        images: [it.processedImage], processedImage: it.processedImage,
+        createdAt: Date.now(), updatedAt: Date.now(), price: "", currency: "GBP", wearCount: 0
       }));
       outfits = []; renderAll(); return true;
     } catch (e) { console.error(e); return false; }
@@ -3272,18 +4037,19 @@
 
   /* EVENT BINDINGS */
   fileInput.addEventListener("change", e => { if (e.target.files && e.target.files.length) appendFilesToQueue(e.target.files); fileInput.value = ""; });
-  document.getElementById("brandTrigger").addEventListener("click", () => { currentView = "catalog"; activeCategory = "ALL"; searchQuery = ""; searchInput.value = ""; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-  document.getElementById("homeNav").addEventListener("click", () => { currentView = "catalog"; activeCategory = "ALL"; searchQuery = ""; searchInput.value = ""; searchPanel.classList.remove("open"); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); triggerSync(500); });
+  document.getElementById("brandTrigger").addEventListener("click", () => { setView("catalog"); activeCategory = "ALL"; searchQuery = ""; searchInput.value = ""; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.getElementById("homeNav").addEventListener("click", () => { setView("catalog"); activeCategory = "ALL"; searchQuery = ""; searchInput.value = ""; searchPanel.classList.remove("open"); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); triggerSync(500); });
   document.getElementById("uploadNav").addEventListener("click", () => openUploadModal());
   document.getElementById("searchNav").addEventListener("click", () => { searchPanel.classList.toggle("open"); if (searchPanel.classList.contains("open")) searchInput.focus(); });
   document.getElementById("openSearchBtn").addEventListener("click", () => { searchPanel.classList.toggle("open"); if (searchPanel.classList.contains("open")) searchInput.focus(); });
   document.getElementById("closeSearchBtn").addEventListener("click", () => { searchPanel.classList.remove("open"); searchQuery = ""; searchInput.value = ""; renderAll(); });
   searchInput.addEventListener("input", e => { searchQuery = e.target.value; renderAll(); });
 
-  document.getElementById("lookbookNav").addEventListener("click", () => { currentView = currentView === "lookbook" ? "catalog" : "lookbook"; renderAll(); });
+  document.getElementById("lookbookNav").addEventListener("click", () => setView(currentView === "lookbook" ? "catalog" : "lookbook"));
+  document.getElementById("simulationNav").addEventListener("click", () => setView(currentView === "simulation" ? "catalog" : "simulation"));
   document.getElementById("filterNavBtn").addEventListener("click", openFilterModal);
   document.getElementById("rouletteTopBtn").addEventListener("click", pickRandomItem);
-  document.getElementById("countNav").addEventListener("click", () => { activeCategory = "ALL"; currentView = "catalog"; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.getElementById("countNav").addEventListener("click", () => { activeCategory = "ALL"; setView("catalog"); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   document.querySelectorAll(".view-switcher .mini-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -3329,7 +4095,7 @@
     openModal(filteredItems[(idx + dir + filteredItems.length) % filteredItems.length].id);
   }
 
-  // Swipe
+  // Swipe in modal preview
   let touchStartX = 0, touchStartY = 0;
   modalPreview.addEventListener("touchstart", e => { if (modalPreview.classList.contains("brush-active")) return; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, { passive: true });
   modalPreview.addEventListener("touchend", e => {
@@ -3338,7 +4104,6 @@
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) stepModal(dx < 0 ? 1 : -1);
   }, { passive: true });
 
-  // Tags & color set
   tagInput.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === ",") {
       e.preventDefault();
@@ -3350,14 +4115,15 @@
   editColorHex.addEventListener("input", () => { if (editDraft) editDraft.colorSet = true; });
   editColorName.addEventListener("input", () => { if (editDraft) editDraft.colorSet = true; });
 
-  document.getElementById("toggleOwnedBtn").addEventListener("click", () => { if (!editDraft) return; editDraft.isWishlist = !editDraft.isWishlist; document.getElementById("toggleOwnedBtn").textContent = editDraft.isWishlist ? "WISHLIST" : "OWNED"; });
+  document.getElementById("toggleOwnedBtn").addEventListener("click", () => { if (!editDraft) return; editDraft.isWishlist = !editDraft.isWishlist; document.getElementById("toggleOwnedBtn").textContent = editDraft.isWishlist ? "WISHLIST" : "OWNED"; document.getElementById("toggleWishlistBtn").textContent = editDraft.isWishlist ? "♡ WISHLIST ON" : "♡ WISHLIST"; });
+  document.getElementById("toggleWishlistBtn").addEventListener("click", () => { if (!editDraft) return; editDraft.isWishlist = !editDraft.isWishlist; document.getElementById("toggleOwnedBtn").textContent = editDraft.isWishlist ? "WISHLIST" : "OWNED"; document.getElementById("toggleWishlistBtn").textContent = editDraft.isWishlist ? "♡ WISHLIST ON" : "♡ WISHLIST"; });
   document.getElementById("toggleFavBtn").addEventListener("click", () => { if (!editDraft) return; editDraft.favorite = !editDraft.favorite; document.getElementById("toggleFavBtn").textContent = editDraft.favorite ? "★ FAV ON" : "★ FAV"; });
   document.getElementById("togglePinBtn").addEventListener("click", () => { if (!editDraft) return; editDraft.pinned = !editDraft.pinned; document.getElementById("togglePinBtn").textContent = editDraft.pinned ? "📌 PIN ON" : "📌 PIN"; });
 
   document.getElementById("markWornBtn").addEventListener("click", () => { if (!editDraft) return; editDraft.wearCount = Number(editDraft.wearCount || 0) + 1; editDraft.lastWorn = new Date().toISOString(); updateWearStatsUI(); });
   document.getElementById("resetWornBtn").addEventListener("click", () => { if (!editDraft) return; editDraft.wearCount = 0; editDraft.lastWorn = null; updateWearStatsUI(); });
 
-  // Studio
+  // Studio controls
   document.getElementById("brushEraseBtn").addEventListener("click", () => { editBrushMode = "erase"; modalPreview.classList.add("brush-active"); });
   document.getElementById("brushRestoreBtn").addEventListener("click", () => { editBrushMode = "restore"; modalPreview.classList.add("brush-active"); });
   document.getElementById("undoBrushBtn").addEventListener("click", undoCanvas);
@@ -3380,21 +4146,35 @@
       let dataUrl = studioCanvas.style.display !== "none" ? studioCanvas.toDataURL("image/jpeg", 0.88) : editDraft.processedImage;
       const outSize = Number(document.getElementById("compressionSelect").value || 640);
       const framing = { zoom: Number(document.getElementById("frameZoomRange").value || 1), x: Number(document.getElementById("frameXRange").value || 0), y: Number(document.getElementById("frameYRange").value || 0), rotate: Number(document.getElementById("frameRotRange").value || 0) };
-      editDraft.processedImage = await applyFramingToExistingDataUrl(dataUrl, framing, outSize);
-      editDraft.framing = framing; modalImage.src = editDraft.processedImage;
-      await loadCanvasFromCurrentImage(); showToast("FRAMING APPLIED");
+      const framed = await applyFramingToExistingDataUrl(dataUrl, framing, outSize);
+      editDraft.images = getItemImages(editDraft);
+      if (editDraft.images.length === 0) editDraft.images.push(framed);
+      else editDraft.images[editPerspectiveIndex] = framed;
+      syncPrimaryImage(editDraft);
+      editDraft.framing = framing; modalImage.src = framed;
+      await loadCanvasFromCurrentImage(); renderPerspectiveStrip(); showToast("FRAMING APPLIED");
     } catch (e) { showToast("FRAMING FAILED"); }
     processingBar.classList.remove("active");
   });
 
   document.getElementById("saveItemBtn").addEventListener("click", async () => {
     if (!editDraft) return;
-    if (studioCanvas.style.display !== "none") editDraft.processedImage = studioCanvas.toDataURL("image/jpeg", 0.88);
-    updateDraftFromForm(); editDraft.updatedAt = Date.now();
+    if (studioCanvas.style.display !== "none") {
+      const updated = studioCanvas.toDataURL("image/jpeg", 0.88);
+      editDraft.images = getItemImages(editDraft);
+      if (editDraft.images.length === 0) editDraft.images.push(updated);
+      else editDraft.images[editPerspectiveIndex] = updated;
+    }
+    updateDraftFromForm();
+    editDraft.images = getItemImages(editDraft);
+    syncPrimaryImage(editDraft);
+    editDraft.updatedAt = Date.now();
     await dbPut(STORE_ITEMS, editDraft);
     const idx = items.findIndex(x => x.id === editDraft.id);
     if (idx >= 0) items[idx] = editDraft; else items.push(editDraft);
-    closeModal(); renderAll(); showToast("ITEM SAVED"); triggerSync(800);
+    closeModal(); renderAll();
+    if (currentView === "simulation") renderSimulation();
+    showToast("ITEM & PERSPECTIVES SAVED"); triggerSync(800);
   });
   document.getElementById("deleteItemBtn").addEventListener("click", async () => {
     if (!editDraft) return;
@@ -3402,7 +4182,12 @@
     await dbDelete(STORE_ITEMS, id);
     items = items.filter(x => x.id !== id);
     const tomb = getTombstones(); tomb[id] = Date.now(); saveTombstones(tomb);
-    closeModal(); renderAll(); showToast("ITEM DELETED"); triggerSync(800);
+    closeModal(); renderAll();
+    if (currentView === "simulation") {
+      simLayers = simLayers.filter(l => l.itemId !== id);
+      renderSimulation();
+    }
+    showToast("ITEM DELETED"); triggerSync(800);
   });
   window.addEventListener("keydown", e => { if (!modalBackdrop.classList.contains("open")) return; if (e.key === "ArrowLeft") stepModal(-1); if (e.key === "ArrowRight") stepModal(1); if (e.key === "Escape") closeModal(); });
 
@@ -3424,7 +4209,7 @@
     await dbPut(STORE_OUTFITS, outfit);
     const idx = outfits.findIndex(x => x.id === outfit.id);
     if (idx >= 0) outfits[idx] = outfit; else outfits.push(outfit);
-    outfitModalBackdrop.classList.remove("open"); currentView = "lookbook"; renderAll(); showToast("OUTFIT SAVED"); triggerSync(800);
+    outfitModalBackdrop.classList.remove("open"); setView("lookbook"); showToast("OUTFIT SAVED"); triggerSync(800);
   });
 
   // Dashboard
@@ -3432,12 +4217,11 @@
   document.getElementById("closeDashModalBtn").addEventListener("click", () => dashModalBackdrop.classList.remove("open"));
   dashModalBackdrop.addEventListener("click", e => { if (e.target === dashModalBackdrop) dashModalBackdrop.classList.remove("open"); });
 
-  // FILTER MODAL BINDINGS
+  // Filter modal bindings
   document.getElementById("closeFilterModalBtn").addEventListener("click", () => filterModalBackdrop.classList.remove("open"));
   filterModalBackdrop.addEventListener("click", e => { if (e.target === filterModalBackdrop) filterModalBackdrop.classList.remove("open"); });
   document.getElementById("topResetFilterBtn").addEventListener("click", () => { tempFilters = { colorKey:"",customColorHex:"",colorTolerance:80,ownership:"all",wear:"all",condition:"all",brand:"",size:"",location:"",tag:"",minPrice:"",maxPrice:"",minValue:"",maxValue:"",dateAdded:"all",engine:"all" }; tempSortBy = "newest"; syncFilterModalChips(); updateFilterPreviewCount(); });
   document.getElementById("resetFilterBtn").addEventListener("click", () => { resetFilters(); filterModalBackdrop.classList.remove("open"); });
-
   document.querySelectorAll("#sortChipRow .filter-chip").forEach(btn => btn.addEventListener("click", () => { tempSortBy = btn.dataset.sort; syncFilterModalChips(); updateFilterPreviewCount(); }));
   document.querySelectorAll("#ownershipChipRow .filter-chip").forEach(btn => btn.addEventListener("click", () => { tempFilters.ownership = btn.dataset.own; syncFilterModalChips(); updateFilterPreviewCount(); }));
   document.querySelectorAll("#wearChipRow .filter-chip").forEach(btn => btn.addEventListener("click", () => { tempFilters.wear = btn.dataset.wear; syncFilterModalChips(); updateFilterPreviewCount(); }));
@@ -3445,21 +4229,13 @@
   document.querySelectorAll("#dateChipRow .filter-chip").forEach(btn => btn.addEventListener("click", () => { tempFilters.dateAdded = btn.dataset.date; syncFilterModalChips(); updateFilterPreviewCount(); }));
   document.querySelectorAll("#engineChipRow .filter-chip").forEach(btn => btn.addEventListener("click", () => { tempFilters.engine = btn.dataset.engine; syncFilterModalChips(); updateFilterPreviewCount(); }));
   document.querySelectorAll("#pricePresetRow .filter-chip").forEach(btn => btn.addEventListener("click", () => { tempFilters.minPrice = btn.dataset.pmin; tempFilters.maxPrice = btn.dataset.pmax; syncFilterModalChips(); updateFilterPreviewCount(); }));
-
   minPriceFilter.addEventListener("input", () => { tempFilters.minPrice = minPriceFilter.value; updateFilterPreviewCount(); });
   maxPriceFilter.addEventListener("input", () => { tempFilters.maxPrice = maxPriceFilter.value; updateFilterPreviewCount(); });
   minValueFilter.addEventListener("input", () => { tempFilters.minValue = minValueFilter.value; updateFilterPreviewCount(); });
   maxValueFilter.addEventListener("input", () => { tempFilters.maxValue = maxValueFilter.value; updateFilterPreviewCount(); });
   colorTolRange.addEventListener("input", () => { tempFilters.colorTolerance = Number(colorTolRange.value); colorTolVal.textContent = tempFilters.colorTolerance; syncFilterModalChips(); updateFilterPreviewCount(); });
   document.getElementById("applyCustomColorBtn").addEventListener("click", () => { tempFilters.customColorHex = customFilterColor.value; tempFilters.colorKey = "CUSTOM"; syncFilterModalChips(); updateFilterPreviewCount(); });
-
-  applyFilterBtn.addEventListener("click", () => {
-    filters = JSON.parse(JSON.stringify(tempFilters));
-    sortBy = tempSortBy;
-    localStorage.setItem(LS_SORT, sortBy);
-    filterModalBackdrop.classList.remove("open");
-    renderAll();
-  });
+  applyFilterBtn.addEventListener("click", () => { filters = JSON.parse(JSON.stringify(tempFilters)); sortBy = tempSortBy; localStorage.setItem(LS_SORT, sortBy); filterModalBackdrop.classList.remove("open"); renderAll(); });
 
   // Bulk
   document.getElementById("bulkSelectAllBtn").addEventListener("click", () => { filteredItems.forEach(it => selectedIds.add(it.id)); updateBulkBar(); renderAll(); });
@@ -3568,8 +4344,16 @@
       await openDB();
       items = await dbGetAll(STORE_ITEMS);
       outfits = await dbGetAll(STORE_OUTFITS);
-      items.forEach(it => { it.category = normalizeCategory(it.category); if (!it.updatedAt) it.updatedAt = it.createdAt || Date.now(); });
-      renderAll(); renderUploadQueueUI();
+      staticModels = await dbGetAll(STORE_SIMMODELS);
+      items.forEach(it => {
+        it.category = normalizeCategory(it.category);
+        if (!it.updatedAt) it.updatedAt = it.createdAt || Date.now();
+        if (!it.images) it.images = it.processedImage ? [it.processedImage] : [];
+        syncPrimaryImage(it);
+      });
+      renderAll();
+      renderUploadQueueUI();
+      renderSimulation();
       if (isAutoSync()) { setSyncDot("syncing"); triggerSync(500); } else setSyncDot("local");
     }
     setTimeout(() => preloader.classList.add("done"), 600);
