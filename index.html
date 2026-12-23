@@ -14,7 +14,7 @@
 <script>
 /* AUTO-UPDATE WATCHER */
 (() => {
-  const CURRENT_BUILD = "1300";
+  const CURRENT_BUILD = "1400";
   const LS_BUILD = "d4rk_build_version";
   async function checkForUpdate() {
     try {
@@ -304,7 +304,7 @@
   .outfit-sub { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 0.06em; }
   .outfit-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 
-  /* SIMULATION V4 STYLES */
+  /* SIMULATION V4.1 */
   #simulationView { display: none; padding: 12px; }
   #simulationView.active { display: block; }
   .sim-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
@@ -737,7 +737,7 @@
 
 <div id="preloader">
   <div class="pre-brand">D4RKM4TT4.GUN</div>
-  <div class="pre-sub">ARSENAL SYSTEM // LOADING v1300</div>
+  <div class="pre-sub">ARSENAL SYSTEM // LOADING v1400</div>
   <div class="pre-line"></div>
 </div>
 
@@ -811,11 +811,11 @@
     <div class="lookbook-grid" id="lookbookGrid"></div>
   </div>
 
-  <!-- SIMULATION V4 HYBRID -->
+  <!-- SIMULATION V4.1 -->
   <div id="simulationView">
     <div class="sim-panel-title">
-      <span>SIMULATION STUDIO — HYBRID LOCAL + AI GENERATIVE TRY-ON</span>
-      <span class="sim-version-pill">SIM ENGINE v4.0 // BUILD 1300</span>
+      <span>SIMULATION STUDIO — HYBRID LOCAL + AI GENERATIVE (HF FREE)</span>
+      <span class="sim-version-pill">SIM ENGINE v4.1 // BUILD 1400</span>
     </div>
 
     <div class="sim-layout">
@@ -833,7 +833,7 @@
         </div>
 
         <div class="sim-status-line" id="simStatusLine">
-          HYBRID MODE READY — USE LOCAL MERGE OR AI RENDER.
+          HYBRID MODE READY — LOCAL MERGE OR HUGGING FACE AI TRY-ON.
         </div>
 
         <div class="sim-stage-wrap" id="simStageWrap">
@@ -876,7 +876,7 @@
 
         <div class="sim-check-row">
           <label><input type="checkbox" id="simAutoMergeCheck" /> AUTO-MERGE ON ADD</label>
-          <label><input type="checkbox" id="simAutoAiRenderCheck" /> AUTO-AI-RENDER ON ADD (USES API CREDITS)</label>
+          <label><input type="checkbox" id="simAutoAiRenderCheck" /> AUTO-AI-RENDER ON ADD</label>
         </div>
 
         <div class="sim-blend-row">
@@ -1447,7 +1447,7 @@
   </div>
 </div>
 
-<!-- Settings Modal with Path C AI Render config -->
+<!-- Settings Modal with Path C AI Render config + HF FREE -->
 <div class="modal-backdrop" id="settingsModalBackdrop">
   <div class="modal">
     <div class="modal-header">
@@ -1492,39 +1492,46 @@
       <div class="field">
         <label>AI PROVIDER</label>
         <select id="aiProviderSelect">
-          <option value="replicate">REPLICATE</option>
-          <option value="fal">FAL.AI</option>
+          <option value="huggingface">HUGGING FACE (FREE — GRADIO SPACE)</option>
+          <option value="replicate">REPLICATE (PAID API TOKEN)</option>
+          <option value="fal">FAL.AI (PAID API KEY)</option>
         </select>
       </div>
 
       <div class="field">
-        <label>AI MODEL</label>
+        <label>AI MODEL / PRESET</label>
         <select id="aiModelSelect">
-          <option value="idm-vton">IDM-VTON — CLOTHING TRANSFER</option>
+          <option value="catvton">CATVTON — TOPS / BOTTOMS / SHOES</option>
+          <option value="idm-vton">IDM-VTON — UPPER BODY CLOTHING</option>
           <option value="ootdiffusion">OOTDIFFUSION — OUTFIT TRY-ON</option>
           <option value="kolors">KOLORS VIRTUAL TRY-ON</option>
-          <option value="catvton">CATVTON — LIGHTWEIGHT TRY-ON</option>
-          <option value="flux-kontext">FLUX KON-TEXT (CUSTOM PROMPT)</option>
+          <option value="flux-kontext">CUSTOM / FLUX KON-TEXT</option>
         </select>
       </div>
 
       <div class="field">
-        <label>API KEY (REPLICATE OR FAL.AI)</label>
-        <input type="password" id="aiApiKeyInput" placeholder="r8_... or fal_..." autocomplete="off" />
+        <label>HUGGING FACE SPACE ID OR URL (OPTIONAL OVERRIDE)</label>
+        <input type="text" id="aiHfSpaceInput" placeholder="e.g. ZhengPeng7/CatVTON or yisol/IDM-VTON or https://..." autocomplete="off" />
       </div>
 
       <div class="field">
-        <label>RENDER RESOLUTION</label>
-        <select id="aiRenderQualitySelect">
-          <option value="512">512px (FAST)</option>
-          <option value="768" selected>768px (BALANCED)</option>
-          <option value="1024">1024px (HIGH QUALITY)</option>
-        </select>
+        <label>API KEY / HUGGING FACE TOKEN</label>
+        <input type="password" id="aiApiKeyInput" placeholder="hf_... (free HF token) or r8_... / fal_..." autocomplete="off" />
       </div>
 
-      <div class="field">
-        <label>RENDER TIMEOUT (SECONDS)</label>
-        <input type="number" id="aiRenderTimeoutInput" value="180" min="30" max="600" />
+      <div class="grid-2">
+        <div class="field">
+          <label>RENDER RESOLUTION</label>
+          <select id="aiRenderQualitySelect">
+            <option value="512">512px (FAST)</option>
+            <option value="768" selected>768px (BALANCED)</option>
+            <option value="1024">1024px (HIGH)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>RENDER TIMEOUT (SECONDS)</label>
+          <input type="number" id="aiRenderTimeoutInput" value="180" min="30" max="600" />
+        </div>
       </div>
 
       <div class="sim-check-row">
@@ -1536,7 +1543,11 @@
         <button class="ghost-btn" id="testAiConnectionBtn">TEST CONNECTION</button>
         <button class="danger-btn" id="clearAiKeyBtn">CLEAR KEY</button>
       </div>
-      <div id="aiStatusOutput" style="font-size:9px;color:var(--muted);margin-top:8px;word-break:break-word;"></div>
+      <div id="aiStatusOutput" style="font-size:9px;color:var(--muted);margin-top:8px;word-break:break-word;line-height:1.5;"></div>
+      <div style="font-size:8px;color:var(--dim);margin-top:6px;line-height:1.4;">
+        FREE HF TOKEN: huggingface.co/settings/tokens → Create new token → Read → copy hf_...<br/>
+        Default Spaces: CatVTON (ZhengPeng7/CatVTON), IDM-VTON (yisol/IDM-VTON).
+      </div>
     </div>
 
     <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:12px;">
@@ -1552,7 +1563,7 @@
         <button class="ghost-btn" id="downloadShowcaseHtmlBtn">STANDALONE SHOWCASE HTML</button>
       </div>
       <div id="showcaseLinkOutput" style="font-size:9px;color:var(--muted);word-break:break-all;margin-top:8px;"></div>
-      <div style="font-size:8px;color:var(--dim);margin-top:8px;letter-spacing:0.08em;">BUILD 1300 — HYBRID LOCAL + AI GENERATIVE SIM v4</div>
+      <div style="font-size:8px;color:var(--dim);margin-top:8px;letter-spacing:0.08em;">BUILD 1400 — HYBRID LOCAL + HF FREE AI SIM v4.1</div>
     </div>
   </div>
 </div>
@@ -1637,13 +1648,13 @@
   const LS_SUPA_KEY = "d4rk_supa_key";
   const LS_SORT = "d4rk_sort";
 
-  // Path C AI render settings
   const LS_AI_PROVIDER = "d4rk_ai_provider";
   const LS_AI_MODEL = "d4rk_ai_model";
   const LS_AI_KEY = "d4rk_ai_key";
   const LS_AI_QUALITY = "d4rk_ai_quality";
   const LS_AI_TIMEOUT = "d4rk_ai_timeout";
   const LS_AI_FALLBACK = "d4rk_ai_fallback";
+  const LS_AI_HF_SPACE = "d4rk_ai_hf_space";
 
   const GIST_DESC = "D4RKM4TT4.GUN ARSENAL SYNC";
   const BASE_CATEGORIES = ["CLOTHES", "GADGETS", "FOOTWEAR", "ACCESSORIES", "GEAR", "OTHER"];
@@ -1671,7 +1682,7 @@
   let items = [];
   let outfits = [];
   let staticModels = [];
-  let aiRenders = []; // [{ id, slot, image, label, createdAt, itemId }]
+  let aiRenders = [];
   let activeStaticSlot = 0;
   let filteredItems = [];
 
@@ -1702,7 +1713,6 @@
 
   let imglyRemoveBackground = null;
 
-  // SIM state
   let simLayers = [];
   let activeSimLayerId = null;
   let simSourceMode = "wishlist";
@@ -1714,7 +1724,7 @@
   const simWishlistSelectedIds = new Set();
   let simAutoMergeOnAdd = false;
   let simAutoAiRenderOnAdd = false;
-  let simAiResultPreview = null; // { image, label }
+  let simAiResultPreview = null;
   let simCompareMode = false;
   let simLastAiResult = null;
 
@@ -1733,7 +1743,6 @@
   let syncPending = false;
   let syncDebounceTimer = null;
 
-  // DOM refs
   const catalogEl = document.getElementById("catalog");
   const listViewEl = document.getElementById("listView");
   const lookbookViewEl = document.getElementById("lookbookView");
@@ -1848,13 +1857,13 @@
 
   const aiProviderSelect = document.getElementById("aiProviderSelect");
   const aiModelSelect = document.getElementById("aiModelSelect");
+  const aiHfSpaceInput = document.getElementById("aiHfSpaceInput");
   const aiApiKeyInput = document.getElementById("aiApiKeyInput");
   const aiRenderQualitySelect = document.getElementById("aiRenderQualitySelect");
   const aiRenderTimeoutInput = document.getElementById("aiRenderTimeoutInput");
   const aiAutoFallbackCheck = document.getElementById("aiAutoFallbackCheck");
   const aiStatusOutput = document.getElementById("aiStatusOutput");
 
-  /* UTILS */
   function showToast(msg) {
     const el = document.createElement("div");
     el.className = "toast";
@@ -2071,8 +2080,10 @@
     ctx.drawImage(img, 0, 0, w, h);
     return canvas.toDataURL(mime, quality);
   }
-  async function urlToDataUrl(url) {
-    const resp = await fetch(url);
+  async function urlToDataUrl(url, token = "") {
+    const headers = {};
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+    const resp = await fetch(url, { headers });
     if (!resp.ok) throw new Error("Download failed: " + resp.status);
     const blob = await resp.blob();
     return await blobToDataUrl(blob);
@@ -2409,7 +2420,7 @@
     }
   }
 
-  /* CLOUD SYNC (unchanged) */
+  /* CLOUD SYNC */
   function getToken() { return localStorage.getItem(LS_TOKEN) || ""; }
   function getGistId() { return localStorage.getItem(LS_GIST_ID) || ""; }
   function getSyncMode() { return localStorage.getItem(LS_SYNC_MODE) || "gist"; }
@@ -3118,7 +3129,7 @@
   }
 
   /* =========================================================
-     SIMULATION V4 + PATH C AI GENERATIVE
+     SIMULATION V4.1 ENGINE + HF FREE ADAPTER
      ========================================================= */
   async function getSimImage(dataUrl) {
     if (!dataUrl) return null;
@@ -3515,11 +3526,30 @@
     });
   }
 
+  function getAiProvider() { return localStorage.getItem(LS_AI_PROVIDER) || "huggingface"; }
+  function getAiModel() { return localStorage.getItem(LS_AI_MODEL) || "catvton"; }
+  function getAiKey() { return localStorage.getItem(LS_AI_KEY) || ""; }
+  function getAiQuality() { return Number(localStorage.getItem(LS_AI_QUALITY) || 768); }
+  function getAiTimeout() { return Number(localStorage.getItem(LS_AI_TIMEOUT) || 240) * 1000; }
+  function getAiFallback() { const v = localStorage.getItem(LS_AI_FALLBACK); return v === null ? true : v === "true"; }
+  function getAiHfSpaceOverride() { return (localStorage.getItem(LS_AI_HF_SPACE) || "").trim(); }
+
   function updateSimAiProviderBadge() {
     if (!simAiProviderBadge) return;
     const provider = getAiProvider();
     const key = getAiKey();
     const model = getAiModel();
+    if (provider === "huggingface") {
+      const space = getHfSpaceId();
+      if (key) {
+        simAiProviderBadge.textContent = `HF FREE · ${space.split("/").pop().toUpperCase()} · READY`;
+        simAiProviderBadge.style.color = "var(--ok)";
+      } else {
+        simAiProviderBadge.textContent = "HF FREE · TOKEN NEEDED (hf_...) — ⚙ SETTINGS";
+        simAiProviderBadge.style.color = "var(--warn)";
+      }
+      return;
+    }
     if (key) {
       simAiProviderBadge.textContent = `${provider.toUpperCase()} · ${model.toUpperCase()} · READY`;
       simAiProviderBadge.style.color = "var(--ok)";
@@ -3540,17 +3570,320 @@
   }
 
   /* =========================================================
-     PATH C — AI GENERATIVE TRY-ON PROVIDER ADAPTER
+     HUGGING FACE FREE GRADIO SPACE ADAPTER
      ========================================================= */
-  function getAiProvider() { return localStorage.getItem(LS_AI_PROVIDER) || "replicate"; }
-  function getAiModel() { return localStorage.getItem(LS_AI_MODEL) || "idm-vton"; }
-  function getAiKey() { return localStorage.getItem(LS_AI_KEY) || ""; }
-  function getAiQuality() { return Number(localStorage.getItem(LS_AI_QUALITY) || 768); }
-  function getAiTimeout() { return Number(localStorage.getItem(LS_AI_TIMEOUT) || 180) * 1000; }
-  function getAiFallback() { const v = localStorage.getItem(LS_AI_FALLBACK); return v === null ? true : v === "true"; }
+  const HF_DEFAULT_SPACES = {
+    "catvton": "ZhengPeng7/CatVTON",
+    "idm-vton": "yisol/IDM-VTON",
+    "ootdiffusion": "levihsu/OOTDiffusion",
+    "kolors": "Kwai-Kolors/Kolors-Virtual-Try-On",
+    "flux-kontext": "black-forest-labs/FLUX.1-Kontext-Dev"
+  };
 
+  function getHfSpaceId() {
+    const ov = getAiHfSpaceOverride();
+    if (ov) return ov;
+    const m = getAiModel();
+    return HF_DEFAULT_SPACES[m] || "ZhengPeng7/CatVTON";
+  }
+
+  function spaceIdToSubdomainUrl(spaceIdOrUrl) {
+    let s = String(spaceIdOrUrl || "").trim();
+    if (!s) s = "ZhengPeng7/CatVTON";
+    if (s.startsWith("http://") || s.startsWith("https://")) {
+      return s.replace(/\/+$/, "");
+    }
+    // owner/name -> owner-name.hf.space (underscores/hyphens normalized)
+    const parts = s.split("/");
+    const owner = (parts[0] || "ZhengPeng7").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+    const name = (parts[1] || "CatVTON").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+    return `https://${owner}-${name}.hf.space`;
+  }
+
+  async function hfFetchJson(url, options = {}) {
+    const token = getAiKey();
+    const headers = Object.assign({}, options.headers || {});
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+    const resp = await fetch(url, Object.assign({}, options, { headers }));
+    const text = await resp.text();
+    let json = null;
+    try { json = text ? JSON.parse(text) : null; } catch {}
+    if (!resp.ok) {
+      let msg = `${resp.status} ${resp.statusText}`;
+      if (json && json.error) msg += " — " + (typeof json.error === "string" ? json.error : JSON.stringify(json.error).slice(0, 200));
+      throw new Error(msg);
+    }
+    return json;
+  }
+
+  async function hfGetApiInfo(spaceUrl) {
+    const paths = [`${spaceUrl}/gradio_api/info`, `${spaceUrl}/info`];
+    let lastErr = null;
+    for (const url of paths) {
+      try {
+        const info = await hfFetchJson(url);
+        if (info && (info.named_endpoints || info.dependencies)) {
+          return { info, apiBase: url.includes("/gradio_api/") ? `${spaceUrl}/gradio_api` : spaceUrl };
+        }
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error("Could not query Gradio API info on Space");
+  }
+
+  async function hfUploadBlob(spaceUrl, apiBase, dataUrl, filename = "input.jpg") {
+    const token = getAiKey();
+    const blob = dataUrlToBlob(dataUrl);
+    const form = new FormData();
+    form.append("files", blob, filename);
+    const uploadUrls = [`${apiBase}/upload`, `${spaceUrl}/gradio_api/upload`, `${spaceUrl}/upload`];
+    const seen = new Set();
+    let lastErr = null;
+    for (const u of uploadUrls) {
+      if (seen.has(u)) continue;
+      seen.add(u);
+      try {
+        const headers = {};
+        if (token) headers["Authorization"] = `Bearer ${token}`;
+        const resp = await fetch(u, { method: "POST", headers, body: form });
+        if (resp.ok) {
+          const j = await resp.json();
+          if (Array.isArray(j) && j.length) return j[0];
+          if (j && j.path) return j.path;
+        } else {
+          lastErr = new Error(`Upload failed ${resp.status} at ${u}`);
+        }
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error("HF file upload failed");
+  }
+
+  function inferHfGarmentCategory(itemLabel, itemCategory) {
+    const s = `${itemLabel || ""} ${itemCategory || ""}`.toLowerCase();
+    if (/pant|trouser|jean|short|skirt|bottom/.test(s)) return { gradio: "lower_body", generic: "pants" };
+    if (/dress|full/.test(s)) return { gradio: "dress", generic: "dress" };
+    if (/shoe|boot|sneaker|footwear/.test(s)) return { gradio: "shoes", generic: "shoes" };
+    return { gradio: "upper_body", generic: "shirt" };
+  }
+
+  function hfFileObj(uploadedPath) {
+    return { path: uploadedPath, meta: { _type: "gradio.FileData" } };
+  }
+
+  async function hfBuildPayloadForEndpoint(spaceUrl, apiBase, endpointDef, modelUpload, garmentUpload, promptText, garmentItem) {
+    const params = endpointDef.parameters || [];
+    const catInfo = inferHfGarmentCategory(garmentItem ? garmentItem.label : promptText, garmentItem ? garmentItem.category : "");
+    const quality = getAiQuality();
+    const payload = [];
+
+    for (const p of params) {
+      const pname = String(p.parameter_name || p.label || "").toLowerCase();
+      const plabel = String(p.label || "").toLowerCase();
+      const key = pname + " " + plabel;
+
+      if (/garment|garm|cloth|dress|item/.test(key) && !/human|person|model|body/.test(key)) {
+        payload.push(hfFileObj(garmentUpload));
+      } else if (/human|person|model|body|subject|target/.test(key) && !/garment|cloth/.test(key)) {
+        payload.push(hfFileObj(modelUpload));
+      } else if (/desc|prompt|text|caption/.test(key)) {
+        payload.push(promptText || "clothing item");
+      } else if (/category|cloth_type|type|zone/.test(key)) {
+        if (/upper|top/.test(JSON.stringify(p.default || ""))) payload.push("upper_body");
+        else if (/lower|bottom|pant/.test(JSON.stringify(p.default || ""))) payload.push("lower_body");
+        else payload.push(catInfo.gradio || "upper_body");
+      } else if (/crop|auto|checked|enable|mask/.test(key)) {
+        if (p.parameter_default !== undefined) payload.push(Boolean(p.parameter_default));
+        else payload.push(false);
+      } else if (/step|denoise/.test(key)) {
+        payload.push(30);
+      } else if (/seed/.test(key)) {
+        payload.push(42);
+      } else if (/guidance|scale/.test(key)) {
+        payload.push(2.5);
+      } else if (/width|height|size/.test(key)) {
+        payload.push(quality);
+      } else {
+        if (p.parameter_default !== undefined && p.parameter_default !== null) {
+          payload.push(p.parameter_default);
+        } else if (p.type && p.type.type === "number") {
+          payload.push(0);
+        } else {
+          payload.push("");
+        }
+      }
+    }
+    return payload;
+  }
+
+  function pickBestHfEndpoint(info) {
+    const named = info.named_endpoints || {};
+    const entries = Object.entries(named);
+    if (entries.length) {
+      const preferredOrder = ["tryon", "try_on", "virtual_tryon", "predict", "process", "infer", "generate", "run", "generate_image"];
+      for (const pref of preferredOrder) {
+        const hit = entries.find(([name]) => name.toLowerCase().includes(pref));
+        if (hit) return { apiPath: hit[0].startsWith("/") ? hit[0] : `/${hit[0]}`, def: hit[1] };
+      }
+      // pick first endpoint with >= 2 params
+      const withParams = entries.find(([, def]) => (def.parameters || []).length >= 2);
+      if (withParams) return { apiPath: withParams[0].startsWith("/") ? withParams[0] : `/${withParams[0]}`, def: withParams[1] };
+      return { apiPath: entries[0][0].startsWith("/") ? entries[0][0] : `/${entries[0][0]}`, def: entries[0][1] };
+    }
+    // fallback to legacy dependencies fn_index
+    const deps = info.dependencies || [];
+    for (let i = 0; i < deps.length; i++) {
+      if (deps[i].api_name) {
+        return { apiPath: `/${deps[i].api_name}`, fnIndex: i, def: { parameters: [] } };
+      }
+    }
+    return { apiPath: "/predict", fnIndex: 0, def: { parameters: [] } };
+  }
+
+  function extractImageUrlFromGradioValue(val, baseUrl) {
+    if (!val) return null;
+    if (typeof val === "string") {
+      if (val.startsWith("http")) return val;
+      if (val.startsWith("/")) return baseUrl + val;
+      if (val.startsWith("file=")) return `${baseUrl}/gradio_api/${val}`;
+      return null;
+    }
+    if (Array.isArray(val)) {
+      for (const v of val) {
+        const u = extractImageUrlFromGradioValue(v, baseUrl);
+        if (u) return u;
+      }
+      return null;
+    }
+    if (typeof val === "object") {
+      if (val.url) return extractImageUrlFromGradioValue(val.url, baseUrl);
+      if (val.path) {
+        if (val.path.startsWith("http")) return val.path;
+        return `${baseUrl}/gradio_api/file=${encodeURIComponent(val.path)}`;
+      }
+      if (val.image && val.image.url) return extractImageUrlFromGradioValue(val.image.url, baseUrl);
+      for (const k of Object.keys(val)) {
+        const u = extractImageUrlFromGradioValue(val[k], baseUrl);
+        if (u) return u;
+      }
+    }
+    return null;
+  }
+
+  async function hfCallEndpoint(spaceUrl, apiBase, apiPath, fnIndex, payload, timeoutMs) {
+    const token = getAiKey();
+    const headers = { "Content-Type": "application/json" };
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+
+    // Try Gradio 4/5 /call/<api_name>
+    const callUrl = `${apiBase}/call${apiPath}`;
+    let resp = await fetch(callUrl, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ data: payload })
+    });
+
+    if (resp.ok) {
+      const j = await resp.json();
+      const eventId = j && j.event_id;
+      if (!eventId) throw new Error("Gradio call returned no event_id");
+      const streamUrl = `${callUrl}/${eventId}`;
+      const start = Date.now();
+      const sResp = await fetch(streamUrl, {
+        headers: token ? { "Authorization": `Bearer ${token}` } : {}
+      });
+      if (!sResp.ok) throw new Error("Gradio SSE failed: " + sResp.status);
+      const reader = sResp.body && sResp.body.getReader ? sResp.body.getReader() : null;
+      let textBuffer = "";
+      let finalData = null;
+
+      if (reader) {
+        const decoder = new TextDecoder();
+        while (Date.now() - start < timeoutMs) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          textBuffer += decoder.decode(value, { stream: true });
+          const lines = textBuffer.split("\n");
+          textBuffer = lines.pop() || "";
+          for (const line of lines) {
+            if (line.startsWith("data:")) {
+              const raw = line.slice(5).trim();
+              if (!raw) continue;
+              try {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) finalData = parsed;
+                else if (parsed && parsed.msg) finalData = parsed.msg;
+              } catch (e) {}
+            }
+          }
+        }
+      } else {
+        const txt = await sResp.text();
+        const lines = txt.split("\n");
+        for (const line of lines) {
+          if (line.startsWith("data:")) {
+            const raw = line.slice(5).trim();
+            if (!raw) continue;
+            try {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed)) finalData = parsed;
+            } catch (e) {}
+          }
+        }
+      }
+
+      if (finalData) return finalData;
+      throw new Error("Gradio SSE ended without image data");
+    }
+
+    // Fallback: older /run/predict
+    if (resp.status === 404 && fnIndex !== undefined) {
+      const predictUrl = `${apiBase}/run/predict`;
+      const pResp = await fetch(predictUrl, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ data: payload, fn_index: fnIndex, session_hash: Math.random().toString(36).slice(2) })
+      });
+      if (!pResp.ok) {
+        const txt = await pResp.text();
+        throw new Error(`Gradio predict failed ${pResp.status}: ${txt.slice(0, 180)}`);
+      }
+      const pj = await pResp.json();
+      return pj.data || pj;
+    }
+
+    const errTxt = await resp.text();
+    throw new Error(`Gradio call failed ${resp.status}: ${errTxt.slice(0, 200)}`);
+  }
+
+  async function renderWithHuggingFace({ modelBase64, garmentBase64, garmentItem, prompt }) {
+    const token = getAiKey();
+    if (!token) throw new Error("Hugging Face token (hf_...) is required for HF Free provider");
+
+    const spaceId = getHfSpaceId();
+    const spaceUrl = spaceIdToSubdomainUrl(spaceId);
+    const timeoutMs = getAiTimeout();
+
+    const { info, apiBase } = await hfGetApiInfo(spaceUrl);
+    const chosen = pickBestHfEndpoint(info);
+
+    processingText.textContent = `UPLOADING IMAGES TO ${spaceId}...`;
+    const modelUpload = await hfUploadBlob(spaceUrl, apiBase, modelBase64, "model.jpg");
+    const garmentUpload = await hfUploadBlob(spaceUrl, apiBase, garmentBase64, "garment.jpg");
+
+    processingText.textContent = `HF SPACE RUNNING TRY-ON (${chosen.apiPath})...`;
+    const payload = await hfBuildPayloadForEndpoint(spaceUrl, apiBase, chosen.def, modelUpload, garmentUpload, prompt || "clothing item", garmentItem);
+
+    const data = await hfCallEndpoint(spaceUrl, apiBase, chosen.apiPath, chosen.fnIndex, payload, timeoutMs);
+    const imageUrl = extractImageUrlFromGradioValue(data, spaceUrl);
+    if (!imageUrl) throw new Error("HF Space returned no image URL");
+
+    const dataUrl = await urlToDataUrl(imageUrl, token);
+    return { image: dataUrl, provider: "huggingface", model: spaceId.split("/").pop() };
+  }
+
+  /* =========================================================
+     PATH C — PAID PROVIDERS (REPLICATE / FAL)
+     ========================================================= */
   const MODEL_ENDPOINTS = {
-    // Replicate model versions / owner-name mappings
     replicate: {
       "idm-vton": "cuuupid/idm-vton:906425dbca90663ff5427624839572cc56ea7d380343d13e0a4c4b09d3f0c30f",
       "ootdiffusion": "levihsu/ootdiffusion:8a67f08a5b3e1e3b1a4f3f4e0b6f5b3f4e0b6f5b3f4e0b6f5b3f4e0b6f5b3f4e",
@@ -3566,14 +3899,6 @@
       "flux-kontext": "fal-ai/flux-pro/kontext"
     }
   };
-
-  async function replicateUploadFile(apiKey, dataUrl) {
-    // Use data URL fetch to get a Blob and upload via Replicate Files API
-    const blob = dataUrlToBlob(dataUrl);
-    // Replicate files API requires a URL; easiest fallback is to send data URL directly if model supports it
-    // For reliability, we convert to base64 data URL — many community models accept data URLs.
-    return dataUrl;
-  }
 
   async function pollReplicatePrediction(apiKey, predictionUrl, timeoutMs) {
     const start = Date.now();
@@ -3605,11 +3930,10 @@
     return null;
   }
 
-  async function renderWithReplicate({ modelBase64, garmentBase64, modelKey, garmentKey, prompt }) {
+  async function renderWithReplicate({ modelBase64, garmentBase64, prompt }) {
     const apiKey = getAiKey();
     const provider = getAiProvider();
     const modelName = getAiModel();
-    const quality = getAiQuality();
     const timeoutMs = getAiTimeout();
 
     if (provider === "replicate") {
@@ -3617,14 +3941,11 @@
       const version = endpoint.includes(":") ? endpoint.split(":")[1] : endpoint;
       const body = {
         version,
-        input: buildReplicateInput(modelName, modelBase64, garmentBase64, prompt, quality)
+        input: buildReplicateInput(modelName, modelBase64, garmentBase64, prompt, getAiQuality())
       };
       const resp = await fetch("https://api.replicate.com/v1/predictions", {
         method: "POST",
-        headers: {
-          "Authorization": `Bearer ${apiKey}`,
-          "Content-Type": "application/json"
-        },
+        headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
       if (!resp.ok) {
@@ -3638,15 +3959,11 @@
       const dataUrl = await urlToDataUrl(url);
       return { image: dataUrl, provider: "replicate", model: modelName };
     } else {
-      // fal.ai queue flow
       const endpoint = MODEL_ENDPOINTS.fal[modelName] || MODEL_ENDPOINTS.fal["idm-vton"];
-      const body = buildFalInput(modelName, modelBase64, garmentBase64, prompt, quality);
+      const body = buildFalInput(modelName, modelBase64, garmentBase64, prompt);
       const submit = await fetch(`https://queue.fal.run/${endpoint}`, {
         method: "POST",
-        headers: {
-          "Authorization": `Key ${apiKey}`,
-          "Content-Type": "application/json"
-        },
+        headers: { "Authorization": `Key ${apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
       if (!submit.ok) {
@@ -3658,9 +3975,7 @@
       const start = Date.now();
       let finalJson = null;
       while (Date.now() - start < timeoutMs) {
-        const poll = await fetch(statusUrl, {
-          headers: { "Authorization": `Key ${apiKey}` }
-        });
+        const poll = await fetch(statusUrl, { headers: { "Authorization": `Key ${apiKey}` } });
         if (!poll.ok) throw new Error("fal poll failed: " + poll.status);
         const pj = await poll.json();
         if (pj.status === "COMPLETED" || pj.status === "completed") { finalJson = pj; break; }
@@ -3694,12 +4009,11 @@
     }
   }
 
-  function buildFalInput(modelName, modelBase64, garmentBase64, prompt, quality) {
-    const base = { image_url: modelBase64, garment_image_url: garmentBase64 };
+  function buildFalInput(modelName, modelBase64, garmentBase64, prompt) {
     if (modelName === "flux-kontext") {
       return { prompt: prompt || "Dress the person in this clothing item realistically", image_url: modelBase64, guidance_scale: 3.5 };
     }
-    return base;
+    return { image_url: modelBase64, garment_image_url: garmentBase64 };
   }
 
   function extractFalImageUrl(finalJson) {
@@ -3712,14 +4026,34 @@
     return null;
   }
 
+  /* Unified AI router */
+  async function runAiTryOn({ modelBase64, garmentBase64, garmentItem, prompt }) {
+    const provider = getAiProvider();
+    if (provider === "huggingface") {
+      return await renderWithHuggingFace({ modelBase64, garmentBase64, garmentItem, prompt });
+    }
+    return await renderWithReplicate({ modelBase64, garmentBase64, prompt });
+  }
+
   async function testAiConnection() {
     const key = getAiKey();
     const provider = getAiProvider();
-    if (!key) { aiStatusOutput.textContent = "No API key set."; aiStatusOutput.style.color = "var(--err)"; return; }
+    if (!key) { aiStatusOutput.textContent = "No token / API key set."; aiStatusOutput.style.color = "var(--err)"; return; }
     aiStatusOutput.textContent = "Testing connection...";
     aiStatusOutput.style.color = "var(--muted)";
     try {
-      if (provider === "replicate") {
+      if (provider === "huggingface") {
+        // Verify token
+        const who = await hfFetchJson("https://huggingface.co/api/whoami-v2");
+        const username = (who && (who.name || who.username)) || "HF user";
+        // Verify Space reachability
+        const spaceId = getHfSpaceId();
+        const spaceUrl = spaceIdToSubdomainUrl(spaceId);
+        const { info, apiBase } = await hfGetApiInfo(spaceUrl);
+        const ep = pickBestHfEndpoint(info);
+        aiStatusOutput.textContent = `Connected to Hugging Face as ${username}. Space ${spaceId} reachable (endpoint: ${ep.apiPath}). Free ZeroGPU quota applies per HF account.`;
+        aiStatusOutput.style.color = "var(--ok)";
+      } else if (provider === "replicate") {
         const resp = await fetch("https://api.replicate.com/v1/account", { headers: { "Authorization": `Bearer ${key}` } });
         if (!resp.ok) throw new Error("Replicate " + resp.status);
         const j = await resp.json();
@@ -3727,7 +4061,6 @@
         aiStatusOutput.style.color = "var(--ok)";
       } else {
         const resp = await fetch("https://queue.fal.run", { headers: { "Authorization": `Key ${key}` } });
-        // fal doesn't have a simple account endpoint; treat 401/403 as bad key
         if (resp.status === 401 || resp.status === 403) throw new Error("Invalid fal.ai key");
         aiStatusOutput.textContent = `Connected to fal.ai (status ${resp.status}). Model: ${getAiModel()}`;
         aiStatusOutput.style.color = "var(--ok)";
@@ -3744,15 +4077,15 @@
     localStorage.setItem(LS_AI_MODEL, aiModelSelect.value);
     localStorage.setItem(LS_AI_KEY, aiApiKeyInput.value.trim());
     localStorage.setItem(LS_AI_QUALITY, aiRenderQualitySelect.value);
-    localStorage.setItem(LS_AI_TIMEOUT, aiRenderTimeoutInput.value || "180");
+    localStorage.setItem(LS_AI_TIMEOUT, aiRenderTimeoutInput.value || "240");
     localStorage.setItem(LS_AI_FALLBACK, aiAutoFallbackCheck.checked ? "true" : "false");
+    localStorage.setItem(LS_AI_HF_SPACE, aiHfSpaceInput.value.trim());
     aiStatusOutput.textContent = "AI settings saved.";
     aiStatusOutput.style.color = "var(--ok)";
     updateSimAiProviderBadge();
     showToast("AI RENDER SETTINGS SAVED");
   }
 
-  /* Build the base static model + selected garment data URLs and call AI */
   async function buildBaseModelDataUrl() {
     const baseModel = staticModels.find(m => Number(m.slot) === activeStaticSlot) || staticModels[0];
     if (!baseModel || !baseModel.image) return null;
@@ -3762,7 +4095,6 @@
   async function getGarmentDataUrlFromLayer(layer) {
     const item = items.find(x => x.id === layer.itemId);
     if (item && getItemImages(item).length) {
-      // Use original or first cutout for AI try-on
       return item.originalImage || getItemImages(item)[0];
     }
     return layer.image;
@@ -3771,8 +4103,8 @@
   async function renderSingleWithAI(itemForDirect = null) {
     const apiKey = getAiKey();
     if (!apiKey) {
-      setSimStatus("AI NOT CONFIGURED — SET API KEY IN ⚙ SETTINGS", "err");
-      showToast("AI KEY MISSING");
+      setSimStatus("AI NOT CONFIGURED — SET HF TOKEN (hf_...) IN ⚙ SETTINGS", "err");
+      showToast("AI TOKEN MISSING");
       if (getAiFallback()) await mergeLayersOntoModel({ saveToSlot: true, download: false });
       return;
     }
@@ -3800,9 +4132,14 @@
     showToast("AI RENDER STARTED");
 
     try {
-      const result = await renderWithReplicate({
+      const garmentItem = layerForStatus
+        ? { label: layerForStatus.label, category: layerForStatus.category }
+        : (itemForDirect ? { label: itemForDirect.label, category: itemForDirect.category } : null);
+
+      const result = await runAiTryOn({
         modelBase64: baseModelUrl,
         garmentBase64: garmentUrl,
+        garmentItem,
         prompt: layerForStatus ? (layerForStatus.label || "clothing item") : (itemForDirect ? itemForDirect.label : "clothing item")
       });
 
@@ -3847,8 +4184,8 @@
   async function renderBatchWithAI(explicitItems = null) {
     const apiKey = getAiKey();
     if (!apiKey) {
-      setSimStatus("AI NOT CONFIGURED — SET API KEY IN ⚙ SETTINGS", "err");
-      showToast("AI KEY MISSING");
+      setSimStatus("AI NOT CONFIGURED — SET HF TOKEN (hf_...) IN ⚙ SETTINGS", "err");
+      showToast("AI TOKEN MISSING");
       if (getAiFallback()) await mergeLayersOntoModel({ saveToSlot: true, download: false });
       return;
     }
@@ -3883,12 +4220,13 @@
       processingText.textContent = `AI BATCH RENDER — ${i + 1} / ${garmentItems.length} (${it.label || "ITEM"})`;
       setSimStatus(`AI BATCH: RENDERING ${i + 1} / ${garmentItems.length} — ${it.label || "ITEM"}`, "");
       try {
-        const result = await renderWithReplicate({
+        const result = await runAiTryOn({
           modelBase64: currentModel,
           garmentBase64: garmentUrl,
+          garmentItem: { label: it.label, category: it.category },
           prompt: it.label || "clothing item"
         });
-        currentModel = result.image; // feed result as new base for next garment
+        currentModel = result.image;
         simAiResultPreview = { image: result.image, label: it.label || "AI RENDER" };
         simLastAiResult = simAiResultPreview;
 
@@ -3918,7 +4256,7 @@
       setSimStatus(`AI BATCH COMPLETE — ${successCount} / ${garmentItems.length} RENDERED. USE AI RESULT AS MODEL TO BAKE.`, "ok");
       showToast(`AI BATCH COMPLETE (${successCount})`);
     } else {
-      setSimStatus("AI BATCH FAILED — TRY LOCAL MERGE OR CHECK API KEY", "err");
+      setSimStatus("AI BATCH FAILED — TRY LOCAL MERGE OR CHECK TOKEN/SPACE", "err");
       showToast("AI BATCH FAILED");
       if (getAiFallback()) await mergeLayersOntoModel({ saveToSlot: true, download: false });
     }
@@ -3956,7 +4294,7 @@
     setSimStatus(simCompareMode ? "A/B VIEW: SHOWING AI RENDER" : "A/B VIEW: SHOWING LOCAL LAYERS", "ok");
   }
 
-  /* MERGE LAYERS ONTO STATIC MODEL (unchanged local bake) */
+  /* MERGE LAYERS ONTO STATIC MODEL (local bake) */
   async function mergeLayersOntoModel({ saveToSlot = false, download = false } = {}) {
     const baseModel = staticModels.find(m => Number(m.slot) === activeStaticSlot) || staticModels[0];
     if (!baseModel || !baseModel.image) { showToast("NO STATIC MODEL TO MERGE ONTO"); return; }
@@ -4038,7 +4376,6 @@
     processingBar.classList.remove("active");
   }
 
-  /* PERSIST SIM LAYER STATE */
   async function persistSimState() {
     try {
       await dbPut(STORE_SIMSTATE, {
@@ -4157,7 +4494,7 @@
   if (simBlendSelect) simBlendSelect.addEventListener("change", () => { const l = getActiveSimLayer(); if (!l) return; l.blendMode = simBlendSelect.value; renderSimCanvas(); });
   if (simShadowCheck) simShadowCheck.addEventListener("change", () => { const l = getActiveSimLayer(); if (!l) return; l.shadow = simShadowCheck.checked; renderSimCanvas(); });
   if (simAutoMergeCheck) simAutoMergeCheck.addEventListener("change", () => { simAutoMergeOnAdd = simAutoMergeCheck.checked; showToast(simAutoMergeOnAdd ? "AUTO-MERGE ON ADD ENABLED" : "AUTO-MERGE ON ADD DISABLED"); });
-  if (simAutoAiRenderCheck) simAutoAiRenderCheck.addEventListener("change", () => { simAutoAiRenderOnAdd = simAutoAiRenderCheck.checked; showToast(simAutoAiRenderOnAdd ? "AUTO-AI-RENDER ON ADD (API CREDITS)" : "AUTO-AI-RENDER OFF"); });
+  if (simAutoAiRenderCheck) simAutoAiRenderCheck.addEventListener("change", () => { simAutoAiRenderOnAdd = simAutoAiRenderCheck.checked; showToast(simAutoAiRenderOnAdd ? "AUTO-AI-RENDER ON ADD" : "AUTO-AI-RENDER OFF"); });
 
   document.querySelectorAll("#simZoneBtns .zone-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -4219,7 +4556,6 @@
   document.getElementById("simMergeOntoModelBtn").addEventListener("click", async () => { await mergeLayersOntoModel({ saveToSlot: true, download: false }); });
   document.getElementById("simMergeExportBtn").addEventListener("click", async () => { await mergeLayersOntoModel({ saveToSlot: false, download: true }); });
 
-  // Path C AI render buttons
   document.getElementById("simAiRenderBtn").addEventListener("click", async () => { await renderSingleWithAI(); });
   document.getElementById("simAiRenderBatchBtn").addEventListener("click", async () => { await renderBatchWithAI(); });
   document.getElementById("simAiUseAsModelBtn").addEventListener("click", useAiResultAsModel);
@@ -4291,17 +4627,36 @@
   document.getElementById("simAddSelectedBtn").addEventListener("click", addSelectedWishlistToSimulation);
   document.getElementById("simAddAllFilteredBtn").addEventListener("click", addAllFilteredWishlistToSimulation);
 
-  // AI settings events
   document.getElementById("saveAiSettingsBtn").addEventListener("click", saveAiSettingsFromUI);
   document.getElementById("testAiConnectionBtn").addEventListener("click", async () => { saveAiSettingsFromUI(); await testAiConnection(); });
   document.getElementById("clearAiKeyBtn").addEventListener("click", () => {
     localStorage.removeItem(LS_AI_KEY);
     aiApiKeyInput.value = "";
-    aiStatusOutput.textContent = "API key cleared.";
+    aiStatusOutput.textContent = "Token / API key cleared.";
     aiStatusOutput.style.color = "var(--muted)";
     updateSimAiProviderBadge();
     showToast("AI KEY CLEARED");
   });
+
+  if (aiProviderSelect) {
+    aiProviderSelect.addEventListener("change", () => {
+      const p = aiProviderSelect.value;
+      if (p === "huggingface" && !aiApiKeyInput.value.startsWith("hf_")) {
+        aiApiKeyInput.placeholder = "hf_... (free Hugging Face token)";
+      } else if (p === "replicate") {
+        aiApiKeyInput.placeholder = "r8_... (Replicate API token)";
+      } else if (p === "fal") {
+        aiApiKeyInput.placeholder = "fal_... (fal.ai key)";
+      }
+    });
+  }
+  if (aiModelSelect) {
+    aiModelSelect.addEventListener("change", () => {
+      if (aiProviderSelect.value === "huggingface" && !aiHfSpaceInput.value.trim()) {
+        // leave blank to use preset automatically
+      }
+    });
+  }
 
   /* RENDER ALL / VIEW SWITCH */
   function renderAll() {
@@ -5205,9 +5560,9 @@
     globalCompressionSelect.value = localStorage.getItem(LS_COMP) || "640";
     defaultEngineSelect.value = localStorage.getItem(LS_ENGINE) || "ai";
     pinInput.value = "";
-    // AI settings
     aiProviderSelect.value = getAiProvider();
     aiModelSelect.value = getAiModel();
+    aiHfSpaceInput.value = getAiHfSpaceOverride();
     aiApiKeyInput.value = getAiKey();
     aiRenderQualitySelect.value = String(getAiQuality());
     aiRenderTimeoutInput.value = String(Number(getAiTimeout() / 1000));
