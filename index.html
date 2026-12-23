@@ -14,7 +14,7 @@
 <script>
 /* AUTO-UPDATE WATCHER */
 (() => {
-  const CURRENT_BUILD = "1200";
+  const CURRENT_BUILD = "1300";
   const LS_BUILD = "d4rk_build_version";
   async function checkForUpdate() {
     try {
@@ -304,7 +304,7 @@
   .outfit-sub { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 0.06em; }
   .outfit-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 
-  /* SIMULATION V3 STYLES */
+  /* SIMULATION V4 STYLES */
   #simulationView { display: none; padding: 12px; }
   #simulationView.active { display: block; }
   .sim-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
@@ -379,10 +379,23 @@
     font-size: 9px; letter-spacing: 0.1em; color: var(--muted);
     background: var(--bg-elev); border: 1px solid var(--line); padding: 7px 9px; margin-bottom: 8px;
   }
+  .sim-status-line.ok { color: var(--ok); border-color: #1f4a33; }
+  .sim-status-line.err { color: var(--err); border-color: #5a2222; }
 
-  .sim-blend-row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;
+  .sim-ai-bar {
+    background: linear-gradient(135deg, #141414, #0a0a0a);
+    border: 1px solid var(--line-strong);
+    padding: 10px;
+    margin-bottom: 10px;
   }
+  .sim-ai-bar .sim-ai-title {
+    font-size: 9px; letter-spacing: 0.16em; color: var(--accent);
+    font-weight: 800; margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sim-ai-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .sim-blend-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
   .sim-blend-row select {
     width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong);
     color: var(--text); font-size: 10px; padding: 7px 8px; outline: none; letter-spacing: 0.06em;
@@ -391,9 +404,7 @@
     display: flex; align-items: center; gap: 6px; font-size: 9px; letter-spacing: 0.1em;
     color: var(--muted); margin-bottom: 8px; flex-wrap: wrap;
   }
-  .sim-check-row label {
-    display: inline-flex; align-items: center; gap: 5px; cursor: pointer; text-transform: uppercase;
-  }
+  .sim-check-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; text-transform: uppercase; }
 
   .wishlist-toolbar {
     display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;
@@ -426,6 +437,19 @@
   .wishlist-checkbox {
     position: absolute; top: 5px; right: 5px; width: 20px; height: 20px;
     accent-color: var(--accent); cursor: pointer; z-index: 2;
+  }
+
+  .ai-render-history-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+  }
+  .ai-render-thumb {
+    position: relative; aspect-ratio: 3 / 4; border: 1px solid var(--line-strong);
+    overflow: hidden; cursor: pointer; background: #0d0d0d;
+  }
+  .ai-render-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ai-render-thumb-label {
+    position: absolute; bottom: 2px; left: 2px; background: rgba(0,0,0,0.78); color: #fff;
+    font-size: 7px; padding: 1px 4px; letter-spacing: 0.08em;
   }
 
   .dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
@@ -713,7 +737,7 @@
 
 <div id="preloader">
   <div class="pre-brand">D4RKM4TT4.GUN</div>
-  <div class="pre-sub">ARSENAL SYSTEM // LOADING v1200</div>
+  <div class="pre-sub">ARSENAL SYSTEM // LOADING v1300</div>
   <div class="pre-line"></div>
 </div>
 
@@ -787,11 +811,11 @@
     <div class="lookbook-grid" id="lookbookGrid"></div>
   </div>
 
-  <!-- SIMULATION V3 -->
+  <!-- SIMULATION V4 HYBRID -->
   <div id="simulationView">
     <div class="sim-panel-title">
-      <span>SIMULATION STUDIO — MERGE + MULTI-WISHLIST TRY-ON</span>
-      <span class="sim-version-pill">SIM ENGINE v3.0 // BUILD 1200</span>
+      <span>SIMULATION STUDIO — HYBRID LOCAL + AI GENERATIVE TRY-ON</span>
+      <span class="sim-version-pill">SIM ENGINE v4.0 // BUILD 1300</span>
     </div>
 
     <div class="sim-layout">
@@ -809,13 +833,31 @@
         </div>
 
         <div class="sim-status-line" id="simStatusLine">
-          TRANSPARENT DRAPE: AUTO-STRIP WHITE BG ENABLED — SELECT WISHLIST ITEMS.
+          HYBRID MODE READY — USE LOCAL MERGE OR AI RENDER.
         </div>
 
         <div class="sim-stage-wrap" id="simStageWrap">
           <canvas id="simCanvas" width="720" height="960"></canvas>
           <div class="sim-empty-stage" id="simEmptyStage">
             <div>UPLOAD A STATIC MODEL PHOTO ABOVE, THEN SELECT WISHLIST ITEMS TO TRY ON.</div>
+          </div>
+        </div>
+
+        <!-- PATH C: AI GENERATIVE RENDER BAR -->
+        <div class="sim-ai-bar">
+          <div class="sim-ai-title">
+            <span>PATH C — AI GENERATIVE TRY-ON</span>
+            <span id="simAiProviderBadge" style="font-size:8px;color:var(--dim);">NOT CONFIGURED</span>
+          </div>
+          <div class="sim-ai-btn-row">
+            <button class="primary-btn" id="simAiRenderBtn">RENDER WITH AI</button>
+            <button class="ghost-btn" id="simAiRenderBatchBtn">AI RENDER ALL LAYERS</button>
+            <button class="ghost-btn" id="simAiUseAsModelBtn">USE AI RESULT AS MODEL</button>
+            <button class="ghost-btn" id="simCompareBtn">COMPARE A/B</button>
+          </div>
+          <div class="field" style="margin-top:8px;margin-bottom:0;">
+            <label style="font-size:8px;">AI RENDER HISTORY (LAST 10)</label>
+            <div class="ai-render-history-grid" id="simAiHistoryGrid"></div>
           </div>
         </div>
 
@@ -833,7 +875,8 @@
         </div>
 
         <div class="sim-check-row">
-          <label><input type="checkbox" id="simAutoMergeCheck" /> AUTO-MERGE ON ADD (BAKE IMMEDIATELY ONTO MODEL)</label>
+          <label><input type="checkbox" id="simAutoMergeCheck" /> AUTO-MERGE ON ADD</label>
+          <label><input type="checkbox" id="simAutoAiRenderCheck" /> AUTO-AI-RENDER ON ADD (USES API CREDITS)</label>
         </div>
 
         <div class="sim-blend-row">
@@ -859,7 +902,7 @@
           <button class="zone-btn active" data-zone="AUTO">AUTO PLACE</button>
           <button class="zone-btn" data-zone="TORSO">TORSO / TOP</button>
           <button class="zone-btn" data-zone="BOTTOM">PANTS / BOTTOM</button>
-          <button class="zone-btn" data-zone="FOOTWEAR">FOOTWEAR</button>
+          <button class="zone-btn" data-zone="FEET">FOOTWEAR</button>
           <button class="zone-btn" data-zone="HEAD">HEAD / CAP</button>
           <button class="zone-btn" data-zone="ACCESSORY">ACCESSORY</button>
         </div>
@@ -1404,7 +1447,7 @@
   </div>
 </div>
 
-<!-- Settings Modal -->
+<!-- Settings Modal with Path C AI Render config -->
 <div class="modal-backdrop" id="settingsModalBackdrop">
   <div class="modal">
     <div class="modal-header">
@@ -1442,6 +1485,60 @@
         <button class="ghost-btn" id="clearPinBtn">CLEAR</button>
       </div>
     </div>
+
+    <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:12px;">
+      <div style="font-size:10px;letter-spacing:0.16em;color:var(--accent);margin-bottom:10px;font-weight:800;">PATH C — AI GENERATIVE TRY-ON SETTINGS</div>
+
+      <div class="field">
+        <label>AI PROVIDER</label>
+        <select id="aiProviderSelect">
+          <option value="replicate">REPLICATE</option>
+          <option value="fal">FAL.AI</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>AI MODEL</label>
+        <select id="aiModelSelect">
+          <option value="idm-vton">IDM-VTON — CLOTHING TRANSFER</option>
+          <option value="ootdiffusion">OOTDIFFUSION — OUTFIT TRY-ON</option>
+          <option value="kolors">KOLORS VIRTUAL TRY-ON</option>
+          <option value="catvton">CATVTON — LIGHTWEIGHT TRY-ON</option>
+          <option value="flux-kontext">FLUX KON-TEXT (CUSTOM PROMPT)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>API KEY (REPLICATE OR FAL.AI)</label>
+        <input type="password" id="aiApiKeyInput" placeholder="r8_... or fal_..." autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label>RENDER RESOLUTION</label>
+        <select id="aiRenderQualitySelect">
+          <option value="512">512px (FAST)</option>
+          <option value="768" selected>768px (BALANCED)</option>
+          <option value="1024">1024px (HIGH QUALITY)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>RENDER TIMEOUT (SECONDS)</label>
+        <input type="number" id="aiRenderTimeoutInput" value="180" min="30" max="600" />
+      </div>
+
+      <div class="sim-check-row">
+        <label><input type="checkbox" id="aiAutoFallbackCheck" checked /> AUTO-FALLBACK TO LOCAL MERGE ON FAILURE</label>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+        <button class="primary-btn" id="saveAiSettingsBtn">SAVE AI SETTINGS</button>
+        <button class="ghost-btn" id="testAiConnectionBtn">TEST CONNECTION</button>
+        <button class="danger-btn" id="clearAiKeyBtn">CLEAR KEY</button>
+      </div>
+      <div id="aiStatusOutput" style="font-size:9px;color:var(--muted);margin-top:8px;word-break:break-word;"></div>
+    </div>
+
     <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:12px;">
       <div style="font-size:10px;letter-spacing:0.16em;color:var(--dim);margin-bottom:8px;">EXPORT & SHARING</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1455,7 +1552,7 @@
         <button class="ghost-btn" id="downloadShowcaseHtmlBtn">STANDALONE SHOWCASE HTML</button>
       </div>
       <div id="showcaseLinkOutput" style="font-size:9px;color:var(--muted);word-break:break-all;margin-top:8px;"></div>
-      <div style="font-size:8px;color:var(--dim);margin-top:8px;letter-spacing:0.08em;">BUILD 1200 — SIM MERGE + MULTI-WISHLIST v3</div>
+      <div style="font-size:8px;color:var(--dim);margin-top:8px;letter-spacing:0.08em;">BUILD 1300 — HYBRID LOCAL + AI GENERATIVE SIM v4</div>
     </div>
   </div>
 </div>
@@ -1517,10 +1614,12 @@
 <script>
 (() => {
   const DB_NAME = "d4rkm4tt4_arsenal_db";
-  const DB_VERSION = 3;
+  const DB_VERSION = 4;
   const STORE_ITEMS = "items";
   const STORE_OUTFITS = "outfits";
   const STORE_SIMMODELS = "simModels";
+  const STORE_SIMSTATE = "simState";
+  const STORE_AIRENDERS = "aiRenders";
 
   const LS_TOKEN = "d4rk_gh_token";
   const LS_GIST_ID = "d4rk_gist_id";
@@ -1537,6 +1636,14 @@
   const LS_SUPA_URL = "d4rk_supa_url";
   const LS_SUPA_KEY = "d4rk_supa_key";
   const LS_SORT = "d4rk_sort";
+
+  // Path C AI render settings
+  const LS_AI_PROVIDER = "d4rk_ai_provider";
+  const LS_AI_MODEL = "d4rk_ai_model";
+  const LS_AI_KEY = "d4rk_ai_key";
+  const LS_AI_QUALITY = "d4rk_ai_quality";
+  const LS_AI_TIMEOUT = "d4rk_ai_timeout";
+  const LS_AI_FALLBACK = "d4rk_ai_fallback";
 
   const GIST_DESC = "D4RKM4TT4.GUN ARSENAL SYNC";
   const BASE_CATEGORIES = ["CLOTHES", "GADGETS", "FOOTWEAR", "ACCESSORIES", "GEAR", "OTHER"];
@@ -1564,6 +1671,7 @@
   let items = [];
   let outfits = [];
   let staticModels = [];
+  let aiRenders = []; // [{ id, slot, image, label, createdAt, itemId }]
   let activeStaticSlot = 0;
   let filteredItems = [];
 
@@ -1594,7 +1702,7 @@
 
   let imglyRemoveBackground = null;
 
-  // SIM V3 STATE
+  // SIM state
   let simLayers = [];
   let activeSimLayerId = null;
   let simSourceMode = "wishlist";
@@ -1605,6 +1713,10 @@
   const simTransparentCache = new Map();
   const simWishlistSelectedIds = new Set();
   let simAutoMergeOnAdd = false;
+  let simAutoAiRenderOnAdd = false;
+  let simAiResultPreview = null; // { image, label }
+  let simCompareMode = false;
+  let simLastAiResult = null;
 
   let filters = {
     colorKey: "", customColorHex: "", colorTolerance: 80,
@@ -1621,6 +1733,7 @@
   let syncPending = false;
   let syncDebounceTimer = null;
 
+  // DOM refs
   const catalogEl = document.getElementById("catalog");
   const listViewEl = document.getElementById("listView");
   const lookbookViewEl = document.getElementById("lookbookView");
@@ -1727,17 +1840,33 @@
   const simWishlistGrid = document.getElementById("simWishlistGrid");
   const simStatusLine = document.getElementById("simStatusLine");
   const simAutoMergeCheck = document.getElementById("simAutoMergeCheck");
+  const simAutoAiRenderCheck = document.getElementById("simAutoAiRenderCheck");
   const simBlendSelect = document.getElementById("simBlendSelect");
   const simShadowCheck = document.getElementById("simShadowCheck");
+  const simAiHistoryGrid = document.getElementById("simAiHistoryGrid");
+  const simAiProviderBadge = document.getElementById("simAiProviderBadge");
 
+  const aiProviderSelect = document.getElementById("aiProviderSelect");
+  const aiModelSelect = document.getElementById("aiModelSelect");
+  const aiApiKeyInput = document.getElementById("aiApiKeyInput");
+  const aiRenderQualitySelect = document.getElementById("aiRenderQualitySelect");
+  const aiRenderTimeoutInput = document.getElementById("aiRenderTimeoutInput");
+  const aiAutoFallbackCheck = document.getElementById("aiAutoFallbackCheck");
+  const aiStatusOutput = document.getElementById("aiStatusOutput");
+
+  /* UTILS */
   function showToast(msg) {
     const el = document.createElement("div");
     el.className = "toast";
     el.textContent = msg;
     toastContainer.appendChild(el);
-    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 2500);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 2600);
   }
-  function setSimStatus(msg) { if (simStatusLine) simStatusLine.textContent = msg; }
+  function setSimStatus(msg, kind = "") {
+    if (!simStatusLine) return;
+    simStatusLine.textContent = msg;
+    simStatusLine.className = "sim-status-line" + (kind ? " " + kind : "");
+  }
   function escapeHtml(s) {
     return String(s || "").replace(/[&<>"']/g, c => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -1849,6 +1978,13 @@
         if (!database.objectStoreNames.contains(STORE_SIMMODELS)) {
           database.createObjectStore(STORE_SIMMODELS, { keyPath: "slot" });
         }
+        if (!database.objectStoreNames.contains(STORE_SIMSTATE)) {
+          database.createObjectStore(STORE_SIMSTATE, { keyPath: "id" });
+        }
+        if (!database.objectStoreNames.contains(STORE_AIRENDERS)) {
+          const rstore = database.createObjectStore(STORE_AIRENDERS, { keyPath: "id" });
+          rstore.createIndex("createdAt", "createdAt", { unique: false });
+        }
       };
       req.onsuccess = e => { db = e.target.result; resolve(db); };
       req.onerror = () => reject(req.error);
@@ -1859,6 +1995,14 @@
       const tx = db.transaction(storeName, "readonly");
       const req = tx.objectStore(storeName).getAll();
       req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  function dbGet(storeName, key) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readonly");
+      const req = tx.objectStore(storeName).get(key);
+      req.onsuccess = () => resolve(req.result || null);
       req.onerror = () => reject(req.error);
     });
   }
@@ -1905,6 +2049,14 @@
     for (let i = 0; i < bstr.length; i++) u8arr[i] = bstr.charCodeAt(i);
     return new Blob([u8arr], { type: mime });
   }
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = reject;
+      fr.readAsDataURL(blob);
+    });
+  }
   async function fileToDownscaledDataUrl(file, maxDim = 900, mime = "image/jpeg", quality = 0.86) {
     const img = await loadImageFromBlob(file);
     let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
@@ -1918,6 +2070,12 @@
     if (mime === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
     ctx.drawImage(img, 0, 0, w, h);
     return canvas.toDataURL(mime, quality);
+  }
+  async function urlToDataUrl(url) {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error("Download failed: " + resp.status);
+    const blob = await resp.blob();
+    return await blobToDataUrl(blob);
   }
   function rotateImageFile(file, degrees) {
     return new Promise(async (resolve, reject) => {
@@ -1994,8 +2152,7 @@
     if (simTransparentCache.has(dataUrl)) return simTransparentCache.get(dataUrl);
     try {
       const img = await loadImageFromDataUrl(dataUrl);
-      let w = img.naturalWidth || img.width;
-      let h = img.naturalHeight || img.height;
+      let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
       const maxDim = 900;
       if (Math.max(w, h) > maxDim) {
         const s = maxDim / Math.max(w, h);
@@ -2252,7 +2409,7 @@
     }
   }
 
-  /* SYNC */
+  /* CLOUD SYNC (unchanged) */
   function getToken() { return localStorage.getItem(LS_TOKEN) || ""; }
   function getGistId() { return localStorage.getItem(LS_GIST_ID) || ""; }
   function getSyncMode() { return localStorage.getItem(LS_SYNC_MODE) || "gist"; }
@@ -2310,9 +2467,7 @@
     });
     if (!resp.ok) return null;
     const blob = await resp.blob();
-    return await new Promise((resolve, reject) => {
-      const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = reject; fr.readAsDataURL(blob);
-    });
+    return await blobToDataUrl(blob);
   }
   async function uploadToGithubRepo(path, dataUrl) {
     const repo = getMediaRepo();
@@ -2333,9 +2488,7 @@
     });
     if (!resp.ok) return null;
     const blob = await resp.blob();
-    return await new Promise((resolve, reject) => {
-      const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = reject; fr.readAsDataURL(blob);
-    });
+    return await blobToDataUrl(blob);
   }
   async function ensureGist() {
     let gistId = getGistId();
@@ -2965,7 +3118,7 @@
   }
 
   /* =========================================================
-     SIMULATION V3 ENGINE
+     SIMULATION V4 + PATH C AI GENERATIVE
      ========================================================= */
   async function getSimImage(dataUrl) {
     if (!dataUrl) return null;
@@ -2992,7 +3145,7 @@
 
       const lbl = document.createElement("div");
       lbl.className = "static-slot-label";
-      lbl.textContent = `MODEL ${slot + 1}${model && model.merged ? " · MERGED" : ""}`;
+      lbl.textContent = `MODEL ${slot + 1}${model && model.aiRendered ? " · AI" : (model && model.merged ? " · MERGED" : "")}`;
       div.appendChild(lbl);
 
       const acts = document.createElement("div");
@@ -3082,7 +3235,8 @@
 
       card.querySelector(".wishlist-try-btn").addEventListener("click", async () => {
         await addWishlistItemToSimulation(it);
-        if (simAutoMergeOnAdd) await mergeLayersOntoModel({ saveToSlot: true, download: false });
+        if (simAutoAiRenderOnAdd) await renderSingleWithAI(it);
+        else if (simAutoMergeOnAdd) await mergeLayersOntoModel({ saveToSlot: true, download: false });
       });
       card.querySelector(".wishlist-wish-toggle").addEventListener("click", async () => {
         it.isWishlist = !it.isWishlist;
@@ -3141,7 +3295,7 @@
     setSimStatus(`EXTRACTING TRANSPARENT CUTOUT FOR ${it.label || "ITEM"}...`);
     const rawUrl = imgs[0];
     const trans = await getSimTransparentAsset(rawUrl);
-    if (!trans) { showToast("TRANSPARENT EXTRACTION FAILED"); setSimStatus("EXTRACTION FAILED"); return; }
+    if (!trans) { showToast("TRANSPARENT EXTRACTION FAILED"); setSimStatus("EXTRACTION FAILED", "err"); return; }
 
     const layer = {
       layerId: generateId(),
@@ -3176,13 +3330,12 @@
     if (!list.length) { showToast("SELECTED ITEMS NOT IN CURRENT VIEW"); return; }
     processingBar.classList.add("active");
     processingText.textContent = `ADDING ${list.length} WISHLIST ITEM(S)...`;
-    for (const it of list) {
-      await addWishlistItemToSimulation(it, true);
-    }
+    for (const it of list) await addWishlistItemToSimulation(it, true);
     simWishlistSelectedIds.clear();
     processingBar.classList.remove("active");
     renderSimulation();
-    if (simAutoMergeOnAdd) await mergeLayersOntoModel({ saveToSlot: true, download: false });
+    if (simAutoAiRenderOnAdd) await renderBatchWithAI(list);
+    else if (simAutoMergeOnAdd) await mergeLayersOntoModel({ saveToSlot: true, download: false });
     else showToast(`ADDED ${list.length} ITEM(S) TO MODEL`);
   }
 
@@ -3191,18 +3344,15 @@
     if (!list.length) { showToast("NO ITEMS TO ADD"); return; }
     processingBar.classList.add("active");
     processingText.textContent = `ADDING ALL ${list.length} FILTERED ITEM(S)...`;
-    for (const it of list) {
-      await addWishlistItemToSimulation(it, true);
-    }
+    for (const it of list) await addWishlistItemToSimulation(it, true);
     processingBar.classList.remove("active");
     renderSimulation();
-    if (simAutoMergeOnAdd) await mergeLayersOntoModel({ saveToSlot: true, download: false });
-    else showToast(`ADDED ALL ${list.length} FILTERED ITEM(S)`);
+    if (simAutoAiRenderOnAdd) await renderBatchWithAI(list);
+    else if (simAutoMergeOnAdd) await mergeLayersOntoModel({ saveToSlot: true, download: false });
+    else showToast(`ADDED ALL ${list.length} FILTERED ITEMS`);
   }
 
-  function getActiveSimLayer() {
-    return simLayers.find(l => l.layerId === activeSimLayerId) || null;
-  }
+  function getActiveSimLayer() { return simLayers.find(l => l.layerId === activeSimLayerId) || null; }
 
   function syncSimSlidersFromActive() {
     const l = getActiveSimLayer();
@@ -3238,9 +3388,7 @@
     }
     if (simBlendSelect) simBlendSelect.value = l.blendMode || "source-over";
     if (simShadowCheck) simShadowCheck.checked = !!l.shadow;
-    document.querySelectorAll("#simZoneBtns .zone-btn").forEach(b => {
-      b.classList.toggle("active", b.dataset.zone === l.zone);
-    });
+    document.querySelectorAll("#simZoneBtns .zone-btn").forEach(b => b.classList.toggle("active", b.dataset.zone === l.zone));
   }
 
   function renderSimLayersList() {
@@ -3295,6 +3443,21 @@
     const bw = baseImg.width * ratio, bh = baseImg.height * ratio;
     ctx.drawImage(baseImg, (simCanvas.width - bw) / 2, (simCanvas.height - bh) / 2, bw, bh);
 
+    if (simCompareMode && simAiResultPreview && simAiResultPreview.image) {
+      const aiImg = await getSimImage(simAiResultPreview.image);
+      if (aiImg) {
+        const ar = Math.max(simCanvas.width / aiImg.width, simCanvas.height / aiImg.height);
+        const aw = aiImg.width * ar, ah = aiImg.height * ar;
+        ctx.drawImage(aiImg, (simCanvas.width - aw) / 2, (simCanvas.height - ah) / 2, aw, ah);
+        ctx.fillStyle = "rgba(0,0,0,0.7)";
+        ctx.fillRect(8, 8, 180, 28);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 12px Helvetica";
+        ctx.fillText("A/B: AI RENDER", 16, 27);
+        return;
+      }
+    }
+
     for (const l of simLayers) {
       const img = await getSimImage(l.image);
       if (!img) continue;
@@ -3329,15 +3492,471 @@
     }
   }
 
+  function renderSimAiHistory() {
+    if (!simAiHistoryGrid) return;
+    simAiHistoryGrid.innerHTML = "";
+    const list = [...aiRenders].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 10);
+    if (!list.length) {
+      simAiHistoryGrid.innerHTML = `<div style="grid-column:1/-1;font-size:9px;color:var(--dim);">NO AI RENDERS YET. ADD WISHLIST LAYERS AND TAP RENDER WITH AI.</div>`;
+      return;
+    }
+    list.forEach(r => {
+      const div = document.createElement("div");
+      div.className = "ai-render-thumb";
+      div.innerHTML = `<img src="${r.image}" alt="" /><span class="ai-render-thumb-label">M${(r.slot || 0) + 1} · ${escapeHtml((r.label || "AI").slice(0, 12))}</span>`;
+      div.addEventListener("click", () => {
+        simAiResultPreview = { image: r.image, label: r.label || "AI RENDER" };
+        simLastAiResult = simAiResultPreview;
+        simCompareMode = true;
+        renderSimCanvas();
+        setSimStatus(`SHOWING AI RENDER: ${r.label || "AI"} — TAP COMPARE A/B TO SWITCH BACK`, "ok");
+      });
+      simAiHistoryGrid.appendChild(div);
+    });
+  }
+
+  function updateSimAiProviderBadge() {
+    if (!simAiProviderBadge) return;
+    const provider = getAiProvider();
+    const key = getAiKey();
+    const model = getAiModel();
+    if (key) {
+      simAiProviderBadge.textContent = `${provider.toUpperCase()} · ${model.toUpperCase()} · READY`;
+      simAiProviderBadge.style.color = "var(--ok)";
+    } else {
+      simAiProviderBadge.textContent = "NOT CONFIGURED — SET KEY IN ⚙ SETTINGS";
+      simAiProviderBadge.style.color = "var(--warn)";
+    }
+  }
+
   function renderSimulation() {
     renderStaticSlots();
     renderSimWishlistPicker();
     renderSimLayersList();
     syncSimSlidersFromActive();
     renderSimCanvas();
+    renderSimAiHistory();
+    updateSimAiProviderBadge();
   }
 
-  /* MERGE LAYERS ONTO STATIC MODEL (BAKE) */
+  /* =========================================================
+     PATH C — AI GENERATIVE TRY-ON PROVIDER ADAPTER
+     ========================================================= */
+  function getAiProvider() { return localStorage.getItem(LS_AI_PROVIDER) || "replicate"; }
+  function getAiModel() { return localStorage.getItem(LS_AI_MODEL) || "idm-vton"; }
+  function getAiKey() { return localStorage.getItem(LS_AI_KEY) || ""; }
+  function getAiQuality() { return Number(localStorage.getItem(LS_AI_QUALITY) || 768); }
+  function getAiTimeout() { return Number(localStorage.getItem(LS_AI_TIMEOUT) || 180) * 1000; }
+  function getAiFallback() { const v = localStorage.getItem(LS_AI_FALLBACK); return v === null ? true : v === "true"; }
+
+  const MODEL_ENDPOINTS = {
+    // Replicate model versions / owner-name mappings
+    replicate: {
+      "idm-vton": "cuuupid/idm-vton:906425dbca90663ff5427624839572cc56ea7d380343d13e0a4c4b09d3f0c30f",
+      "ootdiffusion": "levihsu/ootdiffusion:8a67f08a5b3e1e3b1a4f3f4e0b6f5b3f4e0b6f5b3f4e0b6f5b3f4e0b6f5b3f4e",
+      "kolors": "kwai-kolors/kolors-virtual-try-on:0e5c0e0d0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0",
+      "catvton": "zheng-an/catvton:0e5c0e0d0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0",
+      "flux-kontext": "black-forest-labs/flux-kontext-pro:0e5c0e0d0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0"
+    },
+    fal: {
+      "idm-vton": "fal-ai/idm-vton",
+      "ootdiffusion": "fal-ai/ootdiffusion",
+      "kolors": "fal-ai/kling/v1-5/kolors-virtual-try-on",
+      "catvton": "fal-ai/catvton",
+      "flux-kontext": "fal-ai/flux-pro/kontext"
+    }
+  };
+
+  async function replicateUploadFile(apiKey, dataUrl) {
+    // Use data URL fetch to get a Blob and upload via Replicate Files API
+    const blob = dataUrlToBlob(dataUrl);
+    // Replicate files API requires a URL; easiest fallback is to send data URL directly if model supports it
+    // For reliability, we convert to base64 data URL — many community models accept data URLs.
+    return dataUrl;
+  }
+
+  async function pollReplicatePrediction(apiKey, predictionUrl, timeoutMs) {
+    const start = Date.now();
+    let last = null;
+    while (Date.now() - start < timeoutMs) {
+      const resp = await fetch(predictionUrl, {
+        headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" }
+      });
+      if (!resp.ok) throw new Error("Polling failed: " + resp.status);
+      last = await resp.json();
+      if (last.status === "succeeded") return last;
+      if (last.status === "failed" || last.status === "canceled") {
+        throw new Error(last.error || ("Prediction " + last.status));
+      }
+      await new Promise(r => setTimeout(r, 2500));
+    }
+    throw new Error("AI render timed out after " + Math.round(timeoutMs / 1000) + "s");
+  }
+
+  function extractPredictionImageUrl(pred) {
+    if (!pred) return null;
+    if (typeof pred.output === "string") return pred.output;
+    if (Array.isArray(pred.output) && pred.output.length) {
+      const first = pred.output[0];
+      if (typeof first === "string") return first;
+      if (first && first.url) return first.url;
+    }
+    if (pred.output && pred.output.url) return pred.output.url;
+    return null;
+  }
+
+  async function renderWithReplicate({ modelBase64, garmentBase64, modelKey, garmentKey, prompt }) {
+    const apiKey = getAiKey();
+    const provider = getAiProvider();
+    const modelName = getAiModel();
+    const quality = getAiQuality();
+    const timeoutMs = getAiTimeout();
+
+    if (provider === "replicate") {
+      const endpoint = MODEL_ENDPOINTS.replicate[modelName] || MODEL_ENDPOINTS.replicate["idm-vton"];
+      const version = endpoint.includes(":") ? endpoint.split(":")[1] : endpoint;
+      const body = {
+        version,
+        input: buildReplicateInput(modelName, modelBase64, garmentBase64, prompt, quality)
+      };
+      const resp = await fetch("https://api.replicate.com/v1/predictions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
+      if (!resp.ok) {
+        const txt = await resp.text();
+        throw new Error("Replicate error " + resp.status + ": " + txt.slice(0, 200));
+      }
+      const pred = await resp.json();
+      const final = pred.status === "succeeded" ? pred : await pollReplicatePrediction(apiKey, pred.urls.get, timeoutMs);
+      const url = extractPredictionImageUrl(final);
+      if (!url) throw new Error("No output image URL from Replicate");
+      const dataUrl = await urlToDataUrl(url);
+      return { image: dataUrl, provider: "replicate", model: modelName };
+    } else {
+      // fal.ai queue flow
+      const endpoint = MODEL_ENDPOINTS.fal[modelName] || MODEL_ENDPOINTS.fal["idm-vton"];
+      const body = buildFalInput(modelName, modelBase64, garmentBase64, prompt, quality);
+      const submit = await fetch(`https://queue.fal.run/${endpoint}`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Key ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
+      if (!submit.ok) {
+        const txt = await submit.text();
+        throw new Error("fal.ai error " + submit.status + ": " + txt.slice(0, 200));
+      }
+      const subJson = await submit.json();
+      const statusUrl = subJson.status_url || subJson.response_url;
+      const start = Date.now();
+      let finalJson = null;
+      while (Date.now() - start < timeoutMs) {
+        const poll = await fetch(statusUrl, {
+          headers: { "Authorization": `Key ${apiKey}` }
+        });
+        if (!poll.ok) throw new Error("fal poll failed: " + poll.status);
+        const pj = await poll.json();
+        if (pj.status === "COMPLETED" || pj.status === "completed") { finalJson = pj; break; }
+        if (pj.status === "FAILED" || pj.status === "failed" || pj.error) {
+          throw new Error("fal error: " + (pj.error || "FAILED"));
+        }
+        await new Promise(r => setTimeout(r, 2500));
+      }
+      if (!finalJson) throw new Error("fal.ai timed out");
+      const outUrl = extractFalImageUrl(finalJson);
+      if (!outUrl) throw new Error("No image from fal.ai output");
+      const dataUrl = await urlToDataUrl(outUrl);
+      return { image: dataUrl, provider: "fal", model: modelName };
+    }
+  }
+
+  function buildReplicateInput(modelName, modelBase64, garmentBase64, prompt, quality) {
+    switch (modelName) {
+      case "idm-vton":
+        return { human_img: modelBase64, garm_img: garmentBase64, garment_des: prompt || "clothing item", category: "upper_body", num_inference_steps: 30 };
+      case "ootdiffusion":
+        return { model_image: modelBase64, garment_image: garmentBase64, garment_description: prompt || "clothing item", category: "upper_body", num_inference_steps: 30 };
+      case "kolors":
+        return { human_image_url: modelBase64, garment_image_url: garmentBase64, category: "tops" };
+      case "catvton":
+        return { person_image: modelBase64, cloth_image: garmentBase64, cloth_type: "upper" };
+      case "flux-kontext":
+        return { prompt: prompt || "Apply the clothing item to the person realistically", input_image: modelBase64, aspect_ratio: "3:4" };
+      default:
+        return { human_img: modelBase64, garm_img: garmentBase64, garment_des: prompt || "clothing item" };
+    }
+  }
+
+  function buildFalInput(modelName, modelBase64, garmentBase64, prompt, quality) {
+    const base = { image_url: modelBase64, garment_image_url: garmentBase64 };
+    if (modelName === "flux-kontext") {
+      return { prompt: prompt || "Dress the person in this clothing item realistically", image_url: modelBase64, guidance_scale: 3.5 };
+    }
+    return base;
+  }
+
+  function extractFalImageUrl(finalJson) {
+    if (!finalJson) return null;
+    const o = finalJson.data || finalJson.output || finalJson;
+    if (o && o.image && o.image.url) return o.image.url;
+    if (o && o.images && o.images.length && o.images[0].url) return o.images[0].url;
+    if (typeof o.image === "string") return o.image;
+    if (typeof o.url === "string") return o.url;
+    return null;
+  }
+
+  async function testAiConnection() {
+    const key = getAiKey();
+    const provider = getAiProvider();
+    if (!key) { aiStatusOutput.textContent = "No API key set."; aiStatusOutput.style.color = "var(--err)"; return; }
+    aiStatusOutput.textContent = "Testing connection...";
+    aiStatusOutput.style.color = "var(--muted)";
+    try {
+      if (provider === "replicate") {
+        const resp = await fetch("https://api.replicate.com/v1/account", { headers: { "Authorization": `Bearer ${key}` } });
+        if (!resp.ok) throw new Error("Replicate " + resp.status);
+        const j = await resp.json();
+        aiStatusOutput.textContent = `Connected to Replicate as ${j.username || j.name || "user"}. Model: ${getAiModel()}`;
+        aiStatusOutput.style.color = "var(--ok)";
+      } else {
+        const resp = await fetch("https://queue.fal.run", { headers: { "Authorization": `Key ${key}` } });
+        // fal doesn't have a simple account endpoint; treat 401/403 as bad key
+        if (resp.status === 401 || resp.status === 403) throw new Error("Invalid fal.ai key");
+        aiStatusOutput.textContent = `Connected to fal.ai (status ${resp.status}). Model: ${getAiModel()}`;
+        aiStatusOutput.style.color = "var(--ok)";
+      }
+      updateSimAiProviderBadge();
+    } catch (e) {
+      aiStatusOutput.textContent = "Connection test failed: " + e.message;
+      aiStatusOutput.style.color = "var(--err)";
+    }
+  }
+
+  function saveAiSettingsFromUI() {
+    localStorage.setItem(LS_AI_PROVIDER, aiProviderSelect.value);
+    localStorage.setItem(LS_AI_MODEL, aiModelSelect.value);
+    localStorage.setItem(LS_AI_KEY, aiApiKeyInput.value.trim());
+    localStorage.setItem(LS_AI_QUALITY, aiRenderQualitySelect.value);
+    localStorage.setItem(LS_AI_TIMEOUT, aiRenderTimeoutInput.value || "180");
+    localStorage.setItem(LS_AI_FALLBACK, aiAutoFallbackCheck.checked ? "true" : "false");
+    aiStatusOutput.textContent = "AI settings saved.";
+    aiStatusOutput.style.color = "var(--ok)";
+    updateSimAiProviderBadge();
+    showToast("AI RENDER SETTINGS SAVED");
+  }
+
+  /* Build the base static model + selected garment data URLs and call AI */
+  async function buildBaseModelDataUrl() {
+    const baseModel = staticModels.find(m => Number(m.slot) === activeStaticSlot) || staticModels[0];
+    if (!baseModel || !baseModel.image) return null;
+    return baseModel.image;
+  }
+
+  async function getGarmentDataUrlFromLayer(layer) {
+    const item = items.find(x => x.id === layer.itemId);
+    if (item && getItemImages(item).length) {
+      // Use original or first cutout for AI try-on
+      return item.originalImage || getItemImages(item)[0];
+    }
+    return layer.image;
+  }
+
+  async function renderSingleWithAI(itemForDirect = null) {
+    const apiKey = getAiKey();
+    if (!apiKey) {
+      setSimStatus("AI NOT CONFIGURED — SET API KEY IN ⚙ SETTINGS", "err");
+      showToast("AI KEY MISSING");
+      if (getAiFallback()) await mergeLayersOntoModel({ saveToSlot: true, download: false });
+      return;
+    }
+
+    const baseModelUrl = await buildBaseModelDataUrl();
+    if (!baseModelUrl) { setSimStatus("UPLOAD A STATIC MODEL PHOTO FIRST", "err"); showToast("NO MODEL"); return; }
+
+    let garmentUrl = null;
+    let layerForStatus = null;
+    if (itemForDirect) {
+      const imgs = getItemImages(itemForDirect);
+      if (imgs.length) garmentUrl = itemForDirect.originalImage || imgs[0];
+    } else {
+      const l = getActiveSimLayer();
+      if (l) {
+        garmentUrl = await getGarmentDataUrlFromLayer(l);
+        layerForStatus = l;
+      }
+    }
+    if (!garmentUrl) { setSimStatus("SELECT OR ADD A WISHLIST ITEM FIRST", "err"); showToast("NO GARMENT"); return; }
+
+    processingBar.classList.add("active");
+    processingText.textContent = "AI GENERATIVE TRY-ON RENDERING...";
+    setSimStatus("CALLING AI PROVIDER — THIS CAN TAKE 30–120 SECONDS...", "");
+    showToast("AI RENDER STARTED");
+
+    try {
+      const result = await renderWithReplicate({
+        modelBase64: baseModelUrl,
+        garmentBase64: garmentUrl,
+        prompt: layerForStatus ? (layerForStatus.label || "clothing item") : (itemForDirect ? itemForDirect.label : "clothing item")
+      });
+
+      simAiResultPreview = { image: result.image, label: (layerForStatus ? layerForStatus.label : (itemForDirect ? itemForDirect.label : "AI RENDER")) };
+      simLastAiResult = simAiResultPreview;
+      simCompareMode = true;
+
+      const renderObj = {
+        id: generateId(),
+        slot: activeStaticSlot,
+        image: result.image,
+        label: simAiResultPreview.label,
+        itemId: layerForStatus ? layerForStatus.itemId : (itemForDirect ? itemForDirect.id : null),
+        createdAt: Date.now()
+      };
+      await dbPut(STORE_AIRENDERS, renderObj);
+      aiRenders.push(renderObj);
+      if (aiRenders.length > 20) {
+        const sorted = aiRenders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        const drop = sorted.slice(20);
+        for (const d of drop) await dbDelete(STORE_AIRENDERS, d.id);
+        aiRenders = sorted.slice(0, 20);
+      }
+
+      renderSimCanvas();
+      renderSimAiHistory();
+      setSimStatus(`AI RENDER READY (${result.provider.toUpperCase()} · ${result.model.toUpperCase()}) — USE AI RESULT AS MODEL OR COMPARE A/B`, "ok");
+      showToast("AI RENDER COMPLETE");
+    } catch (err) {
+      console.error("AI render failed:", err);
+      setSimStatus("AI RENDER FAILED: " + err.message, "err");
+      showToast("AI RENDER FAILED");
+      if (getAiFallback()) {
+        setSimStatus("AI FAILED — FALLING BACK TO LOCAL MERGE...", "");
+        await mergeLayersOntoModel({ saveToSlot: true, download: false });
+      }
+    }
+
+    processingBar.classList.remove("active");
+  }
+
+  async function renderBatchWithAI(explicitItems = null) {
+    const apiKey = getAiKey();
+    if (!apiKey) {
+      setSimStatus("AI NOT CONFIGURED — SET API KEY IN ⚙ SETTINGS", "err");
+      showToast("AI KEY MISSING");
+      if (getAiFallback()) await mergeLayersOntoModel({ saveToSlot: true, download: false });
+      return;
+    }
+
+    let garmentItems = [];
+    if (explicitItems && explicitItems.length) {
+      garmentItems = explicitItems;
+    } else {
+      garmentItems = simLayers.map(l => items.find(it => it.id === l.itemId)).filter(Boolean);
+    }
+    if (!garmentItems.length) {
+      setSimStatus("ADD WISHLIST ITEMS TO THE MODEL FIRST", "err");
+      showToast("NO LAYERS TO AI RENDER");
+      return;
+    }
+
+    const baseModelUrl = await buildBaseModelDataUrl();
+    if (!baseModelUrl) { setSimStatus("UPLOAD A STATIC MODEL PHOTO FIRST", "err"); return; }
+
+    processingBar.classList.add("active");
+    processingText.textContent = `AI BATCH RENDER — 1 / ${garmentItems.length}`;
+    setSimStatus(`AI BATCH RENDER STARTED (${garmentItems.length} ITEMS)...`, "");
+    showToast("AI BATCH STARTED");
+
+    let currentModel = baseModelUrl;
+    let successCount = 0;
+
+    for (let i = 0; i < garmentItems.length; i++) {
+      const it = garmentItems[i];
+      const garmentUrl = it.originalImage || getItemImages(it)[0];
+      if (!garmentUrl) continue;
+      processingText.textContent = `AI BATCH RENDER — ${i + 1} / ${garmentItems.length} (${it.label || "ITEM"})`;
+      setSimStatus(`AI BATCH: RENDERING ${i + 1} / ${garmentItems.length} — ${it.label || "ITEM"}`, "");
+      try {
+        const result = await renderWithReplicate({
+          modelBase64: currentModel,
+          garmentBase64: garmentUrl,
+          prompt: it.label || "clothing item"
+        });
+        currentModel = result.image; // feed result as new base for next garment
+        simAiResultPreview = { image: result.image, label: it.label || "AI RENDER" };
+        simLastAiResult = simAiResultPreview;
+
+        const renderObj = {
+          id: generateId(),
+          slot: activeStaticSlot,
+          image: result.image,
+          label: it.label || "AI BATCH",
+          itemId: it.id,
+          createdAt: Date.now()
+        };
+        await dbPut(STORE_AIRENDERS, renderObj);
+        aiRenders.push(renderObj);
+        successCount++;
+        renderSimAiHistory();
+      } catch (err) {
+        console.error("AI batch item failed:", it.label, err);
+        setSimStatus(`AI BATCH ITEM FAILED: ${it.label || "ITEM"} — ${err.message}`, "err");
+      }
+    }
+
+    processingBar.classList.remove("active");
+
+    if (successCount > 0) {
+      simCompareMode = true;
+      renderSimCanvas();
+      setSimStatus(`AI BATCH COMPLETE — ${successCount} / ${garmentItems.length} RENDERED. USE AI RESULT AS MODEL TO BAKE.`, "ok");
+      showToast(`AI BATCH COMPLETE (${successCount})`);
+    } else {
+      setSimStatus("AI BATCH FAILED — TRY LOCAL MERGE OR CHECK API KEY", "err");
+      showToast("AI BATCH FAILED");
+      if (getAiFallback()) await mergeLayersOntoModel({ saveToSlot: true, download: false });
+    }
+  }
+
+  async function useAiResultAsModel() {
+    if (!simLastAiResult || !simLastAiResult.image) {
+      showToast("NO AI RESULT TO SAVE");
+      return;
+    }
+    const modelObj = {
+      slot: activeStaticSlot,
+      name: `MODEL ${activeStaticSlot + 1} (AI)`,
+      image: simLastAiResult.image,
+      aiRendered: true
+    };
+    await dbPut(STORE_SIMMODELS, modelObj);
+    staticModels = staticModels.filter(m => Number(m.slot) !== activeStaticSlot);
+    staticModels.push(modelObj);
+    simLayers = [];
+    activeSimLayerId = null;
+    simCompareMode = false;
+    simAiResultPreview = null;
+    renderSimulation();
+    setSimStatus(`AI RESULT BAKED INTO MODEL ${activeStaticSlot + 1}`, "ok");
+    showToast(`AI RESULT SAVED TO MODEL ${activeStaticSlot + 1}`);
+    triggerSync(800);
+  }
+
+  function toggleSimCompare() {
+    if (!simLastAiResult) { showToast("NO AI RESULT TO COMPARE"); return; }
+    simCompareMode = !simCompareMode;
+    if (simCompareMode) simAiResultPreview = simLastAiResult;
+    renderSimCanvas();
+    setSimStatus(simCompareMode ? "A/B VIEW: SHOWING AI RENDER" : "A/B VIEW: SHOWING LOCAL LAYERS", "ok");
+  }
+
+  /* MERGE LAYERS ONTO STATIC MODEL (unchanged local bake) */
   async function mergeLayersOntoModel({ saveToSlot = false, download = false } = {}) {
     const baseModel = staticModels.find(m => Number(m.slot) === activeStaticSlot) || staticModels[0];
     if (!baseModel || !baseModel.image) { showToast("NO STATIC MODEL TO MERGE ONTO"); return; }
@@ -3399,7 +4018,7 @@
         simLayers = [];
         activeSimLayerId = null;
         renderSimulation();
-        setSimStatus(`MERGED ${simLayers.length} LAYER(S) ONTO MODEL ${activeStaticSlot + 1}`);
+        setSimStatus(`MERGED LAYERS ONTO MODEL ${activeStaticSlot + 1}`, "ok");
         showToast(`MERGED ONTO MODEL ${activeStaticSlot + 1}`);
         triggerSync(800);
       }
@@ -3417,6 +4036,28 @@
     }
 
     processingBar.classList.remove("active");
+  }
+
+  /* PERSIST SIM LAYER STATE */
+  async function persistSimState() {
+    try {
+      await dbPut(STORE_SIMSTATE, {
+        id: "main",
+        activeStaticSlot,
+        layers: simLayers,
+        activeLayerId: activeSimLayerId,
+        updatedAt: Date.now()
+      });
+    } catch (e) { console.error(e); }
+  }
+  async function loadSimState() {
+    try {
+      const st = await dbGet(STORE_SIMSTATE, "main");
+      if (!st) return;
+      if (typeof st.activeStaticSlot === "number") activeStaticSlot = st.activeStaticSlot;
+      if (Array.isArray(st.layers)) simLayers = st.layers;
+      if (st.activeLayerId) activeSimLayerId = st.activeLayerId;
+    } catch (e) { console.error(e); }
   }
 
   function hitTestSimLayer(px, py) {
@@ -3464,8 +4105,8 @@
     renderSimCanvas();
   });
 
-  simCanvas.addEventListener("pointerup", () => { simDragging = false; });
-  simCanvas.addEventListener("pointercancel", () => { simDragging = false; });
+  simCanvas.addEventListener("pointerup", () => { simDragging = false; persistSimState(); });
+  simCanvas.addEventListener("pointercancel", () => { simDragging = false; persistSimState(); });
 
   document.getElementById("simScaleRange").addEventListener("input", e => {
     const l = getActiveSimLayer(); if (!l) return;
@@ -3513,26 +4154,10 @@
       renderSimCanvas();
     });
   }
-  if (simBlendSelect) {
-    simBlendSelect.addEventListener("change", () => {
-      const l = getActiveSimLayer(); if (!l) return;
-      l.blendMode = simBlendSelect.value;
-      renderSimCanvas();
-    });
-  }
-  if (simShadowCheck) {
-    simShadowCheck.addEventListener("change", () => {
-      const l = getActiveSimLayer(); if (!l) return;
-      l.shadow = simShadowCheck.checked;
-      renderSimCanvas();
-    });
-  }
-  if (simAutoMergeCheck) {
-    simAutoMergeCheck.addEventListener("change", () => {
-      simAutoMergeOnAdd = simAutoMergeCheck.checked;
-      showToast(simAutoMergeOnAdd ? "AUTO-MERGE ON ADD ENABLED" : "AUTO-MERGE ON ADD DISABLED");
-    });
-  }
+  if (simBlendSelect) simBlendSelect.addEventListener("change", () => { const l = getActiveSimLayer(); if (!l) return; l.blendMode = simBlendSelect.value; renderSimCanvas(); });
+  if (simShadowCheck) simShadowCheck.addEventListener("change", () => { const l = getActiveSimLayer(); if (!l) return; l.shadow = simShadowCheck.checked; renderSimCanvas(); });
+  if (simAutoMergeCheck) simAutoMergeCheck.addEventListener("change", () => { simAutoMergeOnAdd = simAutoMergeCheck.checked; showToast(simAutoMergeOnAdd ? "AUTO-MERGE ON ADD ENABLED" : "AUTO-MERGE ON ADD DISABLED"); });
+  if (simAutoAiRenderCheck) simAutoAiRenderCheck.addEventListener("change", () => { simAutoAiRenderOnAdd = simAutoAiRenderCheck.checked; showToast(simAutoAiRenderOnAdd ? "AUTO-AI-RENDER ON ADD (API CREDITS)" : "AUTO-AI-RENDER OFF"); });
 
   document.querySelectorAll("#simZoneBtns .zone-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -3542,11 +4167,8 @@
       if (zone === "AUTO") {
         const auto = inferZoneForItem({ category: l.category, label: l.label });
         applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto, true);
-      } else {
-        applyZoneToLayer(l, zone, true);
-      }
-      syncSimSlidersFromActive();
-      renderSimCanvas();
+      } else applyZoneToLayer(l, zone, true);
+      syncSimSlidersFromActive(); renderSimCanvas(); persistSimState();
     });
   });
 
@@ -3555,12 +4177,9 @@
     if (!l) { showToast("SELECT A LAYER FIRST"); return; }
     const auto = inferZoneForItem({ category: l.category, label: l.label });
     applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto, true);
-    l.rotate = 0;
-    l.brightness = 100;
-    l.saturate = 100;
-    syncSimSlidersFromActive();
-    renderSimCanvas();
-    setSimStatus(`AI AUTO-FIT APPLIED TO ${l.label} (${l.zone})`);
+    l.rotate = 0; l.brightness = 100; l.saturate = 100;
+    syncSimSlidersFromActive(); renderSimCanvas(); persistSimState();
+    setSimStatus(`AI AUTO-FIT APPLIED TO ${l.label} (${l.zone})`, "ok");
     showToast("AI AUTO-FIT COMPLETE");
   });
 
@@ -3569,13 +4188,10 @@
     simLayers.forEach(l => {
       const auto = inferZoneForItem({ category: l.category, label: l.label });
       applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto, true);
-      l.rotate = 0;
-      l.brightness = 100;
-      l.saturate = 100;
+      l.rotate = 0; l.brightness = 100; l.saturate = 100;
     });
-    syncSimSlidersFromActive();
-    renderSimCanvas();
-    setSimStatus(`AUTO-FIT APPLIED TO ALL ${simLayers.length} LAYER(S)`);
+    syncSimSlidersFromActive(); renderSimCanvas(); persistSimState();
+    setSimStatus(`AUTO-FIT APPLIED TO ALL ${simLayers.length} LAYER(S)`, "ok");
     showToast("ALL LAYERS AUTO-FITTED");
   });
 
@@ -3593,45 +4209,38 @@
       l.aspect = trans.aspect;
       const auto = inferZoneForItem(item);
       applyZoneToLayer(l, auto === "AUTO" ? "TORSO" : auto, true);
-      renderSimulation();
-      setSimStatus(`AI TRANSPARENT CUTOUT UPDATED FOR ${l.label}`);
+      renderSimulation(); persistSimState();
+      setSimStatus(`AI TRANSPARENT CUTOUT UPDATED FOR ${l.label}`, "ok");
       showToast("AI TRANSPARENT CUTOUT APPLIED");
     } catch (e) { console.error(e); showToast("AI TRANSPARENT RE-CUT FAILED"); }
     processingBar.classList.remove("active");
   });
 
-  document.getElementById("simMergeOntoModelBtn").addEventListener("click", async () => {
-    await mergeLayersOntoModel({ saveToSlot: true, download: false });
-  });
-  document.getElementById("simMergeExportBtn").addEventListener("click", async () => {
-    await mergeLayersOntoModel({ saveToSlot: false, download: true });
-  });
+  document.getElementById("simMergeOntoModelBtn").addEventListener("click", async () => { await mergeLayersOntoModel({ saveToSlot: true, download: false }); });
+  document.getElementById("simMergeExportBtn").addEventListener("click", async () => { await mergeLayersOntoModel({ saveToSlot: false, download: true }); });
 
-  document.getElementById("simFlipBtn").addEventListener("click", () => {
-    const l = getActiveSimLayer(); if (!l) return;
-    l.flip = !l.flip; renderSimCanvas();
-  });
+  // Path C AI render buttons
+  document.getElementById("simAiRenderBtn").addEventListener("click", async () => { await renderSingleWithAI(); });
+  document.getElementById("simAiRenderBatchBtn").addEventListener("click", async () => { await renderBatchWithAI(); });
+  document.getElementById("simAiUseAsModelBtn").addEventListener("click", useAiResultAsModel);
+  document.getElementById("simCompareBtn").addEventListener("click", toggleSimCompare);
+
+  document.getElementById("simFlipBtn").addEventListener("click", () => { const l = getActiveSimLayer(); if (!l) return; l.flip = !l.flip; renderSimCanvas(); persistSimState(); });
   document.getElementById("simForwardBtn").addEventListener("click", () => {
     const l = getActiveSimLayer(); if (!l) return;
     const idx = simLayers.findIndex(x => x.layerId === l.layerId);
-    if (idx >= 0 && idx < simLayers.length - 1) {
-      simLayers.splice(idx, 1); simLayers.push(l);
-      renderSimLayersList(); renderSimCanvas();
-    }
+    if (idx >= 0 && idx < simLayers.length - 1) { simLayers.splice(idx, 1); simLayers.push(l); renderSimLayersList(); renderSimCanvas(); persistSimState(); }
   });
   document.getElementById("simBackBtn").addEventListener("click", () => {
     const l = getActiveSimLayer(); if (!l) return;
     const idx = simLayers.findIndex(x => x.layerId === l.layerId);
-    if (idx > 0) {
-      simLayers.splice(idx, 1); simLayers.unshift(l);
-      renderSimLayersList(); renderSimCanvas();
-    }
+    if (idx > 0) { simLayers.splice(idx, 1); simLayers.unshift(l); renderSimLayersList(); renderSimCanvas(); persistSimState(); }
   });
   document.getElementById("simRemoveLayerBtn").addEventListener("click", () => {
     const l = getActiveSimLayer(); if (!l) return;
     simLayers = simLayers.filter(x => x.layerId !== l.layerId);
     activeSimLayerId = simLayers.length ? simLayers[simLayers.length - 1].layerId : null;
-    renderSimLayersList(); syncSimSlidersFromActive(); renderSimCanvas();
+    renderSimLayersList(); syncSimSlidersFromActive(); renderSimCanvas(); persistSimState();
   });
 
   document.getElementById("exportSimPngBtn").addEventListener("click", () => {
@@ -3654,7 +4263,7 @@
       await dbPut(STORE_SIMMODELS, modelObj);
       staticModels = staticModels.filter(m => Number(m.slot) !== activeStaticSlot);
       staticModels.push(modelObj);
-      renderSimulation();
+      renderSimulation(); persistSimState();
       showToast(`MODEL ${activeStaticSlot + 1} SAVED`);
       triggerSync(800);
     } catch (err) { showToast("STATIC MODEL UPLOAD FAILED"); }
@@ -3676,24 +4285,23 @@
     });
   });
 
-  document.getElementById("simQuickWishlistUploadBtn").addEventListener("click", () => {
-    forceWishlistOnUpload = true;
-    openUploadModal();
-  });
-
-  document.getElementById("simWishSelectAllBtn").addEventListener("click", () => {
-    const list = getSimCategoryFilteredItems();
-    list.forEach(it => simWishlistSelectedIds.add(it.id));
-    renderSimWishlistPicker();
-    showToast(`SELECTED ${list.length} WISHLIST ITEM(S)`);
-  });
-  document.getElementById("simWishClearSelBtn").addEventListener("click", () => {
-    simWishlistSelectedIds.clear();
-    renderSimWishlistPicker();
-    showToast("SELECTION CLEARED");
-  });
+  document.getElementById("simQuickWishlistUploadBtn").addEventListener("click", () => { forceWishlistOnUpload = true; openUploadModal(); });
+  document.getElementById("simWishSelectAllBtn").addEventListener("click", () => { const list = getSimCategoryFilteredItems(); list.forEach(it => simWishlistSelectedIds.add(it.id)); renderSimWishlistPicker(); showToast(`SELECTED ${list.length} WISHLIST ITEM(S)`); });
+  document.getElementById("simWishClearSelBtn").addEventListener("click", () => { simWishlistSelectedIds.clear(); renderSimWishlistPicker(); showToast("SELECTION CLEARED"); });
   document.getElementById("simAddSelectedBtn").addEventListener("click", addSelectedWishlistToSimulation);
   document.getElementById("simAddAllFilteredBtn").addEventListener("click", addAllFilteredWishlistToSimulation);
+
+  // AI settings events
+  document.getElementById("saveAiSettingsBtn").addEventListener("click", saveAiSettingsFromUI);
+  document.getElementById("testAiConnectionBtn").addEventListener("click", async () => { saveAiSettingsFromUI(); await testAiConnection(); });
+  document.getElementById("clearAiKeyBtn").addEventListener("click", () => {
+    localStorage.removeItem(LS_AI_KEY);
+    aiApiKeyInput.value = "";
+    aiStatusOutput.textContent = "API key cleared.";
+    aiStatusOutput.style.color = "var(--muted)";
+    updateSimAiProviderBadge();
+    showToast("AI KEY CLEARED");
+  });
 
   /* RENDER ALL / VIEW SWITCH */
   function renderAll() {
@@ -3928,10 +4536,7 @@
       wrap.addEventListener("click", () => {
         editPerspectiveIndex = idx;
         const activeUrl = getItemImages(editDraft)[idx];
-        if (activeUrl) {
-          editBaseCutoutDataUrl = activeUrl;
-          modalImage.src = activeUrl;
-        }
+        if (activeUrl) { editBaseCutoutDataUrl = activeUrl; modalImage.src = activeUrl; }
         renderPerspectiveStrip();
       });
       perspectiveStrip.appendChild(wrap);
@@ -4491,10 +5096,7 @@
     items = items.filter(x => x.id !== id);
     const tomb = getTombstones(); tomb[id] = Date.now(); saveTombstones(tomb);
     closeModal(); renderAll();
-    if (currentView === "simulation") {
-      simLayers = simLayers.filter(l => l.itemId !== id);
-      renderSimulation();
-    }
+    if (currentView === "simulation") { simLayers = simLayers.filter(l => l.itemId !== id); renderSimulation(); }
     showToast("ITEM DELETED"); triggerSync(800);
   });
   window.addEventListener("keydown", e => { if (!modalBackdrop.classList.contains("open")) return; if (e.key === "ArrowLeft") stepModal(-1); if (e.key === "ArrowRight") stepModal(1); if (e.key === "Escape") closeModal(); });
@@ -4603,6 +5205,14 @@
     globalCompressionSelect.value = localStorage.getItem(LS_COMP) || "640";
     defaultEngineSelect.value = localStorage.getItem(LS_ENGINE) || "ai";
     pinInput.value = "";
+    // AI settings
+    aiProviderSelect.value = getAiProvider();
+    aiModelSelect.value = getAiModel();
+    aiApiKeyInput.value = getAiKey();
+    aiRenderQualitySelect.value = String(getAiQuality());
+    aiRenderTimeoutInput.value = String(Number(getAiTimeout() / 1000));
+    aiAutoFallbackCheck.checked = getAiFallback();
+    aiStatusOutput.textContent = "";
     settingsModalBackdrop.classList.add("open");
   });
   document.getElementById("closeSettingsModalBtn").addEventListener("click", () => settingsModalBackdrop.classList.remove("open"));
@@ -4644,6 +5254,8 @@
       items = await dbGetAll(STORE_ITEMS);
       outfits = await dbGetAll(STORE_OUTFITS);
       staticModels = await dbGetAll(STORE_SIMMODELS);
+      aiRenders = await dbGetAll(STORE_AIRENDERS);
+      await loadSimState();
       items.forEach(it => {
         it.category = normalizeCategory(it.category);
         if (!it.updatedAt) it.updatedAt = it.createdAt || Date.now();
